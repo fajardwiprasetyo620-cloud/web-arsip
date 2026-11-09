@@ -185,11 +185,11 @@
                                 <th class="py-3.5 px-3 text-center w-10">
                                     <input type="checkbox" id="selectAll" class="rounded border-gray-300 text-emerald-600 shadow-sm focus:ring-emerald-500 cursor-pointer">
                                 </th>
-                                <th class="py-3.5 px-4 w-[23%]">Klasifikasi &amp; Dokumen</th>
-                                <th class="py-3.5 px-4 w-[33%]">Peserta &amp; Perusahaan</th>
-                                <th class="py-3.5 px-4 w-[16%]">Voucher Bayar</th>
-                                <th class="py-3.5 px-4 w-[16%]">Lokasi &amp; Status</th>
-                                <th class="py-3.5 px-3 text-center w-[12%]">Aksi</th>
+                                <th class="py-3.5 px-4 w-[28%] min-w-[270px]">Klasifikasi &amp; Dokumen</th>
+                                <th class="py-3.5 px-4 w-[30%] min-w-[260px]">Peserta &amp; Perusahaan</th>
+                                <th class="py-3.5 px-4 w-[15%] min-w-[150px]">Voucher Bayar</th>
+                                <th class="py-3.5 px-4 w-[15%] min-w-[150px]">Lokasi &amp; Status</th>
+                                <th class="py-3.5 px-3 text-center w-[12%] min-w-[130px]">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100">
@@ -229,7 +229,7 @@
                                         </div>
                                     @endif
 
-                                    <div class="mt-1 flex items-center gap-1.5 flex-nowrap overflow-hidden">
+                                    <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
                                         @if($arsip->file_dokumen)
                                             <a href="{{ route('arsip.file', $arsip) }}" target="_blank" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition shrink-0" title="Dokumen Digital PDF">
                                                 <svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
@@ -242,16 +242,16 @@
                                             </span>
                                         @endif
 
+                                        @if($arsip->tingkat_perkembangan)
+                                            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-300 uppercase shrink-0" title="Tingkat Perkembangan: {{ $arsip->tingkat_perkembangan }}">
+                                                {{ $arsip->tingkat_perkembangan }}
+                                            </span>
+                                        @endif
+
                                         <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold border {{ $arsip->status_retensi_badge }} shrink-0" title="Siklus JRA: Umur {{ $arsip->umur_tahun }} Tahun">
                                             <svg class="w-2.5 h-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                             <span>{{ $arsip->status_retensi }} ({{ $arsip->umur_tahun }} th)</span>
                                         </span>
-
-                                        @if($arsip->tingkat_perkembangan)
-                                            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 uppercase shrink-0">
-                                                {{ $arsip->tingkat_perkembangan }}
-                                            </span>
-                                        @endif
                                     </div>
                                 </td>
 
