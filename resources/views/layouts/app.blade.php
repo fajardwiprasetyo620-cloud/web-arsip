@@ -25,7 +25,7 @@
             <!-- Page Heading dengan aksen shadow yang lebih lembut -->
             @if (isset($header))
                 <header class="bg-emerald-600 shadow-md relative z-10">
-                    <div class="max-w-7xl min-h-[5.25rem] mx-auto py-3 px-4 sm:px-6 lg:px-8 flex items-center">
+                    <div class="max-w-7xl 2xl:max-w-[96rem] min-h-[5.25rem] mx-auto py-3 px-4 sm:px-6 lg:px-8 flex items-center">
                         {{ $header }}
                     </div>
                 </header>
@@ -38,7 +38,7 @@
 
             <!-- FOOTER -->
             <footer class="bg-white border-t border-gray-200 mt-12 py-6">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <div class="max-w-7xl 2xl:max-w-[96rem] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
                     <div class="mb-2 md:mb-0 font-medium">
                         &copy; {{ date('Y') }} BPJS Ketenagakerjaan Kantor Cabang Rawamangun.
                     </div>

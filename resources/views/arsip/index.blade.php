@@ -21,7 +21,7 @@
     </x-slot>
 
     <div class="py-10" x-data="{ showImportModal: false, previewModal: false, previewUrl: '', previewTitle: '', isPdf: false, qrModal: false, qrItem: null, qrType: 'berkas' }">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+        <div class="max-w-7xl 2xl:max-w-[96rem] mx-auto px-4 sm:px-6 lg:px-8">
 
             <x-flash />
 
@@ -88,30 +88,30 @@
 
                 <!-- Baris 2: Filter Ruangan, Status, dan Pencarian -->
                 <div class="p-3.5 sm:p-4 bg-slate-50/70 rounded-b-xl">
-                    <form action="{{ route('arsip.index') }}" method="GET" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+                    <form action="{{ route('arsip.index') }}" method="GET" class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
                         
                         <!-- Filter Dropdowns -->
-                        <div class="flex items-center gap-3">
-                            <select name="ruangan" class="border-gray-300 text-gray-700 text-sm rounded-lg shadow-2xs py-2.5 pl-3.5 pr-8 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 bg-white font-medium cursor-pointer">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <select name="ruangan" class="border-gray-300 text-gray-700 text-xs sm:text-sm rounded-lg shadow-2xs py-2 pl-3 pr-8 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 bg-white font-medium cursor-pointer">
                                 <option value="">Semua Ruangan</option>
                                 @foreach ($ruangans as $ruang)
                                     <option value="{{ $ruang }}" {{ request('ruangan') == $ruang ? 'selected' : '' }}>{{ $ruang }}</option>
                                 @endforeach
                             </select>
 
-                            <select name="status" class="border-gray-300 text-gray-700 text-sm rounded-lg shadow-2xs py-2.5 pl-3.5 pr-8 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 bg-white font-medium cursor-pointer">
+                            <select name="status" class="border-gray-300 text-gray-700 text-xs sm:text-sm rounded-lg shadow-2xs py-2 pl-3 pr-8 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 bg-white font-medium cursor-pointer">
                                 <option value="">Semua Status</option>
                                 <option value="Tersedia" {{ request('status') == 'Tersedia' ? 'selected' : '' }}>Tersedia</option>
                                 <option value="Dipinjam" {{ request('status') == 'Dipinjam' ? 'selected' : '' }}>Dipinjam</option>
                             </select>
 
-                            <select name="digital" class="border-gray-300 text-gray-700 text-sm rounded-lg shadow-2xs py-2.5 pl-3.5 pr-8 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 bg-white font-medium cursor-pointer">
+                            <select name="digital" class="border-gray-300 text-gray-700 text-xs sm:text-sm rounded-lg shadow-2xs py-2 pl-3 pr-8 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 bg-white font-medium cursor-pointer">
                                 <option value="">Semua Dokumen</option>
                                 <option value="sudah" {{ request('digital') == 'sudah' ? 'selected' : '' }}>Sudah Scan PDF</option>
                                 <option value="belum" {{ request('digital') == 'belum' ? 'selected' : '' }}>Hanya Fisik</option>
                             </select>
 
-                            <select name="retensi" class="border-gray-300 text-gray-700 text-sm rounded-lg shadow-2xs py-2.5 pl-3.5 pr-8 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 bg-white font-medium cursor-pointer">
+                            <select name="retensi" class="border-gray-300 text-gray-700 text-xs sm:text-sm rounded-lg shadow-2xs py-2 pl-3 pr-8 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 bg-white font-medium cursor-pointer">
                                 <option value="">Semua Retensi JRA</option>
                                 <option value="aktif" {{ request('retensi') == 'aktif' ? 'selected' : '' }}>Arsip Aktif (&le; 2 Th)</option>
                                 <option value="inaktif" {{ request('retensi') == 'inaktif' ? 'selected' : '' }}>Arsip Inaktif (2-5 Th)</option>
@@ -119,23 +119,22 @@
                             </select>
                         </div>
 
-                        <!-- Kotak Input Pencarian -->
-                        <div class="relative flex-1 min-w-[200px]">
-                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                                <svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <!-- Kotak Input Pencarian, Cari & Reset -->
+                        <div class="flex items-center gap-2 flex-1 lg:max-w-md">
+                            <div class="relative flex-1">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                                </div>
+                                <input type="text" name="search" placeholder="Cari kode berkas, nama peserta, KPJ, perusahaan..." value="{{ request('search') }}" class="pl-9 pr-3 py-2 border-gray-300 text-xs sm:text-sm text-gray-700 rounded-lg shadow-2xs focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 w-full bg-white">
                             </div>
-                            <input type="text" name="search" placeholder="Cari kode berkas, nama berkas, nomor box..." value="{{ request('search') }}" class="pl-10 pr-4 py-2.5 border-gray-300 text-sm text-gray-700 rounded-lg shadow-2xs focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 w-full bg-white">
-                        </div>
-                        
-                        <!-- Tombol Cari & Reset -->
-                        <div class="flex items-center gap-2.5 shrink-0">
-                            <button type="submit" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-5 text-sm rounded-lg shadow-2xs transition duration-200">
-                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                            
+                            <button type="submit" class="inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-4 text-xs sm:text-sm rounded-lg shadow-2xs transition duration-200 shrink-0">
+                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                                 <span>Cari</span>
                             </button>
                             
                             @if(request()->anyFilled(['search', 'ruangan', 'rak', 'status', 'digital', 'retensi']))
-                                <a href="{{ route('arsip.index') }}" class="inline-flex items-center justify-center bg-white hover:bg-gray-100 text-gray-600 font-semibold py-2.5 px-4 text-sm rounded-lg border border-gray-300 shadow-2xs transition duration-200" title="Reset filter">
+                                <a href="{{ route('arsip.index') }}" class="inline-flex items-center justify-center bg-white hover:bg-gray-100 text-gray-600 font-semibold py-2 px-3 text-xs sm:text-sm rounded-lg border border-gray-300 shadow-2xs transition duration-200 shrink-0" title="Reset filter">
                                     Reset
                                 </a>
                             @endif
@@ -180,140 +179,166 @@
 
             <div class="bg-white overflow-hidden shadow-md sm:rounded-xl border border-gray-200">
                 <div class="p-0 overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
+                    <table class="w-full text-left border-collapse table-auto">
                         <thead>
-                            <tr class="bg-slate-50 border-b border-gray-200">
-                                <th class="py-4 px-4 text-center w-10">
+                            <tr class="bg-slate-50 border-b border-gray-200 text-xs font-bold uppercase tracking-wider text-slate-600">
+                                <th class="py-3.5 px-3 text-center w-10">
                                     <input type="checkbox" id="selectAll" class="rounded border-gray-300 text-emerald-600 shadow-sm focus:ring-emerald-500 cursor-pointer">
                                 </th>
-                                <th class="py-4 px-4 font-bold text-sm text-slate-700 whitespace-nowrap">Kode Klasifikasi</th>
-                                <th class="py-4 px-4 font-bold text-sm text-slate-700 w-1/3">Uraian Masalah &amp; Tenaga Kerja</th>
-                                <th class="py-4 px-4 font-bold text-sm text-slate-700 text-left whitespace-nowrap">Voucher Bayar</th>
-                                <th class="py-4 px-4 font-bold text-sm text-slate-700 text-left whitespace-nowrap">Lokasi Fisik</th>
-                                <th class="py-4 px-4 font-bold text-sm text-slate-700 text-center whitespace-nowrap">Status</th>
-                                <th class="py-4 px-4 font-bold text-sm text-slate-700 text-center whitespace-nowrap">Aksi</th>
+                                <th class="py-3.5 px-4 w-[23%]">Klasifikasi &amp; Dokumen</th>
+                                <th class="py-3.5 px-4 w-[33%]">Peserta &amp; Perusahaan</th>
+                                <th class="py-3.5 px-4 w-[16%]">Voucher Bayar</th>
+                                <th class="py-3.5 px-4 w-[16%]">Lokasi &amp; Status</th>
+                                <th class="py-3.5 px-3 text-center w-[12%]">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100">
                             @forelse ($arsips as $arsip)
                             <tr class="hover:bg-emerald-50/30 transition duration-150">
-                                <td class="py-3 px-4 text-center">
+                                <td class="py-3 px-3 text-center align-middle">
                                     <input type="checkbox" value="{{ $arsip->id }}" class="arsip-checkbox rounded border-gray-300 text-emerald-600 shadow-sm focus:ring-emerald-500 cursor-pointer">
                                 </td>
-                                <td class="py-3 px-4 text-sm whitespace-nowrap">
-                                    <div class="font-bold text-emerald-700">{{ $arsip->kode_berkas }}</div>
-                                    @if($arsip->nomor_penetapan)
-                                        <div class="text-xs text-gray-500 font-mono mt-0.5">Penetapan: <span class="font-semibold text-gray-700">{{ $arsip->nomor_penetapan }}</span></div>
-                                    @endif
+                                
+                                <!-- Kolom 1: Klasifikasi, Program & Dokumen -->
+                                <td class="py-3 px-4 text-xs text-slate-800 align-middle">
+                                    @php
+                                        $prog = $arsip->program ?? 'BPJS';
+                                        $badgeClass = match($prog) {
+                                            'JHT' => 'bg-emerald-50 text-emerald-800 border-emerald-300',
+                                            'JKK' => 'bg-blue-50 text-blue-800 border-blue-300',
+                                            'JKM' => 'bg-amber-50 text-amber-800 border-amber-300',
+                                            'JP'  => 'bg-purple-50 text-purple-800 border-purple-300',
+                                            'PU'  => 'bg-teal-50 text-teal-800 border-teal-300',
+                                            'BPU' => 'bg-indigo-50 text-indigo-800 border-indigo-300',
+                                            'JAKON' => 'bg-cyan-50 text-cyan-800 border-cyan-300',
+                                            default => 'bg-slate-50 text-slate-700 border-slate-300'
+                                        };
+                                    @endphp
+                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                        <span class="px-1.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider border {{ $badgeClass }} shrink-0">{{ $prog }}</span>
+                                        <span class="font-bold text-slate-900 font-mono text-xs tracking-tight" title="{{ $arsip->kode_berkas }}">{{ $arsip->kode_berkas }}</span>
+                                    </div>
+
                                     @if($arsip->kode_transaksi)
-                                        <div class="text-[11px] text-gray-400 font-mono">Trx: {{ $arsip->kode_transaksi }}</div>
-                                    @endif
-                                </td>
-                                <td class="py-3 px-4 text-sm text-gray-800 leading-snug">
-                                    @if($arsip->nama_tenaga_kerja)
-                                        <div class="font-bold text-gray-900 flex items-center gap-1.5 flex-wrap">
-                                            <span>{{ $arsip->nama_tenaga_kerja }}</span>
-                                            @if($arsip->nomor_kpj)
-                                                <span class="text-[11px] font-mono font-medium bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-200">KPJ: {{ $arsip->nomor_kpj }}</span>
-                                            @endif
+                                        <div class="text-[11px] text-slate-400 font-mono mt-0.5 truncate" title="Kode Transaksi Voucher: {{ $arsip->kode_transaksi }}">
+                                            Trx: {{ $arsip->kode_transaksi }}
                                         </div>
-                                        <div class="text-xs text-gray-600 mt-0.5 font-medium">{{ $arsip->nama_perusahaan ?? $arsip->nama_berkas }}</div>
-                                    @else
-                                        <div class="font-medium text-gray-900">{{ $arsip->nama_berkas }}</div>
+                                    @elseif($arsip->nomor_penetapan && !str_contains($arsip->kode_berkas, $arsip->nomor_penetapan))
+                                        <div class="text-[11px] text-slate-500 font-mono mt-0.5 truncate">
+                                            Penetapan: {{ $arsip->nomor_penetapan }}
+                                        </div>
                                     @endif
 
-                                    <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+                                    <div class="mt-1 flex items-center gap-1.5 flex-nowrap overflow-hidden">
                                         @if($arsip->file_dokumen)
-                                            <a href="{{ route('arsip.file', $arsip) }}" target="_blank" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition shadow-2xs" title="Lihat dokumen digital">
-                                                <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-                                                <span>PDF Scan</span>
+                                            <a href="{{ route('arsip.file', $arsip) }}" target="_blank" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition shrink-0" title="Dokumen Digital PDF">
+                                                <svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                                                <span>PDF</span>
                                             </a>
                                         @else
-                                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-gray-50 text-gray-400 border border-gray-200" title="Belum memiliki lampiran file digital">
-                                                <svg class="w-3 h-3 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                                                <span>Fisik Saja</span>
+                                            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-50 text-slate-400 border border-slate-200 shrink-0" title="Hanya Dokumen Fisik">
+                                                <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                                <span>Fisik</span>
                                             </span>
                                         @endif
 
-                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold border {{ $arsip->status_retensi_badge }}" title="Siklus Jadwal Retensi Arsip (JRA): Umur {{ $arsip->umur_tahun }} Tahun">
-                                            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                        <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold border {{ $arsip->status_retensi_badge }} shrink-0" title="Siklus JRA: Umur {{ $arsip->umur_tahun }} Tahun">
+                                            <svg class="w-2.5 h-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                             <span>{{ $arsip->status_retensi }} ({{ $arsip->umur_tahun }} th)</span>
                                         </span>
 
                                         @if($arsip->tingkat_perkembangan)
-                                            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 uppercase">
+                                            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 uppercase shrink-0">
                                                 {{ $arsip->tingkat_perkembangan }}
                                             </span>
                                         @endif
                                     </div>
                                 </td>
 
-                                <td class="py-3 px-4 whitespace-nowrap">
-                                    @if($arsip->jumlah_bayar > 0)
-                                        <div class="font-extrabold text-sm text-emerald-700">{{ $arsip->formatted_jumlah_bayar }}</div>
+                                <!-- Kolom 2: Peserta & Perusahaan (Uraian Masalah) -->
+                                <td class="py-3 px-4 text-sm text-slate-800 align-middle">
+                                    @if($arsip->nama_tenaga_kerja)
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <span class="font-extrabold text-slate-900 text-sm tracking-tight">{{ $arsip->nama_tenaga_kerja }}</span>
+                                            @if($arsip->nomor_kpj)
+                                                <span class="inline-flex items-center text-[11px] font-mono font-semibold bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded border border-emerald-200 whitespace-nowrap">
+                                                    KPJ: {{ $arsip->nomor_kpj }}
+                                                </span>
+                                            @endif
+                                        </div>
+                                        <div class="text-xs text-slate-600 mt-1 font-medium truncate max-w-lg" title="{{ $arsip->nama_perusahaan ?? $arsip->nama_berkas }}">
+                                            {{ $arsip->nama_perusahaan ?? $arsip->nama_berkas }}
+                                        </div>
                                     @else
-                                        <div class="text-xs text-gray-400 italic">Non-Finansial</div>
+                                        <div class="font-bold text-slate-900 text-sm">{{ $arsip->nama_berkas }}</div>
+                                    @endif
+
+                                    @if($arsip->keterangan)
+                                        <div class="text-[11px] text-slate-400 mt-0.5 truncate max-w-lg" title="{{ $arsip->keterangan }}">
+                                            {{ $arsip->keterangan }}
+                                        </div>
+                                    @endif
+                                </td>
+
+                                <!-- Kolom 3: Voucher Bayar -->
+                                <td class="py-3 px-4 align-middle">
+                                    @if($arsip->jumlah_bayar > 0)
+                                        <div class="font-black text-sm text-emerald-700 font-mono tracking-tight">{{ $arsip->formatted_jumlah_bayar }}</div>
+                                    @else
+                                        <div class="text-xs text-slate-400 italic">Non-Finansial</div>
                                     @endif
 
                                     @if($arsip->bank)
-                                        <div class="text-xs text-gray-600 font-medium mt-0.5">
-                                            {{ $arsip->bank }}
+                                        <div class="text-xs text-slate-700 font-medium mt-0.5 flex items-center gap-1 truncate">
+                                            <span>{{ $arsip->bank }}</span>
                                             @if($arsip->nomor_rekening)
-                                                <span class="text-[11px] text-gray-500 font-mono">({{ $arsip->nomor_rekening }})</span>
+                                                <span class="text-[11px] text-slate-500 font-mono">({{ $arsip->nomor_rekening }})</span>
                                             @endif
                                         </div>
                                     @endif
 
                                     @if($arsip->atas_nama)
-                                        <div class="text-[11px] text-gray-500 truncate max-w-[170px]" title="Atas Nama: {{ $arsip->atas_nama }}">a.n. {{ $arsip->atas_nama }}</div>
+                                        <div class="text-[11px] text-slate-500 truncate mt-0.5 max-w-[200px]" title="Atas Nama: {{ $arsip->atas_nama }}">a.n. {{ $arsip->atas_nama }}</div>
                                     @endif
                                 </td>
                                 
-                                <td class="py-3 px-4">
-                                    <div class="inline-flex flex-col gap-1.5 w-max">
-                                        <!-- Baris Atas: Ruangan (Aksen Ungu / Purple) -->
-                                        <span class="w-full justify-center inline-flex items-center gap-1.5 bg-purple-100 text-purple-900 px-3 py-1 rounded border border-purple-300 text-[11px] font-bold uppercase tracking-wider shadow-2xs whitespace-nowrap">
-                                            <svg class="w-3.5 h-3.5 text-purple-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
-                                            {{ $arsip->ruangan }}
-                                        </span>
-                                        
-                                        <!-- Baris Bawah: Rak (Biru), Baris (Hijau), Box (Oranye) -->
-                                        <div class="flex items-center justify-between gap-1.5 w-full text-xs">
-                                            <span class="flex-1 justify-center whitespace-nowrap inline-flex items-center px-2.5 py-1 rounded border border-blue-400 bg-blue-100 text-blue-900 font-bold shadow-2xs" title="Rak Arsip">
-                                                {{ preg_match('/^rak\b/i', trim($arsip->rak)) ? trim($arsip->rak) : 'Rak ' . trim($arsip->rak) }}
+                                <!-- Kolom 4: Lokasi Penyimpanan & Status Berkas -->
+                                <td class="py-3 px-4 align-middle">
+                                    <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-800 truncate" title="{{ $arsip->ruangan }}">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                                        <span class="truncate">{{ $arsip->ruangan }}</span>
+                                    </div>
+                                    
+                                    <div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 whitespace-nowrap">
+                                        <span>{{ preg_match('/^rak\b/i', trim($arsip->rak)) ? trim($arsip->rak) : 'Rak ' . trim($arsip->rak) }}</span>
+                                        <span class="text-slate-300">•</span>
+                                        <span>{{ preg_match('/^baris\b/i', trim($arsip->baris)) ? trim($arsip->baris) : 'Brs ' . trim($arsip->baris) }}</span>
+                                        <span class="text-slate-300">•</span>
+                                        <span class="font-bold text-amber-700">{{ preg_match('/^box\b/i', trim($arsip->box)) ? trim($arsip->box) : 'Box ' . trim($arsip->box) }}</span>
+                                    </div>
+
+                                    <div class="mt-1">
+                                        @if ($arsip->status === 'Tersedia')
+                                            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                                Tersedia
                                             </span>
-                                            <span class="text-slate-300 font-light">/</span>
-                                            <span class="flex-1 justify-center whitespace-nowrap inline-flex items-center px-2.5 py-1 rounded border border-emerald-400 bg-emerald-100 text-emerald-900 font-bold shadow-2xs" title="Baris Rak">
-                                                {{ preg_match('/^baris\b/i', trim($arsip->baris)) ? trim($arsip->baris) : 'Baris ' . trim($arsip->baris) }}
+                                        @else
+                                            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-700">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+                                                Dipinjam
                                             </span>
-                                            <span class="text-slate-300 font-light">/</span>
-                                            <span class="flex-1 justify-center whitespace-nowrap inline-flex items-center px-2.5 py-1 rounded border border-amber-400 bg-amber-100 text-amber-900 font-bold shadow-2xs" title="Nomor Box">
-                                                {{ preg_match('/^box\b/i', trim($arsip->box)) ? trim($arsip->box) : 'Box ' . trim($arsip->box) }}
-                                            </span>
-                                        </div>
+                                        @endif
                                     </div>
                                 </td>
                                 
-                                <td class="py-3 px-4 text-center whitespace-nowrap">
-                                    @if ($arsip->status === 'Tersedia')
-                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-2xs">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                                            Tersedia
-                                        </span>
-                                    @else
-                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-full bg-rose-50 text-rose-700 border border-rose-200 shadow-2xs">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
-                                            Dipinjam
-                                        </span>
-                                    @endif
-                                </td>
-                                <td class="py-3 px-4 text-center whitespace-nowrap">
-                                    <div class="flex items-center justify-center gap-2">
-                                        
+                                <!-- Kolom 5: Aksi -->
+                                <td class="py-3 px-3 text-center align-middle whitespace-nowrap">
+                                    <div class="flex items-center justify-center gap-1.5">
                                         @if($arsip->file_dokumen)
                                             <button type="button" 
                                                     @click="previewUrl = {{ \Illuminate\Support\Js::from(route('arsip.file', $arsip->id)) }}; previewTitle = {{ \Illuminate\Support\Js::from($arsip->kode_berkas . ' - ' . $arsip->nama_berkas) }}; isPdf = {{ \Illuminate\Support\Js::from(\Illuminate\Support\Str::endsWith(strtolower($arsip->file_dokumen), '.pdf')) }}; previewModal = true;"
-                                                    class="p-1.5 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg shadow-sm transition border border-blue-200 cursor-pointer" 
+                                                    class="p-1.5 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg shadow-2xs transition border border-blue-200 cursor-pointer" 
                                                     title="Pratinjau Dokumen Digital">
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                                             </button>
@@ -353,18 +378,18 @@
                                         </button>
 
                                         <!-- Cetak Langsung Label QR -->
-                                        <a href="{{ route('arsip.qrcode', $arsip->id) }}" target="_blank" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg shadow-sm transition border border-slate-200" title="Cetak Label QR (Tab Baru)">
+                                        <a href="{{ route('arsip.qrcode', $arsip->id) }}" target="_blank" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg shadow-2xs transition border border-slate-200" title="Cetak Label QR (Tab Baru)">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
                                         </a>
 
-                                        <a href="{{ route('arsip.edit', $arsip->id) }}" class="p-1.5 bg-amber-50 hover:bg-amber-100 text-amber-600 rounded-lg shadow-sm transition border border-amber-200" title="Edit Arsip">
+                                        <a href="{{ route('arsip.edit', $arsip->id) }}" class="p-1.5 bg-amber-50 hover:bg-amber-100 text-amber-600 rounded-lg shadow-2xs transition border border-amber-200" title="Edit Arsip">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
                                         </a>
 
                                         <form action="{{ route('arsip.destroy', $arsip->id) }}" method="POST" class="inline-block m-0">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="button" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg shadow-sm transition border border-rose-200" title="Hapus Arsip" onclick="konfirmasiHapus(event, 'Arsip {{ $arsip->kode_berkas }} akan dipindahkan ke Riwayat Terhapus.', this.closest('form'))">
+                                            <button type="button" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg shadow-2xs transition border border-rose-200 cursor-pointer" title="Hapus Arsip" onclick="konfirmasiHapus(event, 'Arsip {{ $arsip->kode_berkas }} akan dipindahkan ke Riwayat Terhapus.', this.closest('form'))">
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                                             </button>
                                         </form>
