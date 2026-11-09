@@ -4,7 +4,11 @@
     <meta charset="UTF-8">
     <title>Laporan Rekapitulasi Peminjaman</title>
     <style>
-        body { font-family: Arial, sans-serif; font-size: 12px; color: #333; }
+        @page {
+            size: A4 landscape;
+            margin: 1cm 1.2cm;
+        }
+        body { font-family: Arial, sans-serif; font-size: 11px; color: #333; }
         .header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid #333; padding-bottom: 10px; }
         .header h2 { margin: 0; font-size: 18px; text-transform: uppercase; }
         .header p { margin: 5px 0 0; font-size: 14px; color: #555; }
@@ -41,7 +45,15 @@
             <tr>
                 <td class="text-center">{{ $index + 1 }}</td>
                 <td><strong>{{ $pinjam->arsip->kode_berkas ?? 'TERHAPUS' }}</strong></td>
-                <td>{{ $pinjam->arsip->nama_berkas ?? 'Arsip Telah Dihapus' }}</td>
+                <td>
+                    @if($pinjam->arsip && $pinjam->arsip->nama_tenaga_kerja)
+                        <strong>{{ $pinjam->arsip->nama_tenaga_kerja }}</strong>
+                        @if($pinjam->arsip->nomor_kpj)<span style="font-size: 9.5px; color: #64748b;"> (KPJ: {{ $pinjam->arsip->nomor_kpj }})</span>@endif
+                        <br><span style="font-size: 9.5px; color: #475569;">{{ $pinjam->arsip->nama_perusahaan ?? $pinjam->arsip->nama_berkas }}</span>
+                    @else
+                        {{ $pinjam->arsip->nama_berkas ?? 'Arsip Telah Dihapus' }}
+                    @endif
+                </td>
                 <td>{{ $pinjam->nama_peminjam }}</td>
                 <td>{{ $pinjam->divisi }}</td>
                 <td class="text-center">{{ \Carbon\Carbon::parse($pinjam->tanggal_pinjam)->format('d/m/Y') }}</td>

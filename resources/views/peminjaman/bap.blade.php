@@ -207,7 +207,15 @@
                 <tr>
                     <td style="text-align: center;">{{ $idx + 1 }}</td>
                     <td style="font-weight: bold; color: #047857;">{{ $pinjam->arsip->kode_berkas ?? '-' }}</td>
-                    <td>{{ $pinjam->arsip->nama_berkas ?? '-' }}</td>
+                    <td>
+                        @if($pinjam->arsip && $pinjam->arsip->nama_tenaga_kerja)
+                            <strong>{{ $pinjam->arsip->nama_tenaga_kerja }}</strong>
+                            @if($pinjam->arsip->nomor_kpj)<span style="font-size: 8pt; color: #64748b;"> (KPJ: {{ $pinjam->arsip->nomor_kpj }})</span>@endif
+                            <br><span style="font-size: 8pt; color: #4b5563;">{{ $pinjam->arsip->nama_perusahaan ?? $pinjam->arsip->nama_berkas }}</span>
+                        @else
+                            {{ $pinjam->arsip->nama_berkas ?? '-' }}
+                        @endif
+                    </td>
                     <td style="font-size: 8.5pt;">
                         @if($pinjam->arsip)
                             {{ $pinjam->arsip->ruangan }}<br>
