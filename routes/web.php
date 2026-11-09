@@ -41,6 +41,7 @@ Route::middleware('auth')->group(function () {
     // Rute Export PDF & Excel Arsip
     Route::get('/export/pdf-arsip', [ArsipExportController::class, 'pdf'])->name('arsip.pdf');
     Route::post('/export/pdf-arsip-selected', [ArsipExportController::class, 'pdfSelected'])->name('arsip.pdf.selected');
+    Route::get('/export/pdf-usul-musnah', [ArsipExportController::class, 'usulMusnahPdf'])->name('arsip.pdf.usulMusnah');
     Route::get('/export/excel-arsip', [ArsipExportController::class, 'excel'])->name('arsip.excel');
 
     // Rute Hapus Masal

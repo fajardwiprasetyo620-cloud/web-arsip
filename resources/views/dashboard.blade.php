@@ -15,7 +15,21 @@
 
     {{-- Data disiapkan oleh DashboardController --}}
 
-    <div class="py-10">
+    <div class="py-10" x-data="{
+        shelfModal: false,
+        selectedRak: null,
+        bukaVisualRak(namaRuang, namaRak, maxBaris, totalArsip, totalBox, detailBaris) {
+            this.selectedRak = {
+                ruang: namaRuang,
+                rak: namaRak,
+                maxBaris: maxBaris,
+                totalArsip: totalArsip,
+                totalBox: totalBox,
+                detailBaris: detailBaris
+            };
+            this.shelfModal = true;
+        }
+    }">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
 
             <!-- 0. BANNER SELAMAT DATANG -->
@@ -113,19 +127,140 @@
                 </div>
             </div>
 
-            <!-- 2. AREA GRAFIK INTERAKTIF -->
+            <!-- SIKLUS RETENSI ARSIP (STANDAR JRA & ANRI) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-7 mb-8">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-gray-100">
+                    <div class="flex items-center gap-2.5">
+                        <div class="p-2.5 bg-emerald-50 text-emerald-700 rounded-xl border border-emerald-100">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-base sm:text-lg text-gray-800">Siklus Retensi Arsip (Standar JRA &amp; ANRI)</h3>
+                            <p class="text-xs text-gray-500">Monitoring umur simpan dokumen aktif, inaktif, dan berkas jatuh tempo pemusnahan.</p>
+                        </div>
+                    </div>
+                    @if($retensiCounts['jatuh_tempo'] > 0)
+                        <a href="{{ route('arsip.pdf.usulMusnah') }}" target="_blank" class="inline-flex items-center gap-2 bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs py-2 px-3.5 rounded-xl border border-rose-200 transition">
+                            <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            <span>Unduh Berita Acara ANRI ({{ $retensiCounts['jatuh_tempo'] }} Berkas)</span>
+                        </a>
+                    @endif
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Aktif -->
+                    <a href="{{ route('arsip.index', ['retensi' => 'aktif']) }}" class="p-4 rounded-xl border border-emerald-100 bg-emerald-50/40 hover:bg-emerald-50 hover:border-emerald-200 transition flex items-center justify-between group">
+                        <div>
+                            <span class="text-xs font-extrabold text-emerald-800 uppercase tracking-wider flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                Arsip Aktif (&le; 2 Tahun)
+                            </span>
+                            <div class="text-2xl font-black text-emerald-700 mt-1">{{ $retensiCounts['aktif'] }} <span class="text-xs font-semibold text-gray-500">Berkas</span></div>
+                            <p class="text-[11px] text-gray-500 mt-0.5">Operasional rutin &amp; frekuensi temu balik tinggi</p>
+                        </div>
+                        <div class="p-2 bg-white rounded-lg border border-emerald-100 text-emerald-600 group-hover:translate-x-1 transition shadow-2xs">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </div>
+                    </a>
+
+                    <!-- Inaktif -->
+                    <a href="{{ route('arsip.index', ['retensi' => 'inaktif']) }}" class="p-4 rounded-xl border border-amber-100 bg-amber-50/40 hover:bg-amber-50 hover:border-amber-200 transition flex items-center justify-between group">
+                        <div>
+                            <span class="text-xs font-extrabold text-amber-800 uppercase tracking-wider flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                                Arsip Inaktif (2 - 5 Tahun)
+                            </span>
+                            <div class="text-2xl font-black text-amber-700 mt-1">{{ $retensiCounts['inaktif'] }} <span class="text-xs font-semibold text-gray-500">Berkas</span></div>
+                            <p class="text-[11px] text-gray-500 mt-0.5">Tersimpan tertib di rak depo kearsipan</p>
+                        </div>
+                        <div class="p-2 bg-white rounded-lg border border-amber-100 text-amber-600 group-hover:translate-x-1 transition shadow-2xs">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </div>
+                    </a>
+
+                    <!-- Jatuh Tempo -->
+                    <a href="{{ route('arsip.index', ['retensi' => 'jatuh_tempo']) }}" class="p-4 rounded-xl border border-rose-200 bg-rose-50/40 hover:bg-rose-50 hover:border-rose-300 transition flex items-center justify-between group">
+                        <div>
+                            <span class="text-xs font-extrabold text-rose-800 uppercase tracking-wider flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                                Jatuh Tempo (&gt; 5 Tahun)
+                            </span>
+                            <div class="text-2xl font-black text-rose-700 mt-1">{{ $retensiCounts['jatuh_tempo'] }} <span class="text-xs font-semibold text-gray-500">Berkas</span></div>
+                            <p class="text-[11px] text-rose-600 font-medium mt-0.5">Memenuhi syarat penilaian &amp; usul musnah ANRI</p>
+                        </div>
+                        <div class="p-2 bg-white rounded-lg border border-rose-200 text-rose-600 group-hover:translate-x-1 transition shadow-2xs">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 2. AREA GRAFIK EKSEKUTIF ANALYTICS (4-GRID) -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-                <!-- Grafik Donat -->
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-                    <h3 class="text-lg font-bold text-gray-700 mb-6 text-center">Perbandingan Status Arsip</h3>
-                    <div class="relative h-64 w-full flex justify-center">
+                <!-- Grafik 1: Komposisi Program BPJS Ketenagakerjaan -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-base font-bold text-gray-800 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path></svg>
+                                <span>Komposisi Program BPJS</span>
+                            </h3>
+                            <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-100">8 Klasifikasi</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-4">Distribusi proporsi berkas berdasarkan program jaminan dan kepesertaan BPJS.</p>
+                    </div>
+                    <div class="relative h-64 w-full flex justify-center items-center">
+                        <canvas id="programChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Grafik 2: Tren Aktivitas Kearsipan Bulanan -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-base font-bold text-gray-800 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                                <span>Tren Peminjaman &amp; Pengembalian</span>
+                            </h3>
+                            <span class="text-[11px] font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-md border border-sky-100">6 Bulan Terakhir</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-4">Volume sirkulasi dokumen keluar-masuk ruang arsip per periode bulanan.</p>
+                    </div>
+                    <div class="relative h-64 w-full flex justify-center items-center">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Grafik 3: Perbandingan Status Arsip -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-base font-bold text-gray-800 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span>Status Ketersediaan Fisik</span>
+                            </h3>
+                            <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-100">Tersedia vs Dipinjam</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-4">Perbandingan berkas yang siap di rak terhadap arsip yang sedang dipinjam unit kerja.</p>
+                    </div>
+                    <div class="relative h-60 w-full flex justify-center items-center">
                         <canvas id="statusChart"></canvas>
                     </div>
                 </div>
-                <!-- Grafik Batang -->
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-                    <h3 class="text-lg font-bold text-gray-700 mb-6 text-center">Distribusi Arsip per Ruangan</h3>
-                    <div class="relative h-64 w-full flex justify-center">
+
+                <!-- Grafik 4: Distribusi Arsip per Ruangan -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-base font-bold text-gray-800 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                                <span>Distribusi Arsip per Ruangan</span>
+                            </h3>
+                            <span class="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-md border border-indigo-100">Daya Tampung Depo</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-4">Sebaran total dokumen fisik yang disimpan pada tiap ruangan penyimpanan.</p>
+                    </div>
+                    <div class="relative h-60 w-full flex justify-center items-center">
                         <canvas id="ruanganChart"></canvas>
                     </div>
                 </div>
@@ -339,10 +474,17 @@
                                         </div>
                                     </div>
 
-                                    <div class="pt-3 border-t border-gray-100 flex items-center justify-between">
-                                        <span class="text-xs text-gray-500 font-medium">{{ $rakInfo['total_box'] }} Box terdaftar</span>
+                                    <div class="pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
+                                        <button type="button"
+                                                @click="bukaVisualRak('{{ $namaRuang }}', '{{ $namaRak }}', {{ $rakInfo['max_baris'] }}, {{ $rakInfo['total_arsip'] }}, {{ $rakInfo['total_box'] }}, {{ json_encode($rakInfo['detail_baris']) }})"
+                                                class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg shadow-2xs transition cursor-pointer"
+                                                title="Buka visualisasi tata letak lemari rak fisik 3D">
+                                            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                                            <span>Visual Rak</span>
+                                        </button>
+
                                         <a href="{{ route('arsip.index', ['ruangan' => $namaRuang, 'search' => $namaRak]) }}" class="text-xs font-bold text-emerald-600 hover:text-emerald-700 inline-flex items-center gap-1 transition">
-                                            <span>Lihat Berkas</span>
+                                            <span>Lihat Berkas ({{ $rakInfo['total_box'] }} Box)</span>
                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                                         </a>
                                     </div>
@@ -354,57 +496,281 @@
             </div>
 
         </div>
+
+        <!-- MODAL INTERAKTIF: VISUAL LEMARI RAK FISIK 3D -->
+        <div x-show="shelfModal" style="display: none;" class="fixed inset-0 z-50 flex items-center justify-center bg-gray-950/70 backdrop-blur-xs p-4 overflow-y-auto transition-opacity">
+            <div @click.away="shelfModal = false" class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden border border-gray-200 transform transition-all my-8 animate-in fade-in zoom-in-95 duration-150">
+                <!-- Modal Header -->
+                <div class="p-5 bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white flex items-center justify-between border-b border-emerald-800/40">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2.5 bg-emerald-500/20 text-emerald-400 rounded-xl border border-emerald-400/30">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-black text-lg text-white" x-text="selectedRak ? (selectedRak.rak + ' &bull; ' + selectedRak.ruang) : 'Visual Rak Fisik'"></h3>
+                                <span class="px-2 py-0.5 text-[11px] font-black rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Lemari Baja Fisik</span>
+                            </div>
+                            <p class="text-xs text-slate-300 font-medium mt-0.5">Representasi visual penempatan baris tingkat &amp; box arsip di gudang</p>
+                        </div>
+                    </div>
+                    <button type="button" @click="shelfModal = false" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Quick Stats Strip -->
+                <div class="px-6 py-3 bg-slate-50 border-b border-gray-200 flex flex-wrap items-center justify-between text-xs text-gray-600 gap-3">
+                    <div class="flex items-center gap-4">
+                        <span>Total Muatan: <strong class="text-gray-900" x-text="(selectedRak ? selectedRak.totalArsip : 0) + ' Berkas'"></strong></span>
+                        <span>&bull;</span>
+                        <span>Total Boks: <strong class="text-gray-900" x-text="(selectedRak ? selectedRak.totalBox : 0) + ' Box'"></strong></span>
+                        <span>&bull;</span>
+                        <span>Tinggi Rak: <strong class="text-emerald-700" x-text="(selectedRak ? selectedRak.maxBaris : 0) + ' Tingkat / Baris'"></strong></span>
+                    </div>
+                    <template x-if="selectedRak">
+                        <a :href="'{{ route('arsip.index') }}?ruangan=' + encodeURIComponent(selectedRak.ruang) + '&search=' + encodeURIComponent(selectedRak.rak)" class="font-bold text-emerald-700 hover:text-emerald-800 hover:underline inline-flex items-center gap-1">
+                            <span>Buka Semua Berkas di Rak Ini &rarr;</span>
+                        </a>
+                    </template>
+                </div>
+
+                <!-- Visual Shelving Unit Canvas -->
+                <div class="p-6 bg-slate-200/60 overflow-y-auto max-h-[65vh]">
+                    <template x-if="selectedRak">
+                        <!-- Struktur Lemari Rak Baja Fisik -->
+                        <div class="relative bg-gradient-to-b from-slate-100 to-slate-200 p-6 rounded-2xl border-4 border-slate-700 shadow-inner flex flex-col gap-6">
+                            <!-- Left & Right Steel Upright Beams with Holes -->
+                            <div class="absolute inset-y-0 left-0 w-3 bg-slate-800 flex flex-col justify-around py-3 items-center">
+                                <template x-for="n in 12" :key="n">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-900/80"></span>
+                                </template>
+                            </div>
+                            <div class="absolute inset-y-0 right-0 w-3 bg-slate-800 flex flex-col justify-around py-3 items-center">
+                                <template x-for="n in 12" :key="n">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-900/80"></span>
+                                </template>
+                            </div>
+
+                            <!-- Shelf Tiers from Max to 1 (Top to Bottom) -->
+                            <template x-for="barisNum in Array.from({length: selectedRak.maxBaris}, (_, i) => selectedRak.maxBaris - i)" :key="barisNum">
+                                <div class="px-4">
+                                    <!-- Header Baris & Indikator Kapasitas -->
+                                    <div class="flex items-center justify-between text-xs mb-1.5 px-1 font-bold">
+                                        <div class="flex items-center gap-2">
+                                            <span class="px-2 py-0.5 rounded bg-slate-800 text-white font-mono text-[11px]" x-text="'Tingkat ' + barisNum"></span>
+                                            <span class="text-slate-600 font-semibold" x-text="selectedRak.detailBaris[barisNum] && selectedRak.detailBaris[barisNum].total_arsip > 0 ? (selectedRak.detailBaris[barisNum].total_box + ' Box &bull; ' + selectedRak.detailBaris[barisNum].total_arsip + ' Berkas') : 'Slot Tersedia (Kosong)'"></span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Ruang Boks di Atas Papan Rak -->
+                                    <div class="min-h-[92px] bg-white/70 backdrop-blur-2xs rounded-t-xl border border-dashed border-slate-300 p-3 flex items-end gap-3 overflow-x-auto">
+                                        <!-- Jika ada Boks -->
+                                        <template x-if="selectedRak.detailBaris[barisNum] && selectedRak.detailBaris[barisNum].boxes.length > 0">
+                                            <div class="flex items-end gap-3 flex-wrap">
+                                                <template x-for="boxName in selectedRak.detailBaris[barisNum].boxes" :key="boxName">
+                                                    <a :href="'{{ route('katalog.box') }}?ruangan=' + encodeURIComponent(selectedRak.ruang) + '&rak=' + encodeURIComponent(selectedRak.rak) + '&baris=' + barisNum + '&box=' + encodeURIComponent(boxName)"
+                                                       target="_blank"
+                                                       class="group relative flex flex-col items-center justify-between w-24 h-20 bg-gradient-to-b from-amber-50 to-amber-100 hover:from-amber-100 hover:to-amber-200 border-2 border-amber-500/70 rounded-lg p-1.5 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-150 text-center cursor-pointer">
+                                                        
+                                                        <!-- Handle Cutout Slot -->
+                                                        <div class="w-7 h-1.5 bg-amber-400/90 rounded-full border border-amber-600/30"></div>
+                                                        
+                                                        <!-- Icon Box & Nama -->
+                                                        <div class="my-0.5">
+                                                            <div class="text-[11px] font-black text-amber-950 font-mono tracking-tight" x-text="boxName.toLowerCase().startsWith('box') ? boxName : ('Box ' + boxName)"></div>
+                                                            <div class="text-[9px] font-bold text-amber-700">Arsip BPJS</div>
+                                                        </div>
+
+                                                        <!-- Footer Box Pill -->
+                                                        <div class="w-full py-0.5 bg-amber-500 text-white rounded text-[9px] font-bold tracking-tight group-hover:bg-amber-600 transition">
+                                                            Buka Isi &rarr;
+                                                        </div>
+                                                    </a>
+                                                </template>
+                                            </div>
+                                        </template>
+
+                                        <!-- Jika Kosong -->
+                                        <template x-if="!selectedRak.detailBaris[barisNum] || selectedRak.detailBaris[barisNum].boxes.length === 0">
+                                            <div class="w-full h-16 flex items-center justify-center text-xs text-slate-400 font-medium italic">
+                                                <span>Rak Tingkat Ini Masih Tersedia untuk Penempatan Boks Baru</span>
+                                            </div>
+                                        </template>
+                                    </div>
+
+                                    <!-- Shelf Steel Plank (3D Bar) -->
+                                    <div class="h-3.5 bg-gradient-to-r from-slate-700 via-slate-600 to-slate-800 rounded-b-md shadow-md border-t-2 border-slate-500 flex items-center justify-center">
+                                        <div class="w-16 h-1 bg-slate-900/60 rounded-full"></div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="p-4 bg-white border-t border-gray-100 flex items-center justify-between">
+                    <span class="text-xs text-slate-500">Klik boks mana saja untuk melihat katalog dokumen arsip fisik di dalamnya.</span>
+                    <button type="button" @click="shelfModal = false" class="px-5 py-2 text-xs font-bold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl transition cursor-pointer">
+                        Tutup Visualizer
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Chart.js sudah dimuat lewat resources/js/app.js (npm), tidak lagi dari CDN -->
-    <!-- SCRIPT RENDER GRAFIK -->
+    <!-- SCRIPT RENDER GRAFIK EKSEKUTIF -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // 1. Render Grafik Status (Donat)
-            const ctxStatus = document.getElementById('statusChart').getContext('2d');
-            new Chart(ctxStatus, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Tersedia', 'Dipinjam'],
-                    datasets: [{
-                        data: [{{ $tersedia }}, {{ $dipinjam }}],
-                        backgroundColor: ['#10b981', '#f59e0b'], 
-                        borderWidth: 0,
-                        hoverOffset: 8
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { position: 'bottom', labels: { font: { family: "'Nunito', sans-serif", weight: 'bold' } } }
-                    }
-                }
-            });
+            const fontFamily = "'Nunito', sans-serif";
 
-            // 2. Render Grafik Ruangan (Batang)
-            const ctxRuangan = document.getElementById('ruanganChart').getContext('2d');
-            new Chart(ctxRuangan, {
-                type: 'bar',
-                data: {
-                    labels: {!! $labelRuangan !!},
-                    datasets: [{
-                        label: 'Total Arsip',
-                        data: {!! $dataRuangan !!},
-                        backgroundColor: '#059669', 
-                        borderRadius: 6,
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        y: { beginAtZero: true, ticks: { stepSize: 1 } },
-                        x: { grid: { display: false } }
+            // 1. Grafik Program BPJS (Donut)
+            const ctxProgram = document.getElementById('programChart');
+            if (ctxProgram) {
+                new Chart(ctxProgram.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: {!! $chartProgramLabels !!},
+                        datasets: [{
+                            data: {!! $chartProgramData !!},
+                            backgroundColor: {!! $chartProgramColors !!},
+                            borderWidth: 2,
+                            borderColor: '#ffffff',
+                            hoverOffset: 6
+                        }]
                     },
-                    plugins: { legend: { display: false } }
-                }
-            });
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'right',
+                                labels: {
+                                    boxWidth: 12,
+                                    font: { family: fontFamily, size: 11, weight: 'bold' },
+                                    padding: 8
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                        let val = context.parsed;
+                                        let pct = total > 0 ? ((val / total) * 100).toFixed(1) : 0;
+                                        return ` ${context.label}: ${val} berkas (${pct}%)`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 2. Grafik Tren Aktivitas Bulanan (Bar/Line Combo)
+            const ctxTrend = document.getElementById('trendChart');
+            if (ctxTrend) {
+                new Chart(ctxTrend.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: {!! $trendLabels !!},
+                        datasets: [
+                            {
+                                label: 'Peminjaman',
+                                data: {!! $trendPinjam !!},
+                                backgroundColor: 'rgba(5, 150, 105, 0.85)',
+                                borderColor: '#059669',
+                                borderRadius: 6,
+                                barPercentage: 0.6,
+                                categoryPercentage: 0.7
+                            },
+                            {
+                                label: 'Pengembalian',
+                                data: {!! $trendKembali !!},
+                                backgroundColor: 'rgba(2, 132, 199, 0.85)',
+                                borderColor: '#0284c7',
+                                borderRadius: 6,
+                                barPercentage: 0.6,
+                                categoryPercentage: 0.7
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { stepSize: 1, font: { family: fontFamily, size: 11 } },
+                                grid: { color: 'rgba(241, 245, 249, 1)' }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { font: { family: fontFamily, size: 11, weight: '600' } }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                align: 'end',
+                                labels: { boxWidth: 12, font: { family: fontFamily, weight: 'bold', size: 11 } }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 3. Render Grafik Status (Donat)
+            const ctxStatus = document.getElementById('statusChart');
+            if (ctxStatus) {
+                new Chart(ctxStatus.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Tersedia di Rak', 'Sedang Dipinjam'],
+                        datasets: [{
+                            data: [{{ $tersedia }}, {{ $dipinjam }}],
+                            backgroundColor: ['#10b981', '#f59e0b'], 
+                            borderWidth: 2,
+                            borderColor: '#ffffff',
+                            hoverOffset: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { font: { family: fontFamily, weight: 'bold', size: 11 } } }
+                        }
+                    }
+                });
+            }
+
+            // 4. Render Grafik Ruangan (Batang)
+            const ctxRuangan = document.getElementById('ruanganChart');
+            if (ctxRuangan) {
+                new Chart(ctxRuangan.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: {!! $labelRuangan !!},
+                        datasets: [{
+                            label: 'Total Arsip',
+                            data: {!! $dataRuangan !!},
+                            backgroundColor: '#059669', 
+                            borderRadius: 6,
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: { beginAtZero: true, ticks: { stepSize: 1, font: { family: fontFamily } }, grid: { color: '#f1f5f9' } },
+                            x: { grid: { display: false }, ticks: { font: { family: fontFamily, weight: 'bold' } } }
+                        },
+                        plugins: { legend: { display: false } }
+                    }
+                });
+            }
         });
     </script>
 </x-app-layout>

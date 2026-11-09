@@ -20,7 +20,7 @@
         </div>
     </x-slot>
 
-    <div class="py-10" x-data="{ showImportModal: false, previewModal: false, previewUrl: '', previewTitle: '', isPdf: false }">
+    <div class="py-10" x-data="{ showImportModal: false, previewModal: false, previewUrl: '', previewTitle: '', isPdf: false, qrModal: false, qrItem: null, qrType: 'berkas' }">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
 
             <x-flash />
@@ -70,6 +70,12 @@
                         <a href="{{ route('arsip.excel', request()->query()) }}" class="inline-flex items-center gap-2.5 bg-white hover:bg-gray-50 text-gray-700 hover:text-gray-900 border border-gray-300 font-semibold py-2.5 px-5 text-sm rounded-lg shadow-2xs hover:shadow-xs transition duration-200" title="Export data arsip ke spreadsheet Excel sesuai filter">
                             <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                             <span>Export Excel</span>
+                        </a>
+
+                        <!-- Berita Acara Usul Musnah ANRI -->
+                        <a href="{{ route('arsip.pdf.usulMusnah', request()->only('ruangan')) }}" target="_blank" class="inline-flex items-center gap-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 font-semibold py-2.5 px-4 text-sm rounded-lg shadow-2xs hover:shadow-xs transition duration-200" title="Cetak Berita Acara Usul Pemusnahan Arsip Standar ANRI (Jatuh tempo > 5 tahun)">
+                            <svg class="w-4 h-4 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            <span>Usul Musnah (ANRI)</span>
                         </a>
 
                         <!-- Hapus Terpilih (Bulk Delete) -->
@@ -137,6 +143,30 @@
                     </form>
                 </div>
             </div>
+
+            @if(request('retensi') === 'jatuh_tempo')
+                <!-- BANNER KHUSUS BERKAS JATUH TEMPO RETENSI ANRI -->
+                <div class="mb-6 bg-gradient-to-r from-rose-50 via-red-50 to-amber-50 border border-rose-200 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-2xs">
+                    <div class="flex items-start gap-3.5">
+                        <div class="p-2.5 bg-rose-100 text-rose-600 rounded-xl shrink-0 mt-0.5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-gray-900 text-sm sm:text-base flex items-center gap-2">
+                                <span>Filter Aktif: Berkas Jatuh Tempo Retensi (&gt; 5 Tahun)</span>
+                                <span class="px-2 py-0.5 text-[11px] font-black rounded-full bg-rose-600 text-white">{{ $arsips->total() }} Berkas</span>
+                            </h4>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-1">
+                                Berkas berikut telah melampaui jangka waktu simpan inaktif berdasarkan Jadwal Retensi Arsip (JRA) BPJS Ketenagakerjaan dan memenuhi kriteria penilaian pemusnahan berstandar ANRI.
+                            </p>
+                        </div>
+                    </div>
+                    <a href="{{ route('arsip.pdf.usulMusnah', request()->only('ruangan')) }}" target="_blank" class="shrink-0 inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        <span>Cetak Berita Acara ANRI (PDF)</span>
+                    </a>
+                </div>
+            @endif
 
             <form id="bulkDeleteForm" action="{{ route('arsip.bulkDelete') }}" method="POST" class="hidden">
                 @csrf
@@ -242,8 +272,17 @@
                                             </button>
                                         @endif
 
-                                        <a href="{{ route('arsip.qrcode', $arsip->id) }}" target="_blank" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg shadow-sm transition border border-slate-200" title="Cetak Label QR">
+                                        <!-- Pratinjau Live Label QR Modal -->
+                                        <button type="button" 
+                                                @click="qrItem = { id: {{ $arsip->id }}, kode: '{{ $arsip->kode_berkas }}', nama: {{ \Illuminate\Support\Js::from($arsip->nama_berkas) }}, ruangan: '{{ $arsip->ruangan }}', rak: '{{ $arsip->rak }}', baris: '{{ $arsip->baris }}', box: '{{ $arsip->box }}', tanggal: '{{ $arsip->tanggal_berkas ? \Carbon\Carbon::parse($arsip->tanggal_berkas)->format('d/m/Y') : '-' }}', printUrl: '{{ route('arsip.qrcode', $arsip->id) }}', boxUrl: '{{ route('arsip.qrcode.box', ['ruangan' => $arsip->ruangan, 'rak' => $arsip->rak, 'baris' => $arsip->baris, 'box' => $arsip->box]) }}' }; qrType = 'berkas'; qrModal = true;"
+                                                class="p-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg shadow-2xs transition border border-emerald-200 cursor-pointer" 
+                                                title="Pratinjau Live Stiker QR">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
+                                        </button>
+
+                                        <!-- Cetak Langsung Label QR -->
+                                        <a href="{{ route('arsip.qrcode', $arsip->id) }}" target="_blank" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg shadow-sm transition border border-slate-200" title="Cetak Label QR (Tab Baru)">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
                                         </a>
 
                                         <a href="{{ route('arsip.edit', $arsip->id) }}" class="p-1.5 bg-amber-50 hover:bg-amber-100 text-amber-600 rounded-lg shadow-sm transition border border-amber-200" title="Edit Arsip">
@@ -361,6 +400,93 @@
                         <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
                         <span>DOKUMEN RAHASIA BPJS KETENAGAKERJAAN &bull; DIAKSES OLEH {{ Auth::user()->name }} &bull; {{ now()->translatedFormat('d M Y H:i') }} WIB</span>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL PRATINJAU LIVE STIKER QR (Map Berkas & Boks) -->
+        <div x-show="qrModal" style="display: none;" class="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/60 backdrop-blur-xs p-4 transition-opacity">
+            <div @click.away="qrModal = false" class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-gray-100 transform transition-all animate-in fade-in zoom-in-95 duration-150">
+                <!-- Header Modal -->
+                <div class="p-5 bg-gradient-to-r from-emerald-600 to-teal-700 text-white flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="p-2 bg-white/20 rounded-xl backdrop-blur-xs">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-black text-base leading-tight">Live Pratinjau Stiker QR</h3>
+                            <p class="text-xs text-emerald-100 font-medium">Simulasi format stiker fisik sebelum dicetak</p>
+                        </div>
+                    </div>
+                    <button type="button" @click="qrModal = false" class="text-white/80 hover:text-white p-1 rounded-lg hover:bg-white/10 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Format Tab Switcher -->
+                <div class="p-4 bg-slate-50 border-b border-gray-100 flex gap-2">
+                    <button type="button" @click="qrType = 'berkas'" :class="qrType === 'berkas' ? 'bg-emerald-600 text-white font-bold shadow-xs' : 'bg-white text-gray-700 hover:bg-gray-100 font-semibold border border-gray-200'" class="flex-1 py-2 text-xs rounded-xl transition text-center cursor-pointer">
+                        🏷️ Format Map Berkas
+                    </button>
+                    <button type="button" @click="qrType = 'box'" :class="qrType === 'box' ? 'bg-emerald-600 text-white font-bold shadow-xs' : 'bg-white text-gray-700 hover:bg-gray-100 font-semibold border border-gray-200'" class="flex-1 py-2 text-xs rounded-xl transition text-center cursor-pointer">
+                        📦 Format Boks Arsip
+                    </button>
+                </div>
+
+                <!-- Body / Simulated Sticker Preview -->
+                <div class="p-6 bg-slate-100 flex justify-center items-center">
+                    <template x-if="qrItem">
+                        <!-- Kartu Stiker Simulasi Fisik -->
+                        <div class="w-[260px] bg-white rounded-xl p-5 border-2 border-dashed border-emerald-600 shadow-md text-center transition">
+                            <!-- Header Stiker -->
+                            <div class="bg-emerald-600 text-white py-1.5 px-2 rounded font-black text-xs tracking-wider uppercase mb-3">
+                                E-ARSIP BPJS
+                            </div>
+
+                            <!-- Konten Map Berkas -->
+                            <template x-if="qrType === 'berkas'">
+                                <div>
+                                    <div class="text-xl font-black text-slate-800 tracking-tight font-mono" x-text="qrItem.kode"></div>
+                                    <div class="text-[11px] text-gray-500 line-clamp-2 my-2 font-medium" x-text="qrItem.nama"></div>
+                                </div>
+                            </template>
+
+                            <!-- Konten Boks Arsip -->
+                            <template x-if="qrType === 'box'">
+                                <div>
+                                    <div class="text-lg font-black text-slate-800 tracking-tight font-mono" x-text="'BOKS: ' + qrItem.box"></div>
+                                    <div class="text-[11px] text-emerald-700 font-bold my-2" x-text="qrItem.ruangan + ' &bull; ' + qrItem.rak"></div>
+                                </div>
+                            </template>
+
+                            <!-- Kotak QR Simulasi -->
+                            <div class="my-3 p-3 bg-gray-50 border border-gray-200 rounded-lg flex flex-col items-center justify-center">
+                                <svg class="w-28 h-28 text-slate-800" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm-2 10h8v8H2v-8zm2 2v4h4v-4H4zm10-14h8v8h-8V2zm2 2v4h4V4h-4zm-1 10h2v2h-2v-2zm3 0h2v2h-2v-2zm2 2h2v2h-2v-2zm-4 2h2v2h-2v-2zm2 2h2v2h-2v-2zm2-4h2v2h-2v-2zm-7-2h2v2h-2v-2zm0 4h2v2h-2v-2z"/>
+                                </svg>
+                                <span class="text-[9px] text-gray-400 mt-1 font-mono tracking-tighter">QR Scanner BPJS Ready</span>
+                            </div>
+
+                            <!-- Footer Lokasi Fisik -->
+                            <div class="pt-2 border-t border-gray-200 text-[11px] font-bold text-emerald-700">
+                                <span x-text="qrItem.ruangan"></span>
+                                <div class="text-[10px] text-gray-500 font-normal mt-0.5" x-text="qrItem.rak + ' &bull; Baris ' + qrItem.baris + ' &bull; Box ' + qrItem.box"></div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Footer Actions -->
+                <div class="p-4 bg-white border-t border-gray-100 flex items-center justify-end gap-2.5">
+                    <button type="button" @click="qrModal = false" class="px-4 py-2 text-xs font-bold text-gray-600 hover:text-gray-800 bg-gray-100 hover:bg-gray-200 rounded-xl transition">
+                        Tutup
+                    </button>
+                    <template x-if="qrItem">
+                        <a :href="qrType === 'berkas' ? qrItem.printUrl : qrItem.boxUrl" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                            <span>Buka Halaman Cetak</span>
+                        </a>
+                    </template>
                 </div>
             </div>
         </div>

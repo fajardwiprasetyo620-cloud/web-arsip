@@ -27,7 +27,7 @@ class DashboardController extends Controller
 
         // Data kapasitas ruang & rak fisik (1 query in-memory collection)
         $kapasitasRuang = [];
-        $semuaArsip = Arsip::select('ruangan', 'rak', 'baris', 'box')->get();
+        $semuaArsip = Arsip::all();
 
         foreach (Arsip::KAPASITAS_BARIS as $ruang => $maxBaris) {
             $arsipRuang = $semuaArsip->where('ruangan', $ruang);
@@ -68,12 +68,83 @@ class DashboardController extends Controller
             ];
         }
 
+        // 1. Eksekutif Analytics: Komposisi Program BPJS Ketenagakerjaan
+        $programMap = [
+            'JHT' => ['label' => 'JHT (Hari Tua)', 'color' => '#059669'],
+            'JKK' => ['label' => 'JKK (Kecelakaan)', 'color' => '#0284c7'],
+            'JKM' => ['label' => 'JKM (Kematian)', 'color' => '#7c3aed'],
+            'JP'  => ['label' => 'JP (Pensiun)', 'color' => '#d97706'],
+            'JKP' => ['label' => 'JKP (Kehilangan Kerja)', 'color' => '#2563eb'],
+            'KPS' => ['label' => 'Kepesertaan', 'color' => '#0d9488'],
+            'KEU' => ['label' => 'Keuangan', 'color' => '#e11d48'],
+            'UMM' => ['label' => 'Umum / SDM', 'color' => '#475569'],
+        ];
+
+        $programCounts = array_fill_keys(array_keys($programMap), 0);
+        $programCounts['LAIN'] = 0;
+
+        foreach ($semuaArsip as $a) {
+            if (preg_match('/^([A-Za-z]+)/', (string) $a->kode_berkas, $m)) {
+                $code = strtoupper($m[1]);
+                if (isset($programCounts[$code])) {
+                    $programCounts[$code]++;
+                } else {
+                    $programCounts['LAIN']++;
+                }
+            } else {
+                $programCounts['LAIN']++;
+            }
+        }
+
+        $chartProgramLabels = [];
+        $chartProgramData = [];
+        $chartProgramColors = [];
+
+        foreach ($programCounts as $pCode => $count) {
+            if ($count > 0) {
+                $chartProgramLabels[] = $programMap[$pCode]['label'] ?? 'Lainnya';
+                $chartProgramData[] = $count;
+                $chartProgramColors[] = $programMap[$pCode]['color'] ?? '#94a3b8';
+            }
+        }
+
+        // 2. Eksekutif Analytics: Tren Peminjaman & Pengembalian Bulanan (6 Bulan Terakhir)
+        $trendLabels = [];
+        $trendPinjam = [];
+        $trendKembali = [];
+
+        for ($i = 5; $i >= 0; $i--) {
+            $d = now()->subMonths($i);
+            $trendLabels[] = $d->translatedFormat('M Y');
+            $startOfMonth = $d->copy()->startOfMonth()->toDateString();
+            $endOfMonth = $d->copy()->endOfMonth()->toDateString();
+
+            $trendPinjam[] = Peminjaman::whereBetween('tanggal_pinjam', [$startOfMonth, $endOfMonth])->count();
+            $trendKembali[] = Peminjaman::whereNotNull('tanggal_kembali')
+                ->whereBetween('tanggal_kembali', [$startOfMonth, $endOfMonth])
+                ->count();
+        }
+
+        // 3. Statistik Siklus Retensi JRA ANRI
+        $retensiCounts = [
+            'aktif' => $semuaArsip->where('status_retensi', 'Aktif')->count(),
+            'inaktif' => $semuaArsip->where('status_retensi', 'Inaktif')->count(),
+            'jatuh_tempo' => $semuaArsip->where('status_retensi', 'Jatuh Tempo')->count(),
+        ];
+
         return view('dashboard', [
             'totalArsip' => (int) $stat->total,
             'tersedia' => (int) $stat->tersedia,
             'dipinjam' => (int) $stat->dipinjam,
             'labelRuangan' => $arsipPerRuangan->pluck('ruangan')->toJson(),
             'dataRuangan' => $arsipPerRuangan->pluck('total')->toJson(),
+            'chartProgramLabels' => json_encode($chartProgramLabels),
+            'chartProgramData' => json_encode($chartProgramData),
+            'chartProgramColors' => json_encode($chartProgramColors),
+            'trendLabels' => json_encode($trendLabels),
+            'trendPinjam' => json_encode($trendPinjam),
+            'trendKembali' => json_encode($trendKembali),
+            'retensiCounts' => $retensiCounts,
             'peminjamanTerbaru' => Peminjaman::with('arsip')->latest()->take(5)->get(),
             'jumlahTerlambat' => Peminjaman::terlambat()->count(),
             'peminjamanTerlambat' => Peminjaman::with('arsip')->terlambat()->orderBy('tenggat_waktu')->take(5)->get(),
