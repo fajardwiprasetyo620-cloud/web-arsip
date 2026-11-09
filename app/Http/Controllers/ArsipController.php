@@ -269,13 +269,15 @@ class ArsipController extends Controller
 
     public function printQr(Request $request, Arsip $arsip)
     {
-        $pakaiIp = $request->boolean('use_ip') || $request->has('ip');
-        $lanIp = gethostbyname(gethostname());
-        $customIp = $request->get('ip') ?: $lanIp;
-
         $hostSaatIni = $request->getHost();
         $alamatLokal = str_ends_with($hostSaatIni, '.test')
             || in_array($hostSaatIni, ['localhost', '127.0.0.1', '::1'], true);
+
+        $lanIp = gethostbyname(gethostname());
+        $customIp = $request->get('ip') ?: $lanIp;
+
+        // Jika di environment lokal (.test / localhost), defaultkan ke IP LAN agar bisa di-scan langsung oleh Google Lens / Kamera HP
+        $pakaiIp = $alamatLokal ? ! $request->boolean('use_domain') : ($request->boolean('use_ip') || $request->has('ip'));
 
         if ($pakaiIp) {
             $url = "http://{$customIp}/web-arsip/public/katalog/{$arsip->id}";

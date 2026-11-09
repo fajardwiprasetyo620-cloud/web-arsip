@@ -42,7 +42,7 @@
             || in_array($hostSaatIni, ['localhost', '127.0.0.1', '::1'], true);
 
         $lanIp = gethostbyname(gethostname());
-        $pakaiIp = request()->boolean('use_ip') || request('ip') !== null;
+        $pakaiIp = $alamatLokal ? ! request()->boolean('use_domain') : (request()->boolean('use_ip') || request('ip') !== null);
         $customIp = request('ip') ?: $lanIp;
 
         $targetUrl = function($arsipId) use ($pakaiIp, $customIp) {
@@ -59,20 +59,19 @@
             <p>Alamat yang tertanam di QR: <code>{{ $pakaiIp ? "http://{$customIp}/web-arsip/public/katalog/..." : url('/katalog/...') }}</code></p>
             <p>Tips cetak: kertas A4, skala 100%, matikan &quot;Headers and footers&quot;. Satu lembar muat sekitar 12 label.</p>
             @if ($alamatLokal)
-                <p class="peringatan">
-                    Alamat ini hanya dikenal oleh komputer ini, jadi QR yang dicetak tidak akan terbuka dari HP.
-                    Untuk HP, buka halaman ini lewat alamat IP laptop (misalnya http://192.168.x.x:8000), lalu cetak ulang.
-                </p>
                 <div style="margin-top: 8px;">
                     @if ($pakaiIp)
                         <span style="display: inline-block; background: #059669; color: white; padding: 4px 10px; border-radius: 6px; font-weight: bold; font-size: 11px; margin-right: 8px;">
-                            QR memakai IP: {{ $customIp }} (Bisa di-scan dari HP)
+                            Siap Scan HP via IP LAN: {{ $customIp }} (Alamat .test hanya dikenal oleh komputer ini)
                         </span>
-                        <a href="{{ request()->fullUrlWithQuery(['use_ip' => null, 'ip' => null]) }}" style="color: #4b5563; font-size: 11px; text-decoration: underline;">
-                            Kembalikan ke Alamat Standar (.test)
+                        <a href="{{ request()->fullUrlWithQuery(['use_domain' => 1]) }}" style="color: #4b5563; font-size: 11px; text-decoration: underline;">
+                            Ganti ke Alamat Standar (.test)
                         </a>
                     @else
-                        <a href="{{ request()->fullUrlWithQuery(['use_ip' => 1]) }}" style="display: inline-block; background: #059669; color: white; padding: 6px 12px; border-radius: 6px; font-weight: bold; text-decoration: none; font-size: 12px;">
+                        <p class="peringatan">
+                            Alamat ini hanya dikenal oleh komputer ini, jadi QR yang dicetak tidak akan terbuka dari HP.
+                        </p>
+                        <a href="{{ request()->fullUrlWithQuery(['use_domain' => null]) }}" style="display: inline-block; background: #059669; color: white; padding: 6px 12px; border-radius: 6px; font-weight: bold; text-decoration: none; font-size: 12px;">
                             Ubah QR ke IP Laptop ({{ $lanIp }}) agar Bisa di-Scan dari HP
                         </a>
                     @endif

@@ -101,26 +101,28 @@
 
         @if ($alamatLokal)
             <!-- Helper Kompatibilitas Scan HP (Clean Pill Banner) -->
-            <div class="bg-amber-50/90 border-t border-amber-200 px-4 py-2 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2">
+            <div class="{{ $pakaiIp ? 'bg-emerald-50 border-t border-emerald-200 text-emerald-950' : 'bg-amber-50/90 border-t border-amber-200 text-amber-900' }} px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                    <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                    <span>
-                        <strong>Tips Scan Kamera HP:</strong> Alamat <code>{{ request()->getHost() }}</code> hanya dikenali laptop ini.
-                        @if ($pakaiIp)
-                            QR saat ini sudah memakai IP LAN: <code class="font-bold text-emerald-800">{{ $customIp }}</code> (Siap scan via HP).
-                        @else
-                            Ubah QR ke IP Laptop agar bisa di-scan dari HP.
-                        @endif
-                    </span>
+                    @if ($pakaiIp)
+                        <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span>
+                            <strong>Siap Scan Kamera HP / Google Lens:</strong> Barcode aktif memakai IP Wi-Fi Laptop: <code class="font-bold text-emerald-800 bg-emerald-100/80 px-1.5 py-0.5 rounded">{{ $customIp }}</code>. Dokumen dapat langsung dibuka via smartphone di jaringan yang sama.
+                        </span>
+                    @else
+                        <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        <span>
+                            <strong>Mode Domain Lokal:</strong> Barcode saat ini memakai domain <code>{{ request()->getHost() }}</code> (hanya terbaca di laptop).
+                        </span>
+                    @endif
                 </div>
                 <div>
                     @if ($pakaiIp)
-                        <a href="{{ request()->fullUrlWithQuery(['use_ip' => null, 'ip' => null]) }}" class="text-xs text-amber-800 underline hover:text-amber-950 font-semibold">
-                            Kembalikan ke .test
+                        <a href="{{ request()->fullUrlWithQuery(['use_domain' => 1]) }}" class="text-xs text-emerald-800 underline hover:text-emerald-950 font-semibold">
+                            Ganti ke domain (.test)
                         </a>
                     @else
-                        <a href="{{ request()->fullUrlWithQuery(['use_ip' => 1]) }}" class="inline-flex items-center gap-1 px-2.5 py-1 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-md shadow-2xs transition">
-                            Ubah ke IP ({{ $lanIp }})
+                        <a href="{{ request()->fullUrlWithQuery(['use_domain' => null]) }}" class="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-md shadow-2xs transition">
+                            Ganti ke IP HP ({{ $lanIp }})
                         </a>
                     @endif
                 </div>
