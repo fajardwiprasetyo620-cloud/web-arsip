@@ -186,9 +186,10 @@
                                 <th class="py-4 px-4 text-center w-10">
                                     <input type="checkbox" id="selectAll" class="rounded border-gray-300 text-emerald-600 shadow-sm focus:ring-emerald-500 cursor-pointer">
                                 </th>
-                                <th class="py-4 px-4 font-bold text-sm text-slate-700 whitespace-nowrap">Kode Berkas</th>
-                                <th class="py-4 px-4 font-bold text-sm text-slate-700 w-1/3">Nama Berkas</th>
-                                <th class="py-4 px-4 font-bold text-sm text-slate-700 text-left">Lokasi Fisik</th>
+                                <th class="py-4 px-4 font-bold text-sm text-slate-700 whitespace-nowrap">Kode Klasifikasi</th>
+                                <th class="py-4 px-4 font-bold text-sm text-slate-700 w-1/3">Uraian Masalah &amp; Tenaga Kerja</th>
+                                <th class="py-4 px-4 font-bold text-sm text-slate-700 text-left whitespace-nowrap">Voucher Bayar</th>
+                                <th class="py-4 px-4 font-bold text-sm text-slate-700 text-left whitespace-nowrap">Lokasi Fisik</th>
                                 <th class="py-4 px-4 font-bold text-sm text-slate-700 text-center whitespace-nowrap">Status</th>
                                 <th class="py-4 px-4 font-bold text-sm text-slate-700 text-center whitespace-nowrap">Aksi</th>
                             </tr>
@@ -199,9 +200,28 @@
                                 <td class="py-3 px-4 text-center">
                                     <input type="checkbox" value="{{ $arsip->id }}" class="arsip-checkbox rounded border-gray-300 text-emerald-600 shadow-sm focus:ring-emerald-500 cursor-pointer">
                                 </td>
-                                <td class="py-3 px-4 font-bold text-sm text-emerald-700 whitespace-nowrap">{{ $arsip->kode_berkas }}</td>
+                                <td class="py-3 px-4 text-sm whitespace-nowrap">
+                                    <div class="font-bold text-emerald-700">{{ $arsip->kode_berkas }}</div>
+                                    @if($arsip->nomor_penetapan)
+                                        <div class="text-xs text-gray-500 font-mono mt-0.5">Penetapan: <span class="font-semibold text-gray-700">{{ $arsip->nomor_penetapan }}</span></div>
+                                    @endif
+                                    @if($arsip->kode_transaksi)
+                                        <div class="text-[11px] text-gray-400 font-mono">Trx: {{ $arsip->kode_transaksi }}</div>
+                                    @endif
+                                </td>
                                 <td class="py-3 px-4 text-sm text-gray-800 leading-snug">
-                                    <div class="font-medium text-gray-900">{{ $arsip->nama_berkas }}</div>
+                                    @if($arsip->nama_tenaga_kerja)
+                                        <div class="font-bold text-gray-900 flex items-center gap-1.5 flex-wrap">
+                                            <span>{{ $arsip->nama_tenaga_kerja }}</span>
+                                            @if($arsip->nomor_kpj)
+                                                <span class="text-[11px] font-mono font-medium bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-200">KPJ: {{ $arsip->nomor_kpj }}</span>
+                                            @endif
+                                        </div>
+                                        <div class="text-xs text-gray-600 mt-0.5 font-medium">{{ $arsip->nama_perusahaan ?? $arsip->nama_berkas }}</div>
+                                    @else
+                                        <div class="font-medium text-gray-900">{{ $arsip->nama_berkas }}</div>
+                                    @endif
+
                                     <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
                                         @if($arsip->file_dokumen)
                                             <a href="{{ route('arsip.file', $arsip) }}" target="_blank" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition shadow-2xs" title="Lihat dokumen digital">
@@ -219,7 +239,34 @@
                                             <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                             <span>{{ $arsip->status_retensi }} ({{ $arsip->umur_tahun }} th)</span>
                                         </span>
+
+                                        @if($arsip->tingkat_perkembangan)
+                                            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 uppercase">
+                                                {{ $arsip->tingkat_perkembangan }}
+                                            </span>
+                                        @endif
                                     </div>
+                                </td>
+
+                                <td class="py-3 px-4 whitespace-nowrap">
+                                    @if($arsip->jumlah_bayar > 0)
+                                        <div class="font-extrabold text-sm text-emerald-700">{{ $arsip->formatted_jumlah_bayar }}</div>
+                                    @else
+                                        <div class="text-xs text-gray-400 italic">Non-Finansial</div>
+                                    @endif
+
+                                    @if($arsip->bank)
+                                        <div class="text-xs text-gray-600 font-medium mt-0.5">
+                                            {{ $arsip->bank }}
+                                            @if($arsip->nomor_rekening)
+                                                <span class="text-[11px] text-gray-500 font-mono">({{ $arsip->nomor_rekening }})</span>
+                                            @endif
+                                        </div>
+                                    @endif
+
+                                    @if($arsip->atas_nama)
+                                        <div class="text-[11px] text-gray-500 truncate max-w-[170px]" title="Atas Nama: {{ $arsip->atas_nama }}">a.n. {{ $arsip->atas_nama }}</div>
+                                    @endif
                                 </td>
                                 
                                 <td class="py-3 px-4">

@@ -70,14 +70,17 @@ class DashboardController extends Controller
 
         // 1. Eksekutif Analytics: Komposisi Program BPJS Ketenagakerjaan
         $programMap = [
-            'JHT' => ['label' => 'JHT (Hari Tua)', 'color' => '#059669'],
-            'JKK' => ['label' => 'JKK (Kecelakaan)', 'color' => '#0284c7'],
-            'JKM' => ['label' => 'JKM (Kematian)', 'color' => '#7c3aed'],
-            'JP'  => ['label' => 'JP (Pensiun)', 'color' => '#d97706'],
-            'JKP' => ['label' => 'JKP (Kehilangan Kerja)', 'color' => '#2563eb'],
-            'KPS' => ['label' => 'Kepesertaan', 'color' => '#0d9488'],
-            'KEU' => ['label' => 'Keuangan', 'color' => '#e11d48'],
-            'UMM' => ['label' => 'Umum / SDM', 'color' => '#475569'],
+            'JHT'   => ['label' => 'JHT (Hari Tua)', 'color' => '#059669'],
+            'JKK'   => ['label' => 'JKK (Kecelakaan)', 'color' => '#0284c7'],
+            'JKM'   => ['label' => 'JKM (Kematian)', 'color' => '#7c3aed'],
+            'JP'    => ['label' => 'JP (Pensiun)', 'color' => '#d97706'],
+            'JKP'   => ['label' => 'JKP (Kehilangan Kerja)', 'color' => '#2563eb'],
+            'PU'    => ['label' => 'PU (Penerima Upah)', 'color' => '#0d9488'],
+            'BPU'   => ['label' => 'BPU (Bukan Penerima Upah)', 'color' => '#ea580c'],
+            'JAKON' => ['label' => 'Jasa Konstruksi (Jakon)', 'color' => '#0891b2'],
+            'KPS'   => ['label' => 'Kepesertaan', 'color' => '#10b981'],
+            'KEU'   => ['label' => 'Keuangan', 'color' => '#e11d48'],
+            'UMM'   => ['label' => 'Umum / SDM', 'color' => '#475569'],
         ];
 
         $programCounts = array_fill_keys(array_keys($programMap), 0);

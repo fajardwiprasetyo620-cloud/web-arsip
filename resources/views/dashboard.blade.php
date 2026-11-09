@@ -477,15 +477,18 @@
                                     <div class="pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
                                         <button type="button"
                                                 @click="bukaVisualRak('{{ $namaRuang }}', '{{ $namaRak }}', {{ $rakInfo['max_baris'] }}, {{ $rakInfo['total_arsip'] }}, {{ $rakInfo['total_box'] }}, {{ json_encode($rakInfo['detail_baris']) }})"
-                                                class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg shadow-2xs transition cursor-pointer"
+                                                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg shadow-2xs transition cursor-pointer"
                                                 title="Buka visualisasi tata letak lemari rak fisik 3D">
                                             <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
                                             <span>Visual Rak</span>
                                         </button>
 
-                                        <a href="{{ route('arsip.index', ['ruangan' => $namaRuang, 'search' => $namaRak]) }}" class="text-xs font-bold text-emerald-600 hover:text-emerald-700 inline-flex items-center gap-1 transition">
-                                            <span>Lihat Berkas ({{ $rakInfo['total_box'] }} Box)</span>
-                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                        <a href="{{ route('arsip.index', ['ruangan' => $namaRuang, 'search' => $namaRak]) }}" class="group text-right flex flex-col items-end text-emerald-600 hover:text-emerald-700 transition">
+                                            <span class="inline-flex items-center gap-1 text-xs font-bold">
+                                                <span>Lihat Berkas</span>
+                                                <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                            </span>
+                                            <span class="text-[11px] font-medium text-emerald-700/80">({{ $rakInfo['total_box'] }} Box)</span>
                                         </a>
                                     </div>
                                 </div>
@@ -497,36 +500,36 @@
 
         </div>
 
-        <!-- MODAL INTERAKTIF: VISUAL LEMARI RAK FISIK 3D -->
-        <div x-show="shelfModal" style="display: none;" class="fixed inset-0 z-50 overflow-y-auto p-3 sm:p-4 flex items-center justify-center bg-gray-950/70 backdrop-blur-xs transition-opacity">
-            <div @click.away="shelfModal = false" class="relative bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[calc(100vh-2rem)] flex flex-col my-auto overflow-hidden border border-gray-200 transform transition-all animate-in fade-in zoom-in-95 duration-150">
+        <!-- MODAL INTERAKTIF: VISUAL LEMARI RAK FISIK 3D (TEMA BPJS EMERALD) -->
+        <div x-show="shelfModal" style="display: none;" class="fixed inset-0 z-50 overflow-y-auto p-3 sm:p-4 flex items-center justify-center bg-emerald-950/60 backdrop-blur-xs transition-opacity">
+            <div @click.away="shelfModal = false" class="relative bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[calc(100vh-2rem)] flex flex-col my-auto overflow-hidden border border-emerald-100 transform transition-all animate-in fade-in zoom-in-95 duration-150">
                 <!-- Modal Header (shrink-0) -->
-                <div class="p-4 sm:p-5 bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white flex items-center justify-between border-b border-emerald-800/40 shrink-0">
+                <div class="p-4 sm:p-5 bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-800 text-white flex items-center justify-between border-b border-emerald-600/40 shrink-0">
                     <div class="flex items-center gap-3">
-                        <div class="p-2.5 bg-emerald-500/20 text-emerald-400 rounded-xl border border-emerald-400/30">
+                        <div class="p-2.5 bg-white/15 text-white rounded-xl border border-white/20 backdrop-blur-xs shadow-inner">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
                         </div>
                         <div>
                             <div class="flex items-center gap-2">
-                                <h3 class="font-black text-base sm:text-lg text-white" x-text="selectedRak ? (selectedRak.rak + ' &bull; ' + selectedRak.ruang) : 'Visual Rak Fisik'"></h3>
-                                <span class="px-2 py-0.5 text-[11px] font-black rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Lemari Baja Fisik</span>
+                                <h3 class="font-extrabold text-base sm:text-lg text-white" x-text="selectedRak ? (selectedRak.rak + ' &bull; ' + selectedRak.ruang) : 'Visual Rak Fisik'"></h3>
+                                <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-emerald-500/30 text-emerald-100 border border-emerald-400/30">Lemari Rak BPJS</span>
                             </div>
-                            <p class="text-xs text-slate-300 font-medium mt-0.5">Representasi visual penempatan baris tingkat &amp; box arsip di gudang</p>
+                            <p class="text-xs text-emerald-100/90 font-medium mt-0.5">Representasi visual penempatan baris tingkat &amp; box arsip di gudang</p>
                         </div>
                     </div>
-                    <button type="button" @click="shelfModal = false" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition">
+                    <button type="button" @click="shelfModal = false" class="text-emerald-100 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                     </button>
                 </div>
 
                 <!-- Quick Stats Strip (shrink-0) -->
-                <div class="px-4 sm:px-6 py-2.5 bg-slate-50 border-b border-gray-200 flex flex-wrap items-center justify-between text-xs text-gray-600 gap-2 shrink-0">
-                    <div class="flex items-center gap-3 sm:gap-4 flex-wrap">
-                        <span>Total Muatan: <strong class="text-gray-900" x-text="(selectedRak ? selectedRak.totalArsip : 0) + ' Berkas'"></strong></span>
-                        <span>&bull;</span>
-                        <span>Total Boks: <strong class="text-gray-900" x-text="(selectedRak ? selectedRak.totalBox : 0) + ' Box'"></strong></span>
-                        <span>&bull;</span>
-                        <span>Tinggi Rak: <strong class="text-emerald-700" x-text="(selectedRak ? selectedRak.maxBaris : 0) + ' Tingkat / Baris'"></strong></span>
+                <div class="px-4 sm:px-6 py-2.5 bg-emerald-50/80 border-b border-emerald-100 flex flex-wrap items-center justify-between text-xs text-emerald-900 gap-2 shrink-0">
+                    <div class="flex items-center gap-3 sm:gap-4 flex-wrap font-medium">
+                        <span>Total Muatan: <strong class="text-emerald-950 font-bold" x-text="(selectedRak ? selectedRak.totalArsip : 0) + ' Berkas'"></strong></span>
+                        <span class="text-emerald-300">&bull;</span>
+                        <span>Total Boks: <strong class="text-emerald-950 font-bold" x-text="(selectedRak ? selectedRak.totalBox : 0) + ' Box'"></strong></span>
+                        <span class="text-emerald-300">&bull;</span>
+                        <span>Tinggi Rak: <strong class="text-emerald-700 font-bold" x-text="(selectedRak ? selectedRak.maxBaris : 0) + ' Tingkat / Baris'"></strong></span>
                     </div>
                     <template x-if="selectedRak">
                         <a :href="'{{ route('arsip.index') }}?ruangan=' + encodeURIComponent(selectedRak.ruang) + '&search=' + encodeURIComponent(selectedRak.rak)" class="font-bold text-emerald-700 hover:text-emerald-800 hover:underline inline-flex items-center gap-1">
@@ -536,19 +539,19 @@
                 </div>
 
                 <!-- Visual Shelving Unit Canvas (flex-1 overflow-y-auto) -->
-                <div class="p-4 sm:p-6 bg-slate-200/60 overflow-y-auto flex-1 min-h-0">
+                <div class="p-4 sm:p-6 bg-emerald-50/30 overflow-y-auto flex-1 min-h-0">
                     <template x-if="selectedRak">
-                        <!-- Struktur Lemari Rak Baja Fisik -->
-                        <div class="relative bg-gradient-to-b from-slate-100 to-slate-200 p-6 rounded-2xl border-4 border-slate-700 shadow-inner flex flex-col gap-6">
+                        <!-- Struktur Lemari Rak Baja Fisik (Tema Hijau BPJS) -->
+                        <div class="relative bg-white p-6 rounded-2xl border-4 border-emerald-700 shadow-md flex flex-col gap-6">
                             <!-- Left & Right Steel Upright Beams with Holes -->
-                            <div class="absolute inset-y-0 left-0 w-3 bg-slate-800 flex flex-col justify-around py-3 items-center">
+                            <div class="absolute inset-y-0 left-0 w-3 bg-emerald-900 flex flex-col justify-around py-3 items-center">
                                 <template x-for="n in 12" :key="n">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-900/80"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-950"></span>
                                 </template>
                             </div>
-                            <div class="absolute inset-y-0 right-0 w-3 bg-slate-800 flex flex-col justify-around py-3 items-center">
+                            <div class="absolute inset-y-0 right-0 w-3 bg-emerald-900 flex flex-col justify-around py-3 items-center">
                                 <template x-for="n in 12" :key="n">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-900/80"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-950"></span>
                                 </template>
                             </div>
 
@@ -558,23 +561,23 @@
                                     <!-- Header Baris & Indikator Kapasitas -->
                                     <div class="flex items-center justify-between text-xs mb-1.5 px-1 font-bold">
                                         <div class="flex items-center gap-2">
-                                            <span class="px-2 py-0.5 rounded bg-slate-800 text-white font-mono text-[11px]" x-text="'Tingkat ' + barisNum"></span>
-                                            <span class="text-slate-600 font-semibold" x-text="selectedRak.detailBaris[barisNum] && selectedRak.detailBaris[barisNum].total_arsip > 0 ? (selectedRak.detailBaris[barisNum].total_box + ' Box &bull; ' + selectedRak.detailBaris[barisNum].total_arsip + ' Berkas') : 'Slot Tersedia (Kosong)'"></span>
+                                            <span class="px-2 py-0.5 rounded bg-emerald-800 text-white font-mono text-[11px]" x-text="'Tingkat ' + barisNum"></span>
+                                            <span class="text-emerald-900 font-semibold" x-text="selectedRak.detailBaris[barisNum] && selectedRak.detailBaris[barisNum].total_arsip > 0 ? (selectedRak.detailBaris[barisNum].total_box + ' Box &bull; ' + selectedRak.detailBaris[barisNum].total_arsip + ' Berkas') : 'Slot Tersedia (Kosong)'"></span>
                                         </div>
                                     </div>
 
                                     <!-- Ruang Boks di Atas Papan Rak -->
-                                    <div class="min-h-[92px] bg-white/70 backdrop-blur-2xs rounded-t-xl border border-dashed border-slate-300 p-3 flex items-end gap-3 overflow-x-auto">
+                                    <div class="min-h-[92px] bg-slate-50/70 rounded-t-xl border border-dashed border-emerald-200 p-3 flex items-end gap-3 overflow-x-auto">
                                         <!-- Jika ada Boks -->
                                         <template x-if="selectedRak.detailBaris[barisNum] && selectedRak.detailBaris[barisNum].boxes.length > 0">
                                             <div class="flex items-end gap-3 flex-wrap">
                                                 <template x-for="boxName in selectedRak.detailBaris[barisNum].boxes" :key="boxName">
                                                     <a :href="'{{ route('katalog.box') }}?ruangan=' + encodeURIComponent(selectedRak.ruang) + '&rak=' + encodeURIComponent(selectedRak.rak) + '&baris=' + barisNum + '&box=' + encodeURIComponent(boxName)"
                                                        target="_blank"
-                                                       class="group relative flex flex-col items-center justify-between w-24 h-20 bg-gradient-to-b from-amber-50 to-amber-100 hover:from-amber-100 hover:to-amber-200 border-2 border-amber-500/70 rounded-lg p-1.5 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-150 text-center cursor-pointer">
+                                                       class="group relative flex flex-col items-center justify-between w-24 h-20 bg-gradient-to-b from-amber-50 to-amber-100 hover:from-amber-100 hover:to-amber-200 border-2 border-amber-500 rounded-lg p-1.5 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-150 text-center cursor-pointer">
                                                         
                                                         <!-- Handle Cutout Slot -->
-                                                        <div class="w-7 h-1.5 bg-amber-400/90 rounded-full border border-amber-600/30"></div>
+                                                        <div class="w-7 h-1.5 bg-amber-400 rounded-full border border-amber-600/30"></div>
                                                         
                                                         <!-- Icon Box & Nama -->
                                                         <div class="my-0.5">
@@ -583,7 +586,7 @@
                                                         </div>
 
                                                         <!-- Footer Box Pill -->
-                                                        <div class="w-full py-0.5 bg-amber-500 text-white rounded text-[9px] font-bold tracking-tight group-hover:bg-amber-600 transition">
+                                                        <div class="w-full py-0.5 bg-emerald-600 group-hover:bg-emerald-700 text-white rounded text-[9px] font-bold tracking-tight transition">
                                                             Buka Isi &rarr;
                                                         </div>
                                                     </a>
@@ -593,15 +596,15 @@
 
                                         <!-- Jika Kosong -->
                                         <template x-if="!selectedRak.detailBaris[barisNum] || selectedRak.detailBaris[barisNum].boxes.length === 0">
-                                            <div class="w-full h-16 flex items-center justify-center text-xs text-slate-400 font-medium italic">
+                                            <div class="w-full h-16 flex items-center justify-center text-xs text-emerald-600/70 font-medium italic">
                                                 <span>Rak Tingkat Ini Masih Tersedia untuk Penempatan Boks Baru</span>
                                             </div>
                                         </template>
                                     </div>
 
-                                    <!-- Shelf Steel Plank (3D Bar) -->
-                                    <div class="h-3.5 bg-gradient-to-r from-slate-700 via-slate-600 to-slate-800 rounded-b-md shadow-md border-t-2 border-slate-500 flex items-center justify-center">
-                                        <div class="w-16 h-1 bg-slate-900/60 rounded-full"></div>
+                                    <!-- Shelf Steel Plank (3D Bar Tema Emerald) -->
+                                    <div class="h-3.5 bg-gradient-to-r from-emerald-800 via-emerald-700 to-emerald-900 rounded-b-md shadow-md border-t-2 border-emerald-500 flex items-center justify-center">
+                                        <div class="w-16 h-1 bg-emerald-950/60 rounded-full"></div>
                                     </div>
                                 </div>
                             </template>
@@ -610,9 +613,9 @@
                 </div>
 
                 <!-- Modal Footer (shrink-0) -->
-                <div class="p-3 sm:p-4 bg-white border-t border-gray-100 flex items-center justify-between shrink-0">
-                    <span class="text-xs text-slate-500">Klik boks mana saja untuk melihat katalog dokumen arsip fisik di dalamnya.</span>
-                    <button type="button" @click="shelfModal = false" class="px-4 py-2 text-xs font-bold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl transition cursor-pointer">
+                <div class="p-3 sm:p-4 bg-white border-t border-emerald-100 flex items-center justify-between shrink-0">
+                    <span class="text-xs text-gray-500">Klik boks mana saja untuk melihat katalog dokumen arsip fisik di dalamnya.</span>
+                    <button type="button" @click="shelfModal = false" class="px-4 py-2 text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition cursor-pointer">
                         Tutup Visualizer
                     </button>
                 </div>

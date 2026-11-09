@@ -99,7 +99,15 @@ class ArsipController extends Controller
             'baris' => 'Baris',
             'box' => 'Box',
             'kode_berkas' => 'Kode Berkas',
+            'nomor_penetapan' => 'Nomor Penetapan',
+            'kode_transaksi' => 'Kode Transaksi',
             'nama_berkas' => 'Nama Berkas',
+            'nomor_kpj' => 'Nomor KPJ',
+            'nama_tenaga_kerja' => 'Nama Tenaga Kerja',
+            'nama_perusahaan' => 'Nama Perusahaan',
+            'jumlah_bayar' => 'Jumlah Bayar',
+            'bank' => 'Bank',
+            'nomor_rekening' => 'Nomor Rekening',
             'tanggal_berkas' => 'Tanggal Berkas',
         ];
         foreach ($label as $kolom => $nama) {

@@ -46,8 +46,28 @@ class ArsipImport implements ToModel, WithBatchInserts, WithChunkReading, WithHe
             return null;
         }
 
-        $kode = $this->nilaiTeks($row['kode_berkas'] ?? null);
+        $kode = $this->nilaiTeks($row['kode_klasifikasi'] ?? $row['kode_berkas'] ?? $row['kode'] ?? null);
         $nama = $this->nilaiTeks($row['nama_berkas'] ?? null);
+
+        // Ekstraksi data LPK jika format resmi BPJS Ketenagakerjaan
+        $noKpjDanNama = $this->nilaiTeks($row['no_kpj_dan_nama_tenaga_kerja'] ?? $row['tenaga_kerja'] ?? null);
+        $namaPerusahaan = $this->nilaiTeks($row['nama_perusahaan'] ?? $row['perusahaan'] ?? null);
+        $nomorKpj = $this->nilaiTeks($row['nomor_kpj'] ?? null);
+        $namaTenagaKerja = $this->nilaiTeks($row['nama_tenaga_kerja'] ?? null);
+
+        if ($noKpjDanNama !== '' && ($nomorKpj === '' || $namaTenagaKerja === '')) {
+            // Contoh format: "24108186470 FERRY"
+            if (preg_match('/^(\d+)\s+(.+)$/', $noKpjDanNama, $mTk)) {
+                $nomorKpj = $mTk[1];
+                $namaTenagaKerja = trim($mTk[2]);
+            } else {
+                $namaTenagaKerja = $noKpjDanNama;
+            }
+        }
+
+        if ($nama === '' && ($namaTenagaKerja !== '' || $namaPerusahaan !== '')) {
+            $nama = trim(($nomorKpj ? "[{$nomorKpj}] " : '').$namaTenagaKerja.($namaPerusahaan ? " - {$namaPerusahaan}" : ''));
+        }
 
         // 1. Validasi Kode Berkas & Nama Berkas wajib diisi
         if ($kode === '' || $nama === '') {
@@ -74,7 +94,13 @@ class ArsipImport implements ToModel, WithBatchInserts, WithChunkReading, WithHe
         }
 
         // 3. Validasi Ruangan Fisik
-        $ruangan = $this->nilaiTeks($row['ruangan'] ?? null);
+        $ruanganRaw = $row['ruangan'] ?? null;
+        $ruangan = $this->nilaiTeks($ruanganRaw);
+        if ($ruangan === '' && ! array_key_exists('ruangan', $row)) {
+            // Jika kolom ruangan tidak ada pada header file, gunakan default sistem
+            $ruangan = 'Ruang Arsip Kecil';
+        }
+
         $daftarRuanganValid = array_keys(Arsip::KAPASITAS_BARIS);
 
         if ($ruangan === '' || ! in_array($ruangan, $daftarRuanganValid, true)) {
@@ -87,6 +113,10 @@ class ArsipImport implements ToModel, WithBatchInserts, WithChunkReading, WithHe
 
         // 4. Validasi Kapasitas Baris Rak sesuai Ruangan
         $baris = $row['baris'] ?? null;
+        if ($baris === null && ! array_key_exists('baris', $row)) {
+            $baris = 1;
+        }
+
         $maxBaris = Arsip::KAPASITAS_BARIS[$ruangan];
         $barisNumerik = is_numeric($baris) ? (float) $baris : null;
 
@@ -98,8 +128,14 @@ class ArsipImport implements ToModel, WithBatchInserts, WithChunkReading, WithHe
             return null;
         }
 
-        $rak = $this->nilaiTeks($row['rak'] ?? null);
-        $box = $this->nilaiTeks($row['box'] ?? null);
+        $rak = $this->nilaiTeks($row['rak'] ?? (array_key_exists('rak', $row) ? '' : 'Rak A'));
+        $boxRaw = $row['nomor_boks'] ?? $row['box'] ?? null;
+        $box = $this->nilaiTeks($boxRaw);
+
+        // Jika nomor boks numerik (misal 1), jadikan "Box 01"
+        if ($box !== '' && is_numeric($box)) {
+            $box = sprintf('Box %02d', (int) $box);
+        }
 
         if ($rak === '' || $box === '') {
             $this->dilewati++;
@@ -117,21 +153,61 @@ class ArsipImport implements ToModel, WithBatchInserts, WithChunkReading, WithHe
 
         // 5. Validasi Tanggal Berkas
         $rawTanggal = $row['tanggal_berkas'] ?? $row['tanggal'] ?? null;
+
+        // Jika kosong di template LPK, coba ambil dari kode transaksi atau klasifikasi
+        $kodeTransaksi = $this->nilaiTeks($row['kode_transaksi_voucher'] ?? $row['kode_transaksi'] ?? null);
+        if (($rawTanggal === null || $rawTanggal === '') && $kodeTransaksi !== '') {
+            if (preg_match('/^(\d{2})[-](\d{2})[-](\d{4})/', $kodeTransaksi, $mTrx)) {
+                $rawTanggal = "{$mTrx[1]}/{$mTrx[2]}/{$mTrx[3]}";
+            }
+        }
+        if (($rawTanggal === null || $rawTanggal === '') && preg_match('#/(\d{2})(\d{2})(\d{4})/#', $kode, $mKlas)) {
+            $rawTanggal = "{$mKlas[1]}/{$mKlas[2]}/{$mKlas[3]}";
+        }
+
         $tanggal = $this->parseTanggal($rawTanggal, $kode);
+
+        // LPK fields
+        $nomorPenetapan = $this->nilaiTeks($row['nomor_penetapan'] ?? null);
+        if ($nomorPenetapan === '' && preg_match('#/([A-Za-z0-9]+)$#', $kode, $mPen)) {
+            $nomorPenetapan = $mPen[1];
+        }
+
+        $pph21 = is_numeric($row['pph_21'] ?? null) ? (float) $row['pph_21'] : 0;
+        $jumlahBayar = is_numeric($row['jumlah_bayar'] ?? null) ? (float) $row['jumlah_bayar'] : 0;
+        $bank = $this->nilaiTeks($row['bank'] ?? null);
+        $nomorRekening = $this->nilaiTeks($row['nomor_rekening_penerima'] ?? $row['nomor_rekening'] ?? null);
+        $atasNama = $this->nilaiTeks($row['atas_nama'] ?? null);
+        $jumlahLembar = is_numeric($row['jumlah_lembar_berkas'] ?? $row['jumlah_lembar'] ?? null) ? max(1, (int) ($row['jumlah_lembar_berkas'] ?? $row['jumlah_lembar'])) : 1;
+        $tingkatPerkembangan = $this->nilaiTeks($row['tingkat_perkembangan'] ?? 'ASLI');
+        $keterangan = $this->nilaiTeks($row['keterangan'] ?? null);
 
         // Jika semua lolos, tandai kode sudah dipakai dan simpan arsip
         $this->kodeAda[$kunci] = true;
         $this->masuk++;
 
         return new Arsip([
-            'kode_berkas' => $kode,
-            'nama_berkas' => $nama,
-            'ruangan' => $ruangan,
-            'rak' => $rak,
-            'baris' => (int) $barisNumerik,
-            'box' => $box,
-            'tanggal_berkas' => $tanggal,
-            'status' => 'Tersedia',
+            'kode_berkas'          => $kode,
+            'nomor_penetapan'      => $nomorPenetapan ?: null,
+            'kode_transaksi'       => $kodeTransaksi ?: null,
+            'nama_berkas'          => $nama,
+            'nomor_kpj'            => $nomorKpj ?: null,
+            'nama_tenaga_kerja'    => $namaTenagaKerja ?: null,
+            'nama_perusahaan'      => $namaPerusahaan ?: null,
+            'pph_21'               => $pph21,
+            'jumlah_bayar'         => $jumlahBayar,
+            'bank'                 => $bank ?: null,
+            'nomor_rekening'       => $nomorRekening ?: null,
+            'atas_nama'            => $atasNama ?: null,
+            'jumlah_lembar'        => $jumlahLembar,
+            'tingkat_perkembangan' => $tingkatPerkembangan ?: 'ASLI',
+            'keterangan'           => $keterangan ?: null,
+            'ruangan'              => $ruangan,
+            'rak'                  => $rak,
+            'baris'                => (int) $barisNumerik,
+            'box'                  => $box,
+            'tanggal_berkas'       => $tanggal,
+            'status'               => 'Tersedia',
         ]);
     }
 

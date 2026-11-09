@@ -22,7 +22,20 @@ class Arsip extends Model
 
     protected $fillable = [
         'kode_berkas',
+        'nomor_penetapan',
+        'kode_transaksi',
         'nama_berkas',
+        'nomor_kpj',
+        'nama_tenaga_kerja',
+        'nama_perusahaan',
+        'pph_21',
+        'jumlah_bayar',
+        'bank',
+        'nomor_rekening',
+        'atas_nama',
+        'jumlah_lembar',
+        'tingkat_perkembangan',
+        'keterangan',
         'ruangan',
         'rak',
         'baris',
@@ -40,6 +53,25 @@ class Arsip extends Model
     public function sedangDipinjam(): bool
     {
         return $this->status === 'Dipinjam';
+    }
+
+    /**
+     * Mendapatkan kode program (JHT, JKK, JKM, JP, JKP, PU, BPU, JAKON, dll)
+     */
+    public function getProgramAttribute(): string
+    {
+        if (preg_match('/^([A-Za-z]+)/', (string) $this->kode_berkas, $m)) {
+            return strtoupper($m[1]);
+        }
+        return 'LAIN';
+    }
+
+    /**
+     * Format tampilan jumlah bayar rupiah
+     */
+    public function getFormattedJumlahBayarAttribute(): string
+    {
+        return 'Rp ' . number_format((float) ($this->jumlah_bayar ?? 0), 0, ',', '.');
     }
 
     /**
@@ -92,6 +124,13 @@ class Arsip extends Model
                 $q->where(function ($w) use ($cariTrim) {
                     $w->where('nama_berkas', 'like', "%{$cariTrim}%")
                         ->orWhere('kode_berkas', 'like', "%{$cariTrim}%")
+                        ->orWhere('nomor_penetapan', 'like', "%{$cariTrim}%")
+                        ->orWhere('kode_transaksi', 'like', "%{$cariTrim}%")
+                        ->orWhere('nomor_kpj', 'like', "%{$cariTrim}%")
+                        ->orWhere('nama_tenaga_kerja', 'like', "%{$cariTrim}%")
+                        ->orWhere('nama_perusahaan', 'like', "%{$cariTrim}%")
+                        ->orWhere('nomor_rekening', 'like', "%{$cariTrim}%")
+                        ->orWhere('atas_nama', 'like', "%{$cariTrim}%")
                         ->orWhere('rak', 'like', "%{$cariTrim}%")
                         ->orWhere('box', 'like', "%{$cariTrim}%");
 
