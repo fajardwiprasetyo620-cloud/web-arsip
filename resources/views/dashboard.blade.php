@@ -498,17 +498,17 @@
         </div>
 
         <!-- MODAL INTERAKTIF: VISUAL LEMARI RAK FISIK 3D -->
-        <div x-show="shelfModal" style="display: none;" class="fixed inset-0 z-50 flex items-center justify-center bg-gray-950/70 backdrop-blur-xs p-4 overflow-y-auto transition-opacity">
-            <div @click.away="shelfModal = false" class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden border border-gray-200 transform transition-all my-8 animate-in fade-in zoom-in-95 duration-150">
-                <!-- Modal Header -->
-                <div class="p-5 bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white flex items-center justify-between border-b border-emerald-800/40">
+        <div x-show="shelfModal" style="display: none;" class="fixed inset-0 z-50 overflow-y-auto p-3 sm:p-4 flex items-center justify-center bg-gray-950/70 backdrop-blur-xs transition-opacity">
+            <div @click.away="shelfModal = false" class="relative bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[calc(100vh-2rem)] flex flex-col my-auto overflow-hidden border border-gray-200 transform transition-all animate-in fade-in zoom-in-95 duration-150">
+                <!-- Modal Header (shrink-0) -->
+                <div class="p-4 sm:p-5 bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white flex items-center justify-between border-b border-emerald-800/40 shrink-0">
                     <div class="flex items-center gap-3">
                         <div class="p-2.5 bg-emerald-500/20 text-emerald-400 rounded-xl border border-emerald-400/30">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
                         </div>
                         <div>
                             <div class="flex items-center gap-2">
-                                <h3 class="font-black text-lg text-white" x-text="selectedRak ? (selectedRak.rak + ' &bull; ' + selectedRak.ruang) : 'Visual Rak Fisik'"></h3>
+                                <h3 class="font-black text-base sm:text-lg text-white" x-text="selectedRak ? (selectedRak.rak + ' &bull; ' + selectedRak.ruang) : 'Visual Rak Fisik'"></h3>
                                 <span class="px-2 py-0.5 text-[11px] font-black rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Lemari Baja Fisik</span>
                             </div>
                             <p class="text-xs text-slate-300 font-medium mt-0.5">Representasi visual penempatan baris tingkat &amp; box arsip di gudang</p>
@@ -519,9 +519,9 @@
                     </button>
                 </div>
 
-                <!-- Quick Stats Strip -->
-                <div class="px-6 py-3 bg-slate-50 border-b border-gray-200 flex flex-wrap items-center justify-between text-xs text-gray-600 gap-3">
-                    <div class="flex items-center gap-4">
+                <!-- Quick Stats Strip (shrink-0) -->
+                <div class="px-4 sm:px-6 py-2.5 bg-slate-50 border-b border-gray-200 flex flex-wrap items-center justify-between text-xs text-gray-600 gap-2 shrink-0">
+                    <div class="flex items-center gap-3 sm:gap-4 flex-wrap">
                         <span>Total Muatan: <strong class="text-gray-900" x-text="(selectedRak ? selectedRak.totalArsip : 0) + ' Berkas'"></strong></span>
                         <span>&bull;</span>
                         <span>Total Boks: <strong class="text-gray-900" x-text="(selectedRak ? selectedRak.totalBox : 0) + ' Box'"></strong></span>
@@ -535,8 +535,8 @@
                     </template>
                 </div>
 
-                <!-- Visual Shelving Unit Canvas -->
-                <div class="p-6 bg-slate-200/60 overflow-y-auto max-h-[65vh]">
+                <!-- Visual Shelving Unit Canvas (flex-1 overflow-y-auto) -->
+                <div class="p-4 sm:p-6 bg-slate-200/60 overflow-y-auto flex-1 min-h-0">
                     <template x-if="selectedRak">
                         <!-- Struktur Lemari Rak Baja Fisik -->
                         <div class="relative bg-gradient-to-b from-slate-100 to-slate-200 p-6 rounded-2xl border-4 border-slate-700 shadow-inner flex flex-col gap-6">
@@ -609,10 +609,10 @@
                     </template>
                 </div>
 
-                <!-- Modal Footer -->
-                <div class="p-4 bg-white border-t border-gray-100 flex items-center justify-between">
+                <!-- Modal Footer (shrink-0) -->
+                <div class="p-3 sm:p-4 bg-white border-t border-gray-100 flex items-center justify-between shrink-0">
                     <span class="text-xs text-slate-500">Klik boks mana saja untuk melihat katalog dokumen arsip fisik di dalamnya.</span>
-                    <button type="button" @click="shelfModal = false" class="px-5 py-2 text-xs font-bold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl transition cursor-pointer">
+                    <button type="button" @click="shelfModal = false" class="px-4 py-2 text-xs font-bold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl transition cursor-pointer">
                         Tutup Visualizer
                     </button>
                 </div>

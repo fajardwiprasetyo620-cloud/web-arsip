@@ -75,14 +75,14 @@
                 <div style="margin-top: 8px;">
                     @if ($pakaiIp)
                         <span style="display: inline-block; background: #059669; color: white; padding: 4px 10px; border-radius: 6px; font-weight: bold; font-size: 12px; margin-right: 8px;">
-                            ✓ QR memakai IP: {{ $customIp }} (Bisa di-scan dari HP)
+                            QR memakai IP: {{ $customIp }} (Bisa di-scan dari HP)
                         </span>
                         <a href="{{ request()->fullUrlWithQuery(['use_ip' => null, 'ip' => null]) }}" style="color: #4b5563; font-size: 11px; text-decoration: underline;">
                             Kembalikan ke Alamat Standar (.test)
                         </a>
                     @else
                         <a href="{{ request()->fullUrlWithQuery(['use_ip' => 1]) }}" style="display: inline-block; background: #059669; color: white; padding: 6px 12px; border-radius: 6px; font-weight: bold; text-decoration: none; font-size: 12px;">
-                            📱 Ubah QR ke IP Laptop ({{ $lanIp }}) agar Bisa di-Scan dari HP
+                            Ubah QR ke IP Laptop ({{ $lanIp }}) agar Bisa di-Scan dari HP
                         </a>
                     @endif
                 </div>

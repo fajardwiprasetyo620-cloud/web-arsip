@@ -272,9 +272,34 @@
                                             </button>
                                         @endif
 
-                                        <!-- Pratinjau Live Label QR Modal -->
+                                        @php
+                                            $urlBerkas = route('katalog.show', $arsip->id);
+                                            $urlBox = route('katalog.box', [
+                                                'ruangan' => $arsip->ruangan,
+                                                'rak' => $arsip->rak,
+                                                'baris' => $arsip->baris,
+                                                'box' => $arsip->box
+                                            ]);
+                                            $qrSvgBerkas = (string) SimpleSoftwareIO\QrCode\Facades\QrCode::size(120)->margin(1)->generate($urlBerkas);
+                                            $qrSvgBox = (string) SimpleSoftwareIO\QrCode\Facades\QrCode::size(120)->margin(1)->generate($urlBox);
+                                        @endphp
+
+                                        <!-- Pratinjau Live Label QR Modal (Barcode Asli & Unik) -->
                                         <button type="button" 
-                                                @click="qrItem = { id: {{ $arsip->id }}, kode: '{{ $arsip->kode_berkas }}', nama: {{ \Illuminate\Support\Js::from($arsip->nama_berkas) }}, ruangan: '{{ $arsip->ruangan }}', rak: '{{ $arsip->rak }}', baris: '{{ $arsip->baris }}', box: '{{ $arsip->box }}', tanggal: '{{ $arsip->tanggal_berkas ? \Carbon\Carbon::parse($arsip->tanggal_berkas)->format('d/m/Y') : '-' }}', printUrl: '{{ route('arsip.qrcode', $arsip->id) }}', boxUrl: '{{ route('arsip.qrcode.box', ['ruangan' => $arsip->ruangan, 'rak' => $arsip->rak, 'baris' => $arsip->baris, 'box' => $arsip->box]) }}' }; qrType = 'berkas'; qrModal = true;"
+                                                @click="qrItem = { 
+                                                    id: {{ $arsip->id }}, 
+                                                    kode: '{{ $arsip->kode_berkas }}', 
+                                                    nama: {{ \Illuminate\Support\Js::from($arsip->nama_berkas) }}, 
+                                                    ruangan: '{{ $arsip->ruangan }}', 
+                                                    rak: '{{ $arsip->rak }}', 
+                                                    baris: '{{ $arsip->baris }}', 
+                                                    box: '{{ $arsip->box }}', 
+                                                    tanggal: '{{ $arsip->tanggal_berkas ? \Carbon\Carbon::parse($arsip->tanggal_berkas)->format('d/m/Y') : '-' }}', 
+                                                    printUrl: '{{ route('arsip.qrcode', $arsip->id) }}', 
+                                                    boxUrl: '{{ route('arsip.qrcode.box', ['ruangan' => $arsip->ruangan, 'rak' => $arsip->rak, 'baris' => $arsip->baris, 'box' => $arsip->box]) }}',
+                                                    qrSvgBerkas: {{ \Illuminate\Support\Js::from($qrSvgBerkas) }},
+                                                    qrSvgBox: {{ \Illuminate\Support\Js::from($qrSvgBox) }}
+                                                }; qrType = 'berkas'; qrModal = true;"
                                                 class="p-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg shadow-2xs transition border border-emerald-200 cursor-pointer" 
                                                 title="Pratinjau Live Stiker QR">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
@@ -319,8 +344,8 @@
             
         </div>
 
-        <div x-show="showImportModal" style="display: none;" class="fixed inset-0 z-50 flex items-center justify-center bg-gray-900 bg-opacity-50 backdrop-blur-sm transition-opacity">
-            <div class="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 transform transition-all">
+        <div x-show="showImportModal" style="display: none;" class="fixed inset-0 z-50 overflow-y-auto p-4 flex items-center justify-center bg-gray-900/60 backdrop-blur-xs transition-opacity">
+            <div class="relative bg-white rounded-2xl shadow-xl max-w-lg w-full max-h-[calc(100vh-2rem)] flex flex-col my-auto p-6 overflow-y-auto border border-gray-100 transform transition-all">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-lg font-bold text-gray-900 flex items-center gap-2">
                         <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
@@ -360,9 +385,9 @@
 
         <!-- Modal Preview Dokumen Digital -->
         <div x-show="previewModal" style="display: none;" 
-             class="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/60 backdrop-blur-sm p-4 sm:p-6 transition-opacity"
+             class="fixed inset-0 z-50 overflow-y-auto p-3 sm:p-4 flex items-center justify-center bg-gray-900/60 backdrop-blur-xs transition-opacity"
              @keydown.escape.window="previewModal = false">
-            <div class="bg-white rounded-2xl shadow-2xl max-w-5xl w-full h-[85vh] flex flex-col overflow-hidden border border-gray-200 animate-in fade-in zoom-in-95 duration-150"
+            <div class="relative bg-white rounded-2xl shadow-2xl max-w-5xl w-full h-[88vh] max-h-[calc(100vh-2rem)] flex flex-col my-auto overflow-hidden border border-gray-200 animate-in fade-in zoom-in-95 duration-150"
                  @click.away="previewModal = false">
                 <!-- Header Modal -->
                 <div class="px-6 py-4 bg-slate-50 border-b border-gray-200 flex items-center justify-between shrink-0">
@@ -405,85 +430,85 @@
         </div>
 
         <!-- MODAL PRATINJAU LIVE STIKER QR (Map Berkas & Boks) -->
-        <div x-show="qrModal" style="display: none;" class="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/60 backdrop-blur-xs p-4 transition-opacity">
-            <div @click.away="qrModal = false" class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-gray-100 transform transition-all animate-in fade-in zoom-in-95 duration-150">
-                <!-- Header Modal -->
-                <div class="p-5 bg-gradient-to-r from-emerald-600 to-teal-700 text-white flex items-center justify-between">
-                    <div class="flex items-center gap-2.5">
-                        <div class="p-2 bg-white/20 rounded-xl backdrop-blur-xs">
-                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
+        <div x-show="qrModal" style="display: none;" class="fixed inset-0 z-50 overflow-y-auto p-3 sm:p-4 flex items-center justify-center bg-gray-900/60 backdrop-blur-xs transition-opacity">
+            <div @click.away="qrModal = false" class="relative bg-white rounded-2xl shadow-2xl max-w-sm sm:max-w-md w-full max-h-[calc(100vh-2rem)] flex flex-col my-auto overflow-hidden border border-gray-100 transform transition-all animate-in fade-in zoom-in-95 duration-150">
+                <!-- Header Modal (shrink-0 agar tidak terpotong di Chrome) -->
+                <div class="px-4 py-3 bg-gradient-to-r from-emerald-600 to-teal-700 text-white flex items-center justify-between shrink-0">
+                    <div class="flex items-center gap-2">
+                        <div class="p-1.5 bg-white/20 rounded-lg backdrop-blur-xs">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
                         </div>
                         <div>
-                            <h3 class="font-black text-base leading-tight">Live Pratinjau Stiker QR</h3>
-                            <p class="text-xs text-emerald-100 font-medium">Simulasi format stiker fisik sebelum dicetak</p>
+                            <h3 class="font-bold text-sm leading-tight">Live Pratinjau Stiker QR</h3>
+                            <p class="text-[11px] text-emerald-100 font-medium">Simulasi format stiker fisik sebelum dicetak</p>
                         </div>
                     </div>
                     <button type="button" @click="qrModal = false" class="text-white/80 hover:text-white p-1 rounded-lg hover:bg-white/10 transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                     </button>
                 </div>
 
-                <!-- Format Tab Switcher -->
-                <div class="p-4 bg-slate-50 border-b border-gray-100 flex gap-2">
-                    <button type="button" @click="qrType = 'berkas'" :class="qrType === 'berkas' ? 'bg-emerald-600 text-white font-bold shadow-xs' : 'bg-white text-gray-700 hover:bg-gray-100 font-semibold border border-gray-200'" class="flex-1 py-2 text-xs rounded-xl transition text-center cursor-pointer">
-                        🏷️ Format Map Berkas
+                <!-- Format Tab Switcher (shrink-0, tanpa emoji) -->
+                <div class="px-3 py-2 bg-slate-50 border-b border-gray-100 flex gap-2 shrink-0">
+                    <button type="button" @click="qrType = 'berkas'" :class="qrType === 'berkas' ? 'bg-emerald-600 text-white font-bold shadow-xs' : 'bg-white text-gray-700 hover:bg-gray-100 font-semibold border border-gray-200'" class="flex-1 py-1.5 px-2 text-xs rounded-lg transition inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+                        <span>Format Map Berkas</span>
                     </button>
-                    <button type="button" @click="qrType = 'box'" :class="qrType === 'box' ? 'bg-emerald-600 text-white font-bold shadow-xs' : 'bg-white text-gray-700 hover:bg-gray-100 font-semibold border border-gray-200'" class="flex-1 py-2 text-xs rounded-xl transition text-center cursor-pointer">
-                        📦 Format Boks Arsip
+                    <button type="button" @click="qrType = 'box'" :class="qrType === 'box' ? 'bg-emerald-600 text-white font-bold shadow-xs' : 'bg-white text-gray-700 hover:bg-gray-100 font-semibold border border-gray-200'" class="flex-1 py-1.5 px-2 text-xs rounded-lg transition inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                        <span>Format Boks Arsip</span>
                     </button>
                 </div>
 
-                <!-- Body / Simulated Sticker Preview -->
-                <div class="p-6 bg-slate-100 flex justify-center items-center">
+                <!-- Body / Simulated Sticker Preview (flex-1 overflow-y-auto) -->
+                <div class="p-3 sm:p-4 bg-slate-100 flex-1 overflow-y-auto flex items-center justify-center min-h-0">
                     <template x-if="qrItem">
-                        <!-- Kartu Stiker Simulasi Fisik -->
-                        <div class="w-[260px] bg-white rounded-xl p-5 border-2 border-dashed border-emerald-600 shadow-md text-center transition">
+                        <!-- Kartu Stiker Simulasi Fisik (Ukuran presisi tidak terpotong) -->
+                        <div class="w-[250px] bg-white rounded-xl p-3.5 border-2 border-dashed border-emerald-600 shadow-md text-center transition my-auto">
                             <!-- Header Stiker -->
-                            <div class="bg-emerald-600 text-white py-1.5 px-2 rounded font-black text-xs tracking-wider uppercase mb-3">
+                            <div class="bg-emerald-600 text-white py-1 px-2 rounded font-black text-[11px] tracking-wider uppercase mb-2">
                                 E-ARSIP BPJS
                             </div>
 
                             <!-- Konten Map Berkas -->
                             <template x-if="qrType === 'berkas'">
                                 <div>
-                                    <div class="text-xl font-black text-slate-800 tracking-tight font-mono" x-text="qrItem.kode"></div>
-                                    <div class="text-[11px] text-gray-500 line-clamp-2 my-2 font-medium" x-text="qrItem.nama"></div>
+                                    <div class="text-lg font-black text-slate-800 tracking-tight font-mono" x-text="qrItem.kode"></div>
+                                    <div class="text-[11px] text-gray-600 line-clamp-2 my-1 font-medium leading-tight" x-text="qrItem.nama"></div>
                                 </div>
                             </template>
 
                             <!-- Konten Boks Arsip -->
                             <template x-if="qrType === 'box'">
                                 <div>
-                                    <div class="text-lg font-black text-slate-800 tracking-tight font-mono" x-text="'BOKS: ' + qrItem.box"></div>
-                                    <div class="text-[11px] text-emerald-700 font-bold my-2" x-text="qrItem.ruangan + ' &bull; ' + qrItem.rak"></div>
+                                    <div class="text-base font-black text-slate-800 tracking-tight font-mono" x-text="'BOKS ' + qrItem.box"></div>
+                                    <div class="text-[11px] text-emerald-700 font-bold my-1" x-text="qrItem.ruangan + ' &bull; ' + qrItem.rak"></div>
                                 </div>
                             </template>
 
-                            <!-- Kotak QR Simulasi -->
-                            <div class="my-3 p-3 bg-gray-50 border border-gray-200 rounded-lg flex flex-col items-center justify-center">
-                                <svg class="w-28 h-28 text-slate-800" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm-2 10h8v8H2v-8zm2 2v4h4v-4H4zm10-14h8v8h-8V2zm2 2v4h4V4h-4zm-1 10h2v2h-2v-2zm3 0h2v2h-2v-2zm2 2h2v2h-2v-2zm-4 2h2v2h-2v-2zm2 2h2v2h-2v-2zm2-4h2v2h-2v-2zm-7-2h2v2h-2v-2zm0 4h2v2h-2v-2z"/>
-                                </svg>
-                                <span class="text-[9px] text-gray-400 mt-1 font-mono tracking-tighter">QR Scanner BPJS Ready</span>
+                            <!-- Kotak Barcode Asli & Unik (Bisa di-scan via Google Lens HP) -->
+                            <div class="my-2 p-2 bg-white border border-gray-200 rounded-lg flex flex-col items-center justify-center shadow-2xs">
+                                <div x-html="qrType === 'berkas' ? qrItem.qrSvgBerkas : qrItem.qrSvgBox" class="flex items-center justify-center [&>svg]:w-28 [&>svg]:h-28 [&>svg]:max-w-full [&>svg]:h-auto"></div>
+                                <span class="text-[9px] text-gray-400 mt-1 font-mono tracking-tighter">Scan via Kamera HP / Google Lens</span>
                             </div>
 
                             <!-- Footer Lokasi Fisik -->
-                            <div class="pt-2 border-t border-gray-200 text-[11px] font-bold text-emerald-700">
+                            <div class="pt-1.5 border-t border-gray-200 text-[10px] font-bold text-emerald-700">
                                 <span x-text="qrItem.ruangan"></span>
-                                <div class="text-[10px] text-gray-500 font-normal mt-0.5" x-text="qrItem.rak + ' &bull; Baris ' + qrItem.baris + ' &bull; Box ' + qrItem.box"></div>
+                                <div class="text-[9px] text-gray-500 font-normal mt-0.5" x-text="qrItem.rak + ' &bull; Baris ' + qrItem.baris + ' &bull; Box ' + qrItem.box"></div>
                             </div>
                         </div>
                     </template>
                 </div>
 
-                <!-- Footer Actions -->
-                <div class="p-4 bg-white border-t border-gray-100 flex items-center justify-end gap-2.5">
-                    <button type="button" @click="qrModal = false" class="px-4 py-2 text-xs font-bold text-gray-600 hover:text-gray-800 bg-gray-100 hover:bg-gray-200 rounded-xl transition">
+                <!-- Footer Actions (shrink-0) -->
+                <div class="p-3 bg-white border-t border-gray-100 flex items-center justify-end gap-2 shrink-0">
+                    <button type="button" @click="qrModal = false" class="px-3.5 py-1.5 text-xs font-bold text-gray-600 hover:text-gray-800 bg-gray-100 hover:bg-gray-200 rounded-lg transition">
                         Tutup
                     </button>
                     <template x-if="qrItem">
-                        <a :href="qrType === 'berkas' ? qrItem.printUrl : qrItem.boxUrl" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs transition">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                        <a :href="qrType === 'berkas' ? qrItem.printUrl : qrItem.boxUrl" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-xs transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
                             <span>Buka Halaman Cetak</span>
                         </a>
                     </template>

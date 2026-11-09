@@ -40,21 +40,21 @@
         @if ($alamatLokal)
             <div class="toolbar-box">
                 <p style="margin: 0 0 6px; color: #b45309; font-weight: 700; font-size: 11px;">
-                    ⚠️ Kompatibilitas Scan HP:
+                    Kompatibilitas Scan HP:
                 </p>
                 <p style="margin: 0 0 8px; color: #64748b; line-height: 1.4;">
                     Alamat <code>{{ request()->getHost() }}</code> hanya dikenali komputer ini. Agar bisa di-scan kamera HP:
                 </p>
                 @if ($pakaiIp)
                     <span style="display: block; background: #059669; color: white; padding: 5px 8px; border-radius: 6px; font-weight: bold; text-align: center; margin-bottom: 6px; font-size: 11px;">
-                        ✓ QR memakai IP: {{ $customIp }}
+                        QR memakai IP: {{ $customIp }}
                     </span>
                     <a href="{{ request()->fullUrlWithQuery(['use_ip' => null, 'ip' => null]) }}" style="color: #64748b; font-size: 10px; text-decoration: underline; display: block; text-align: center;">
                         Kembalikan ke Alamat Standar (.test)
                     </a>
                 @else
                     <a href="{{ request()->fullUrlWithQuery(['use_ip' => 1]) }}" style="display: block; background: #059669; color: white; padding: 6px 10px; border-radius: 6px; font-weight: bold; text-decoration: none; text-align: center; font-size: 11px;">
-                        📱 Ubah QR ke IP Laptop ({{ $lanIp }})
+                        Ubah QR ke IP Laptop ({{ $lanIp }})
                     </a>
                 @endif
             </div>
