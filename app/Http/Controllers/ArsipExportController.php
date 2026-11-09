@@ -15,12 +15,12 @@ class ArsipExportController extends Controller
 {
     public function pdf()
     {
-        $arsips = Arsip::all();
+        $arsips = Arsip::orderBy('kode_berkas', 'asc')->get();
 
         $pdf = Pdf::loadView('arsip.pdf', compact('arsips'));
         $pdf->setPaper('A4', 'landscape');
 
-        return $pdf->download('Laporan_Data_Arsip_BPJS.pdf');
+        return $pdf->stream('Daftar_Arsip_LPK_Rawamangun.pdf');
     }
 
     public function pdfSelected(Request $request)
@@ -34,8 +34,9 @@ class ArsipExportController extends Controller
         $arsips = Arsip::whereIn('id', $ids)->orderBy('kode_berkas', 'asc')->get();
 
         $pdf = Pdf::loadView('arsip.pdf', compact('arsips'));
+        $pdf->setPaper('A4', 'landscape');
 
-        return $pdf->download('Laporan_Arsip_Terpilih.pdf');
+        return $pdf->stream('Daftar_Arsip_LPK_Terpilih.pdf');
     }
 
     public function excel(Request $request)

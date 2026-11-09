@@ -64,7 +64,7 @@
     <div class="sticker-container">
         <div class="header">E-ARSIP BPJS</div>
         <div class="kode">{{ $arsip->kode_berkas }}</div>
-        <div class="nama-berkas">{{ Str::limit($arsip->nama_berkas, 50) }}</div>
+        <div class="nama-berkas">{{ Str::limit($arsip->nama_tenaga_kerja ? ($arsip->nama_tenaga_kerja . ' - ' . ($arsip->nama_perusahaan ?? '')) : $arsip->nama_berkas, 55) }}</div>
         
         <div class="qr-wrapper">
             {!! SimpleSoftwareIO\QrCode\Facades\QrCode::size(160)->generate($url) !!}

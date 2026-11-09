@@ -214,11 +214,19 @@
             <tr>
                 <td class="text-center">{{ $idx + 1 }}</td>
                 <td><strong class="font-mono">{{ $arsip->kode_berkas }}</strong></td>
-                <td>{{ $arsip->nama_berkas }}</td>
+                <td>
+                    @if($arsip->nama_tenaga_kerja)
+                        <strong>{{ $arsip->nama_tenaga_kerja }}</strong>
+                        @if($arsip->nomor_kpj)<span style="color: #64748b; font-size: 7.5pt;"> (KPJ: {{ $arsip->nomor_kpj }})</span>@endif
+                        <br><span style="font-size: 8pt; color: #475569;">{{ $arsip->nama_perusahaan ?? $arsip->nama_berkas }}</span>
+                    @else
+                        {{ $arsip->nama_berkas }}
+                    @endif
+                </td>
                 <td class="text-center">
                     {{ $arsip->tanggal_berkas ? \Carbon\Carbon::parse($arsip->tanggal_berkas)->format('Y') : '-' }}
                 </td>
-                <td class="text-center">Asli</td>
+                <td class="text-center">{{ $arsip->tingkat_perkembangan ?? 'ASLI' }}</td>
                 <td>
                     {{ $arsip->ruangan }}<br>
                     <span style="color: #64748b; font-size: 7.5pt;">{{ $arsip->rak }} &bull; B{{ $arsip->baris }} &bull; Box {{ $arsip->box }}</span>
