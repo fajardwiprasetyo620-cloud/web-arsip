@@ -193,6 +193,22 @@ class ArsipController extends Controller
         ]);
     }
 
+    /**
+     * Halaman Pratinjau Dokumen Digital Terproteksi dengan Watermark Dinamis (Sesuai UU PDP)
+     */
+    public function viewer(Arsip $arsip)
+    {
+        $relativePath = self::DIR.'/'.$arsip->file_dokumen;
+        abort_unless($arsip->file_dokumen && Storage::disk(self::DISK)->exists($relativePath), 404);
+
+        ActivityLog::catat('PRATINJAU DOKUMEN', 'membuka pratinjau dokumen digital terproteksi arsip '.$arsip->kode_berkas);
+
+        $isPdf = \Illuminate\Support\Str::endsWith(strtolower($arsip->file_dokumen), '.pdf');
+        $rawUrl = route('arsip.file', $arsip->id);
+
+        return view('arsip.dokumen-viewer', compact('arsip', 'isPdf', 'rawUrl'));
+    }
+
     public function history()
     {
         $arsips = Arsip::onlyTrashed()

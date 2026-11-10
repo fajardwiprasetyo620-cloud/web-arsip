@@ -17,6 +17,7 @@ Route::get('/', [KatalogController::class, 'index'])->name('katalog.index');
 Route::get('/katalog/{id}', [KatalogController::class, 'show'])->name('katalog.show');
 Route::get('/box', [KatalogBoxController::class, 'show'])->name('katalog.box');
 Route::get('/scan-qr', [KatalogController::class, 'scan'])->name('qr.scan');
+Route::get('/katalog-lookup', [KatalogController::class, 'lookup'])->name('katalog.lookup');
 
 // 2. HALAMAN ADMIN (Wajib Login)
 Route::get('/dashboard', DashboardController::class)
@@ -41,7 +42,7 @@ Route::middleware('auth')->group(function () {
     // Rute Export PDF & Excel Arsip
     Route::get('/export/pdf-arsip', [ArsipExportController::class, 'pdf'])->name('arsip.pdf');
     Route::post('/export/pdf-arsip-selected', [ArsipExportController::class, 'pdfSelected'])->name('arsip.pdf.selected');
-    Route::get('/export/pdf-usul-musnah', [ArsipExportController::class, 'usulMusnahPdf'])->name('arsip.pdf.usulMusnah');
+    Route::match(['get', 'post'], '/export/pdf-usul-musnah', [ArsipExportController::class, 'usulMusnahPdf'])->name('arsip.pdf.usulMusnah');
     Route::get('/export/excel-arsip', [ArsipExportController::class, 'excel'])->name('arsip.excel');
 
     // Rute Hapus Masal
@@ -59,6 +60,7 @@ Route::middleware('auth')->group(function () {
 
     // Rute file dokumen digital (privat, hanya untuk admin yang login)
     Route::get('/arsip/{arsip}/file', [ArsipController::class, 'file'])->name('arsip.file');
+    Route::get('/arsip/{arsip}/viewer', [ArsipController::class, 'viewer'])->name('arsip.file.viewer');
 
     // Rute Resource Arsip Utama
     Route::resource('arsip', ArsipController::class);

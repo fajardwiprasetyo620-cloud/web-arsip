@@ -201,11 +201,11 @@
         <thead>
             <tr>
                 <th width="4%" class="text-center">No</th>
-                <th width="16%">Kode Berkas</th>
-                <th width="32%">Uraian Isi Berkas</th>
-                <th width="10%" class="text-center">Tahun</th>
-                <th width="10%" class="text-center">Tingkat Perk.</th>
-                <th width="18%">Lokasi Fisik</th>
+                <th width="20%">Kode Berkas &amp; Penetapan</th>
+                <th width="28%">Uraian Isi Berkas &amp; Peserta</th>
+                <th width="14%" class="text-right">Nilai Klaim</th>
+                <th width="8%" class="text-center">Tingkat</th>
+                <th width="16%">Lokasi Fisik</th>
                 <th width="10%" class="text-center">Rekomendasi</th>
             </tr>
         </thead>
@@ -213,7 +213,15 @@
             @forelse($arsips as $idx => $arsip)
             <tr>
                 <td class="text-center">{{ $idx + 1 }}</td>
-                <td><strong class="font-mono">{{ $arsip->kode_berkas }}</strong></td>
+                <td>
+                    <strong class="font-mono">{{ $arsip->kode_berkas }}</strong>
+                    @if($arsip->nomor_penetapan)
+                        <br><span style="font-size: 7.5pt; color: #475569;" class="font-mono">Penetapan: {{ $arsip->nomor_penetapan }}</span>
+                    @endif
+                    @if($arsip->tanggal_berkas)
+                        <br><span style="font-size: 7pt; color: #64748b;">Tgl: {{ \Carbon\Carbon::parse($arsip->tanggal_berkas)->format('d/m/Y') }}</span>
+                    @endif
+                </td>
                 <td>
                     @if($arsip->nama_tenaga_kerja)
                         <strong>{{ $arsip->nama_tenaga_kerja }}</strong>
@@ -223,20 +231,27 @@
                         {{ $arsip->nama_berkas }}
                     @endif
                 </td>
-                <td class="text-center">
-                    {{ $arsip->tanggal_berkas ? \Carbon\Carbon::parse($arsip->tanggal_berkas)->format('Y') : '-' }}
+                <td class="text-right font-mono" style="font-size: 8pt;">
+                    @if($arsip->jumlah_bayar > 0)
+                        Rp {{ number_format($arsip->jumlah_bayar, 0, ',', '.') }}
+                        @if($arsip->pph_21 > 0)
+                            <br><span style="font-size: 7pt; color: #64748b;">PPh: Rp {{ number_format($arsip->pph_21, 0, ',', '.') }}</span>
+                        @endif
+                    @else
+                        -
+                    @endif
                 </td>
-                <td class="text-center">{{ $arsip->tingkat_perkembangan ?? 'ASLI' }}</td>
-                <td>
+                <td class="text-center" style="font-size: 8pt;">{{ $arsip->tingkat_perkembangan ?? 'ASLI' }}</td>
+                <td style="font-size: 8pt;">
                     {{ $arsip->ruangan }}<br>
                     <span style="color: #64748b; font-size: 7.5pt;">{{ $arsip->rak }} &bull; B{{ $arsip->baris }} &bull; Box {{ $arsip->box }}</span>
                 </td>
-                <td class="text-center" style="color: #dc2626; font-weight: bold;">Musnah Total</td>
+                <td class="text-center" style="color: #dc2626; font-weight: bold; font-size: 8pt;">Musnah Total</td>
             </tr>
             @empty
             <tr>
                 <td colspan="7" class="text-center" style="padding: 18px; color: #64748b;">
-                    Tidak ada berkas arsip yang berstatus jatuh tempo (&gt; 5 tahun). Semua arsip masih dalam batas retensi aktif/inaktif.
+                    Tidak ada berkas arsip yang dipilih atau berstatus jatuh tempo (&gt; 5 tahun).
                 </td>
             </tr>
             @endforelse
@@ -245,10 +260,12 @@
 
     <!-- RINGKASAN REKAPITULASI -->
     <div class="summary-box">
-        <strong>Rekapitulasi Berkas Usul Musnah:</strong><br>
+        <strong>Rekapitulasi Berita Acara Pemusnahan Arsip:</strong><br>
         Total Berkas Diusulkan: <strong>{{ $arsips->count() }} Berkas</strong> &bull; 
-        Status Penilaian: <strong>Memenuhi Syarat Pemusnahan ANRI (JRA &gt; 5 Tahun)</strong> &bull; 
-        Metode Rekomendasi: <strong>Pencacahan Fisik (Shredding) / Peleburan Kimia</strong>
+        Akumulasi Nilai Jaminan: <strong>Rp {{ number_format($totalNilaiJaminanMusnah ?? 0, 0, ',', '.') }}</strong> &bull;
+        Potongan PPh 21: <strong>Rp {{ number_format($totalPph21Musnah ?? 0, 0, ',', '.') }}</strong><br>
+        Status Verifikasi: <strong>Memenuhi Syarat Pemusnahan ANRI (Jadwal Retensi Arsip &gt; 5 Tahun)</strong> &bull; 
+        Metode Rekomendasi: <strong>Pencacahan Fisik (Cross-Cut Shredding) / Peleburan Kimia</strong>
     </div>
 
     <div class="intro-text" style="margin-bottom: 8px;">

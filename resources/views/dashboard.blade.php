@@ -293,19 +293,31 @@
                     </a>
 
                     <!-- Jatuh Tempo -->
-                    <a href="{{ route('arsip.index', ['retensi' => 'jatuh_tempo']) }}" class="p-4 rounded-xl border border-rose-200 bg-rose-50/40 hover:bg-rose-50 hover:border-rose-300 transition flex items-center justify-between group">
+                    <div class="p-4 rounded-xl border border-rose-200 bg-rose-50/40 hover:bg-rose-50 hover:border-rose-300 transition flex items-center justify-between group">
                         <div>
                             <span class="text-xs font-extrabold text-rose-800 uppercase tracking-wider flex items-center gap-1.5">
                                 <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
                                 Jatuh Tempo (&gt; 5 Tahun)
                             </span>
                             <div class="text-2xl font-black text-rose-700 mt-1">{{ $retensiCounts['jatuh_tempo'] }} <span class="text-xs font-semibold text-gray-500">Berkas</span></div>
-                            <p class="text-[11px] text-rose-600 font-medium mt-0.5">Memenuhi syarat penilaian &amp; usul musnah ANRI</p>
+                            <p class="text-[11px] text-rose-600 font-medium mt-0.5">Memenuhi syarat penilaian &amp; pemusnahan ANRI</p>
+                            
+                            <div class="mt-2.5 flex items-center gap-2">
+                                <a href="{{ route('arsip.index', ['retensi' => 'jatuh_tempo']) }}" class="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 hover:underline">
+                                    <span>Lihat Daftar</span>
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                </a>
+                                <span class="text-rose-300">&bull;</span>
+                                <a href="{{ route('arsip.pdf.usulMusnah') }}" target="_blank" class="inline-flex items-center gap-1 text-[11px] font-bold text-rose-800 hover:text-rose-950 underline">
+                                    <svg class="w-3 h-3 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                    <span>Cetak BAP (PDF)</span>
+                                </a>
+                            </div>
                         </div>
-                        <div class="p-2 bg-white rounded-lg border border-rose-200 text-rose-600 group-hover:translate-x-1 transition shadow-2xs">
+                        <a href="{{ route('arsip.index', ['retensi' => 'jatuh_tempo']) }}" class="p-2 bg-white rounded-lg border border-rose-200 text-rose-600 group-hover:translate-x-1 transition shadow-2xs">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                        </div>
-                    </a>
+                        </a>
+                    </div>
                 </div>
             </div>
 

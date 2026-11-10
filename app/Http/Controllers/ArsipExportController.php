@@ -52,25 +52,39 @@ class ArsipExportController extends Controller
      */
     public function usulMusnahPdf(Request $request)
     {
-        $limaTahunLalu = now()->subYears(5)->toDateString();
+        $ids = $request->input('ids');
+        if (!empty($ids)) {
+            if (is_string($ids)) {
+                $ids = array_filter(explode(',', $ids));
+            }
+            $arsips = Arsip::whereIn('id', (array) $ids)
+                ->orderBy('tanggal_berkas', 'asc')
+                ->orderBy('kode_berkas', 'asc')
+                ->get();
+        } else {
+            $limaTahunLalu = now()->subYears(5)->toDateString();
 
-        // Ambil seluruh berkas yang telah melewati masa retensi inaktif (> 5 tahun)
-        $query = Arsip::where('tanggal_berkas', '<', $limaTahunLalu);
+            // Ambil seluruh berkas yang telah melewati masa retensi inaktif (> 5 tahun)
+            $query = Arsip::where('tanggal_berkas', '<', $limaTahunLalu);
 
-        if ($request->filled('ruangan')) {
-            $query->where('ruangan', $request->ruangan);
+            if ($request->filled('ruangan')) {
+                $query->where('ruangan', $request->ruangan);
+            }
+
+            $arsips = $query->orderBy('tanggal_berkas', 'asc')
+                ->orderBy('kode_berkas', 'asc')
+                ->get();
         }
 
-        $arsips = $query->orderBy('tanggal_berkas', 'asc')
-            ->orderBy('kode_berkas', 'asc')
-            ->get();
+        $totalNilaiJaminanMusnah = (float) $arsips->sum('jumlah_bayar');
+        $totalPph21Musnah = (float) $arsips->sum('pph_21');
 
-        $nomorBa = 'BA-UM/'.now()->format('Y/m').'/'.str_pad((string) rand(1, 999), 3, '0', STR_PAD_LEFT);
+        $nomorBa = 'BA-MUSNAH/'.now()->format('Y/m').'/'.str_pad((string) rand(1, 999), 3, '0', STR_PAD_LEFT);
         $tanggalBa = now()->translatedFormat('d F Y');
 
-        $pdf = Pdf::loadView('arsip.usul-musnah-pdf', compact('arsips', 'nomorBa', 'tanggalBa'));
+        $pdf = Pdf::loadView('arsip.usul-musnah-pdf', compact('arsips', 'nomorBa', 'tanggalBa', 'totalNilaiJaminanMusnah', 'totalPph21Musnah'));
         $pdf->setPaper('A4', 'portrait');
 
-        return $pdf->stream('Berita_Acara_Usul_Musnah_ANRI_BPJS.pdf');
+        return $pdf->stream('Berita_Acara_Pemusnahan_Arsip_ANRI_BPJS.pdf');
     }
 }

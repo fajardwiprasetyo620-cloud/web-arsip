@@ -24,7 +24,7 @@
         $lanIp = gethostbyname(gethostname());
     @endphp
 
-    <div class="py-10" x-data="{ showImportModal: false, previewModal: false, previewUrl: '', previewTitle: '', isPdf: false, qrModal: false, qrItem: null, qrType: 'berkas', qrTarget: 'hp' }">
+    <div class="py-10" x-data="{ showImportModal: false, previewModal: false, previewUrl: '', previewViewerUrl: '', previewTitle: '', isPdf: false, qrModal: false, qrItem: null, qrType: 'berkas', qrTarget: 'hp' }">
         <div class="max-w-7xl 2xl:max-w-[96rem] mx-auto px-4 sm:px-6 lg:px-8">
 
             <x-flash />
@@ -81,6 +81,12 @@
                             <svg class="w-4 h-4 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                             <span>Usul Musnah (ANRI)</span>
                         </a>
+
+                        <!-- Cetak BAP Pemusnahan Terpilih -->
+                        <button type="button" id="btnBapSelected" onclick="cetakBapTerpilih()" class="hidden inline-flex items-center gap-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-semibold py-2.5 px-4 text-sm rounded-lg shadow-2xs transition duration-200" title="Cetak Berita Acara Pemusnahan ANRI untuk arsip yang diceklis">
+                            <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            <span>BAP Pemusnahan (<span id="selectedBapCount">0</span>)</span>
+                        </button>
 
                         <!-- Hapus Terpilih (Bulk Delete) -->
                         <button type="button" id="btnBulkDelete" onclick="submitBulkDelete()" class="hidden inline-flex items-center gap-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 font-semibold py-2.5 px-5 text-sm rounded-lg shadow-2xs transition duration-200">
@@ -179,6 +185,11 @@
             <form id="form-cetak-arsip" action="{{ route('arsip.pdf.selected') }}" method="POST" class="hidden">
                 @csrf
                 <div id="wadah-input-cetak"></div>
+            </form>
+
+            <form id="form-cetak-bap" action="{{ route('arsip.pdf.usulMusnah') }}" method="POST" target="_blank" class="hidden">
+                @csrf
+                <div id="wadah-input-bap"></div>
             </form>
 
             <div class="bg-white overflow-hidden shadow-md sm:rounded-xl border border-gray-200">
@@ -341,9 +352,9 @@
                                     <div class="flex items-center justify-center gap-1.5">
                                         @if($arsip->file_dokumen)
                                             <button type="button" 
-                                                    @click="previewUrl = {{ \Illuminate\Support\Js::from(route('arsip.file', $arsip->id)) }}; previewTitle = {{ \Illuminate\Support\Js::from($arsip->kode_berkas . ' - ' . $arsip->nama_berkas) }}; isPdf = {{ \Illuminate\Support\Js::from(\Illuminate\Support\Str::endsWith(strtolower($arsip->file_dokumen), '.pdf')) }}; previewModal = true;"
+                                                    @click="previewUrl = {{ \Illuminate\Support\Js::from(route('arsip.file', $arsip->id)) }}; previewViewerUrl = {{ \Illuminate\Support\Js::from(route('arsip.file.viewer', $arsip->id)) }}; previewTitle = {{ \Illuminate\Support\Js::from($arsip->kode_berkas . ' - ' . $arsip->nama_berkas) }}; isPdf = {{ \Illuminate\Support\Js::from(\Illuminate\Support\Str::endsWith(strtolower($arsip->file_dokumen), '.pdf')) }}; previewModal = true;"
                                                     class="p-1.5 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg shadow-2xs transition border border-blue-200 cursor-pointer" 
-                                                    title="Pratinjau Dokumen Digital">
+                                                    title="Pratinjau Dokumen Digital (Watermark UU PDP)">
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                                             </button>
                                         @endif
@@ -506,11 +517,11 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
-                        <a :href="previewUrl" target="_blank" class="px-3 py-1.5 text-xs font-semibold text-gray-700 bg-white hover:bg-gray-100 border border-gray-300 rounded-lg shadow-xs inline-flex items-center gap-1.5 transition">
+                        <a :href="previewViewerUrl || previewUrl" target="_blank" class="px-3 py-1.5 text-xs font-semibold text-gray-700 bg-white hover:bg-gray-100 border border-gray-300 rounded-lg shadow-xs inline-flex items-center gap-1.5 transition">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                            Buka di Tab Baru
+                            <span>Buka di Tab Baru</span>
                         </a>
-                        <button type="button" @click="previewModal = false; previewUrl = ''" class="p-1.5 text-gray-400 hover:text-gray-700 rounded-lg hover:bg-gray-100 transition">
+                        <button type="button" @click="previewModal = false; previewUrl = ''; previewViewerUrl = '';" class="p-1.5 text-gray-400 hover:text-gray-700 rounded-lg hover:bg-gray-100 transition">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                         </button>
                     </div>
@@ -525,10 +536,20 @@
                         <img :src="previewUrl" class="max-w-full max-h-full object-contain rounded-xl shadow-md border border-gray-200 bg-white" alt="Preview Dokumen">
                     </template>
 
+                    <!-- Full Diagonal Repeating Security Watermark (Transparan & Anti-Screenshot) -->
+                    <div class="pointer-events-none absolute inset-0 overflow-hidden flex flex-col justify-around select-none z-20 opacity-20">
+                        @for($w = 0; $w < 6; $w++)
+                            <div class="flex justify-around whitespace-nowrap transform -rotate-12 text-slate-800 font-black text-xs sm:text-sm tracking-widest uppercase">
+                                <span>RAHASIA BPJS KETENAGAKERJAAN &bull; {{ Auth::user()->name }} &bull; {{ now()->translatedFormat('d/m/Y H:i') }} WIB</span>
+                                <span class="hidden md:inline">RAHASIA BPJS KETENAGAKERJAAN &bull; {{ Auth::user()->name }} &bull; {{ now()->translatedFormat('d/m/Y H:i') }} WIB</span>
+                            </div>
+                        @endfor
+                    </div>
+
                     <!-- Security Watermark Badge -->
-                    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 pointer-events-none px-4 py-1.5 rounded-full bg-slate-900/85 text-white/95 text-[11px] font-medium backdrop-blur-md shadow-xl flex items-center gap-2 border border-white/20 select-none z-10">
+                    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 pointer-events-none px-4 py-1.5 rounded-full bg-slate-900/90 text-white/95 text-[11px] font-medium backdrop-blur-md shadow-xl flex items-center gap-2 border border-white/20 select-none z-30">
                         <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                        <span>DOKUMEN RAHASIA BPJS KETENAGAKERJAAN &bull; DIAKSES OLEH {{ Auth::user()->name }} &bull; {{ now()->translatedFormat('d M Y H:i') }} WIB</span>
+                        <span>DOKUMEN RAHASIA BPJS &bull; DIAKSES OLEH {{ Auth::user()->name }} &bull; DILINDUNGI UU NO. 27/2022 (UU PDP)</span>
                     </div>
                 </div>
             </div>
@@ -656,21 +677,28 @@
             const btnBulkDelete = document.getElementById('btnBulkDelete');
             const selectedCount = document.getElementById('selectedCount');
             const selectedPrintBadge = document.getElementById('selectedPrintBadge');
+            const btnBapSelected = document.getElementById('btnBapSelected');
+            const selectedBapCount = document.getElementById('selectedBapCount');
             
             function updateBulkDeleteButton() {
                 const checkedBoxes = document.querySelectorAll('.arsip-checkbox:checked');
                 if (checkedBoxes.length > 0) {
-                    btnBulkDelete.classList.remove('hidden');
-                    selectedCount.innerText = checkedBoxes.length;
+                    if (btnBulkDelete) {
+                        btnBulkDelete.classList.remove('hidden');
+                        selectedCount.innerText = checkedBoxes.length;
+                    }
+                    if (btnBapSelected) {
+                        btnBapSelected.classList.remove('hidden');
+                        selectedBapCount.innerText = checkedBoxes.length;
+                    }
                     if (selectedPrintBadge) {
                         selectedPrintBadge.innerText = checkedBoxes.length;
                         selectedPrintBadge.classList.remove('hidden');
                     }
                 } else {
-                    btnBulkDelete.classList.add('hidden');
-                    if (selectedPrintBadge) {
-                        selectedPrintBadge.classList.add('hidden');
-                    }
+                    if (btnBulkDelete) btnBulkDelete.classList.add('hidden');
+                    if (btnBapSelected) btnBapSelected.classList.add('hidden');
+                    if (selectedPrintBadge) selectedPrintBadge.classList.add('hidden');
                 }
             }
 
@@ -744,6 +772,29 @@
             });
             
             formCetak.submit();
+        }
+
+        function cetakBapTerpilih() {
+            const checkedBoxes = document.querySelectorAll('.arsip-checkbox:checked');
+            
+            if(checkedBoxes.length === 0) {
+                tampilkanAlert('Pilih Data Arsip', 'Tolong ceklis minimal satu arsip terlebih dahulu untuk Berita Acara Pemusnahan!', 'warning');
+                return;
+            }
+            
+            const formBap = document.getElementById('form-cetak-bap');
+            const wadahInputBap = document.getElementById('wadah-input-bap');
+            wadahInputBap.innerHTML = ''; 
+            
+            checkedBoxes.forEach(cb => {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'ids[]';
+                input.value = cb.value;
+                wadahInputBap.appendChild(input);
+            });
+            
+            formBap.submit();
         }
     </script>
 </x-app-layout>
