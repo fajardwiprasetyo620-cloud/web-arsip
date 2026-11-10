@@ -789,24 +789,24 @@
         <div x-show="shelfModal" style="display: none;" class="fixed inset-0 z-50 overflow-y-auto p-3 sm:p-4 flex items-center justify-center bg-slate-950/70 backdrop-blur-xs transition-opacity">
             <div @click.away="shelfModal = false" class="relative bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[calc(100vh-2rem)] flex flex-col my-auto overflow-hidden border border-slate-200 transform transition-all animate-in fade-in zoom-in-95 duration-150">
                 
-                <!-- 1. Modal Header (Deep Emerald Gradient) -->
-                <div class="px-5 py-4 bg-gradient-to-r from-emerald-950 via-emerald-800 to-teal-900 text-white flex items-center justify-between border-b border-emerald-700/40 shrink-0">
+                <!-- 1. Modal Header (Tema Hijau Emerald Resmi BPJS) -->
+                <div class="px-5 py-4 bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-800 text-white flex items-center justify-between border-b border-emerald-600/50 shrink-0 shadow-xs">
                     <div class="flex items-center gap-3.5">
-                        <div class="p-2.5 bg-white/10 text-emerald-200 rounded-xl border border-white/15 backdrop-blur-md shadow-inner">
+                        <div class="p-2.5 bg-white/15 text-white rounded-xl border border-white/20 backdrop-blur-md shadow-inner">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
                         </div>
                         <div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <h3 class="font-extrabold text-lg text-white tracking-tight" x-text="selectedRak ? (selectedRak.rak + ' — ' + selectedRak.ruang) : 'Visual Lemari Rak Depo'"></h3>
-                                <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 flex items-center gap-1.5 shadow-2xs">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-500/25 text-emerald-100 border border-emerald-300/30 flex items-center gap-1.5 shadow-2xs">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
                                     <span>Lemari Baja Fisik</span>
                                 </span>
                             </div>
-                            <p class="text-xs text-emerald-100/80 font-medium mt-0.5">Denah visual penempatan baris tingkat &amp; boks arsip fisik di depo kearsipan</p>
+                            <p class="text-xs text-emerald-100/90 font-medium mt-0.5">Denah visual penempatan baris tingkat &amp; boks arsip fisik di depo kearsipan</p>
                         </div>
                     </div>
-                    <button type="button" @click="shelfModal = false" class="text-emerald-100/80 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer" title="Tutup Visualizer">
+                    <button type="button" @click="shelfModal = false" class="text-white/80 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer" title="Tutup Visualizer">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                     </button>
                 </div>
@@ -826,7 +826,7 @@
                         <span class="text-slate-300 hidden sm:inline">&bull;</span>
                         <div class="flex items-center gap-1.5">
                             <span class="text-slate-400">Status Baris:</span>
-                            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 font-semibold" x-text="(selectedRak ? selectedRak.barisTerisi : 0) + ' dari ' + (selectedRak ? selectedRak.maxBaris : 0) + ' Baris Terisi'"></span>
+                            <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-800 font-semibold" x-text="(selectedRak ? selectedRak.barisTerisi : 0) + ' dari ' + (selectedRak ? selectedRak.maxBaris : 0) + ' Baris Terisi'"></span>
                         </div>
                     </div>
                     <template x-if="selectedRak">
@@ -837,35 +837,35 @@
                     </template>
                 </div>
 
-                <!-- 3. Visual Shelving Canvas (Interior Rak Baja Fisik) -->
-                <div class="p-4 sm:p-6 bg-slate-100/90 overflow-y-auto flex-1 min-h-0">
+                <!-- 3. Visual Shelving Canvas (Interior Rak Baja Fisik Tema Terang) -->
+                <div class="p-4 sm:p-6 bg-slate-50/80 overflow-y-auto flex-1 min-h-0">
                     <template x-if="selectedRak">
                         <!-- Struktur Rak Baja Berat (Heavy-Duty Steel Archive Rack) -->
-                        <div class="relative bg-white rounded-2xl border-2 border-slate-300 shadow-xl overflow-hidden">
+                        <div class="relative bg-white rounded-2xl border-2 border-emerald-200/90 shadow-sm overflow-hidden">
                             
-                            <!-- Canopy / Top Header Frame of Rack -->
-                            <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-slate-200 px-4 py-2 border-b-2 border-emerald-500 shadow-xs flex items-center justify-between text-[11px] font-mono tracking-wider">
+                            <!-- Canopy / Top Header Frame of Rack (Tema Hijau BPJS) -->
+                            <div class="bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-800 text-white px-4 py-2.5 border-b-2 border-emerald-600 shadow-2xs flex items-center justify-between text-xs font-mono tracking-wider">
                                 <div class="flex items-center gap-2">
-                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></span>
                                     <span class="font-bold text-white uppercase" x-text="'BAY ' + selectedRak.rak + ' &bull; ' + selectedRak.ruang"></span>
                                 </div>
-                                <span class="text-slate-400 text-[10px] hidden sm:inline">STANDAR ANRI &bull; RAK BAJA DEPO</span>
+                                <span class="text-emerald-100 text-[10px] font-semibold hidden sm:inline bg-emerald-900/40 px-2 py-0.5 rounded border border-emerald-500/30">STANDAR ANRI &bull; RAK BAJA DEPO</span>
                             </div>
 
                             <!-- Interior Bays between Steel Uprights -->
-                            <div class="relative p-3 sm:p-5 flex flex-col gap-4 bg-gradient-to-b from-slate-50 via-white to-slate-100">
+                            <div class="relative p-3 sm:p-5 flex flex-col gap-4 bg-gradient-to-b from-slate-50 via-white to-slate-50">
                                 
-                                <!-- Left Steel Upright Column with Slots -->
-                                <div class="absolute inset-y-0 left-0 w-3.5 bg-gradient-to-r from-slate-900 to-slate-800 border-r border-slate-700 flex flex-col justify-around py-4 items-center z-10 shadow-xs">
+                                <!-- Left Steel Upright Column with Slots (Brushed Steel Terang) -->
+                                <div class="absolute inset-y-0 left-0 w-3.5 bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 border-r border-slate-300 flex flex-col justify-around py-4 items-center z-10 shadow-2xs">
                                     <template x-for="n in 12" :key="n">
-                                        <span class="w-1.5 h-2 rounded-xs bg-slate-950 border border-slate-700/60"></span>
+                                        <span class="w-1.5 h-2 rounded-xs bg-slate-300 border border-slate-400/50"></span>
                                     </template>
                                 </div>
 
-                                <!-- Right Steel Upright Column with Slots -->
-                                <div class="absolute inset-y-0 right-0 w-3.5 bg-gradient-to-l from-slate-900 to-slate-800 border-l border-slate-700 flex flex-col justify-around py-4 items-center z-10 shadow-xs">
+                                <!-- Right Steel Upright Column with Slots (Brushed Steel Terang) -->
+                                <div class="absolute inset-y-0 right-0 w-3.5 bg-gradient-to-l from-slate-200 via-slate-100 to-slate-200 border-l border-slate-300 flex flex-col justify-around py-4 items-center z-10 shadow-2xs">
                                     <template x-for="n in 12" :key="n">
-                                        <span class="w-1.5 h-2 rounded-xs bg-slate-950 border border-slate-700/60"></span>
+                                        <span class="w-1.5 h-2 rounded-xs bg-slate-300 border border-slate-400/50"></span>
                                     </template>
                                 </div>
 
@@ -876,26 +876,26 @@
                                         <!-- Level Indicator Bar -->
                                         <div class="flex items-center justify-between text-xs mb-1.5 px-1 font-semibold">
                                             <div class="flex items-center gap-2">
-                                                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] font-bold shadow-2xs" 
-                                                      :class="barisNum === selectedRak.maxBaris ? 'bg-emerald-800 text-white' : 'bg-slate-700 text-slate-100'" 
+                                                <span class="px-2.5 py-1 rounded-md font-mono text-[11px] font-bold shadow-2xs" 
+                                                      :class="selectedRak.detailBaris[barisNum] && selectedRak.detailBaris[barisNum].total_arsip > 0 ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-600 border border-slate-200'" 
                                                       x-text="'Tingkat ' + barisNum + (barisNum === selectedRak.maxBaris ? ' (Teratas)' : (barisNum === 1 ? ' (Dasar)' : ''))"></span>
                                                 
-                                                <span class="text-xs text-slate-600" 
+                                                <span class="text-xs text-slate-700 font-medium" 
                                                       x-text="selectedRak.detailBaris[barisNum] && selectedRak.detailBaris[barisNum].total_arsip > 0 ? (selectedRak.detailBaris[barisNum].total_box + ' Box &bull; ' + selectedRak.detailBaris[barisNum].total_arsip + ' Berkas Fisik') : 'Kapasitas Tersedia (Kosong)'"></span>
                                             </div>
                                             
-                                            <span class="text-[10px] font-mono" 
+                                            <span class="text-[11px] font-mono" 
                                                   :class="selectedRak.detailBaris[barisNum] && selectedRak.detailBaris[barisNum].total_arsip > 0 ? 'text-emerald-700 font-bold' : 'text-slate-400 italic'"
                                                   x-text="selectedRak.detailBaris[barisNum] && selectedRak.detailBaris[barisNum].total_arsip > 0 ? '● Terisi' : '○ Slot Kosong'"></span>
                                         </div>
 
                                         <!-- Shelf Storage Compartment -->
-                                        <div class="min-h-[130px] bg-gradient-to-b from-slate-100/70 to-slate-200/50 rounded-t-xl border border-slate-200/90 p-3 sm:p-4 flex items-end gap-3.5 overflow-x-auto shadow-inner relative">
+                                        <div class="min-h-[130px] bg-gradient-to-b from-slate-50 via-slate-100/60 to-slate-100 rounded-t-xl border border-slate-200/90 p-3 sm:p-4 flex items-end gap-3.5 overflow-x-auto shadow-inner relative">
                                             
                                             <!-- Background subtle guideline markers for 5 standard box slots -->
-                                            <div class="absolute inset-0 pointer-events-none flex justify-around px-4 opacity-15">
+                                            <div class="absolute inset-0 pointer-events-none flex justify-around px-4 opacity-40">
                                                 <template x-for="s in 5" :key="s">
-                                                    <div class="border-r border-dashed border-slate-600 h-full"></div>
+                                                    <div class="border-r border-dashed border-emerald-300/40 h-full"></div>
                                                 </template>
                                             </div>
 
@@ -962,21 +962,21 @@
 
                                         </div>
 
-                                        <!-- Shelf Steel Plank (Papan Baja Tumpuan Rak 3D) -->
-                                        <div class="h-4 bg-gradient-to-r from-emerald-950 via-emerald-800 to-slate-900 rounded-b-md shadow-md border-t-2 border-emerald-400 flex items-center justify-between px-3">
-                                            <span class="w-2 h-2 rounded-full bg-emerald-300/50 border border-emerald-950"></span>
-                                            <span class="text-[8.5px] font-mono font-bold text-emerald-200/70 tracking-widest uppercase">PAPAN RAK BAJA • BEBAN MAKS 150 KG</span>
-                                            <span class="w-2 h-2 rounded-full bg-emerald-300/50 border border-emerald-950"></span>
+                                        <!-- Shelf Steel Plank (Papan Baja Tumpuan Rak Hijau Emerald BPJS) -->
+                                        <div class="h-4 bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-700 rounded-b-md shadow-2xs border-t-2 border-emerald-400 flex items-center justify-between px-3">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-200/90 shadow-2xs"></span>
+                                            <span class="text-[8.5px] font-mono font-black text-emerald-100 tracking-widest uppercase">PAPAN RAK BAJA • BEBAN MAKS 150 KG</span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-200/90 shadow-2xs"></span>
                                         </div>
 
                                     </div>
                                 </template>
 
-                                <!-- Base Foundation of Rack -->
-                                <div class="mx-3 mt-1 py-1.5 px-3 bg-slate-950 rounded-b-xl border-t border-slate-800 flex items-center justify-between text-[10px] font-mono text-slate-400">
+                                <!-- Base Foundation of Rack (Pondasi Baja Terang) -->
+                                <div class="mx-3 mt-1 py-2 px-3.5 bg-slate-100 rounded-b-xl border-t-2 border-slate-300 flex items-center justify-between text-[10px] font-mono text-slate-600 font-medium shadow-2xs">
                                     <div class="flex items-center gap-1.5">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                                        <span>PONDASI RAK BAJA GALVANIS LANTAI DEPO</span>
+                                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                                        <span class="text-slate-700 font-bold">PONDASI RAK BAJA GALVANIS LANTAI DEPO</span>
                                     </div>
                                     <span class="text-slate-500">DEPO KEARSIPAN CABANG JAKARTA RAWAMANGUN</span>
                                 </div>
