@@ -82,105 +82,6 @@
                     </a>
                 </div>
             @endif
-
-            <!-- 0.5. PORTOFOLIO NILAI FINANSIAL VOUCHER JAMINAN TERARSIP (LPK) -->
-            <div class="bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 rounded-2xl shadow-xl border border-emerald-800/40 p-6 sm:p-7 mb-8 text-white relative overflow-hidden">
-                <!-- Background ambient decorative lights -->
-                <div class="absolute -right-16 -top-16 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-                <div class="relative z-10">
-                    <!-- Header Widget -->
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-emerald-800/50">
-                        <div class="flex items-start gap-3.5">
-                            <div class="p-3 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl text-white shadow-lg shadow-emerald-900/40 shrink-0">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            </div>
-                            <div>
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <h3 class="text-xl font-black text-white tracking-tight">Portofolio Nilai Finansial Voucher Jaminan (LPK)</h3>
-                                    <span class="px-2.5 py-0.5 text-[11px] font-extrabold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                                        BPJS Rawamangun
-                                    </span>
-                                </div>
-                                <p class="text-xs sm:text-sm text-emerald-200/80 font-medium mt-0.5">
-                                    Akumulasi nilai klaim manfaat jaminan dan pajak PPh 21 dari berkas penetapan fisik yang terarsip di depo.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-2 text-xs font-semibold text-emerald-300/90 self-start lg:self-center bg-white/5 border border-white/10 px-3 py-1.5 rounded-xl backdrop-blur-xs">
-                            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-                            <span>Terverifikasi Data Penetapan</span>
-                        </div>
-                    </div>
-
-                    <!-- 3 Metric Cards -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-5 mb-6">
-                        <!-- Total Nilai Bayar Jaminan -->
-                        <div class="bg-white/10 hover:bg-white/[0.14] border border-emerald-500/30 rounded-xl p-4 sm:p-5 transition backdrop-blur-xs">
-                            <span class="text-xs font-semibold text-emerald-200/90 uppercase tracking-wider block mb-1">Total Nilai Pembayaran Klaim</span>
-                            <div class="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                                Rp {{ number_format($totalNilaiJaminan, 0, ',', '.') }}
-                            </div>
-                            <div class="mt-2 text-xs text-emerald-300/80 flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                                <span>Dari {{ number_format($totalVoucher, 0, ',', '.') }} berkas voucher jaminan</span>
-                            </div>
-                        </div>
-
-                        <!-- Total PPh 21 -->
-                        <div class="bg-white/5 hover:bg-white/10 border border-white/15 rounded-xl p-4 sm:p-5 transition backdrop-blur-xs">
-                            <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider block mb-1">Total Potongan Pajak PPh 21</span>
-                            <div class="text-2xl sm:text-3xl font-black text-amber-300 tracking-tight">
-                                Rp {{ number_format($totalPph21, 0, ',', '.') }}
-                            </div>
-                            <div class="mt-2 text-xs text-slate-400 flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                                <span>Pajak penghasilan terpotong kas negara</span>
-                            </div>
-                        </div>
-
-                        <!-- Rata-rata per Berkas -->
-                        <div class="bg-white/5 hover:bg-white/10 border border-white/15 rounded-xl p-4 sm:p-5 transition backdrop-blur-xs">
-                            <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider block mb-1">Rata-rata Nominal per Berkas</span>
-                            <div class="text-2xl sm:text-3xl font-black text-teal-300 tracking-tight">
-                                Rp {{ $totalVoucher > 0 ? number_format($totalNilaiJaminan / $totalVoucher, 0, ',', '.') : '0' }}
-                            </div>
-                            <div class="mt-2 text-xs text-slate-400 flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
-                                <span>Rata-rata klaim voucher terarsip</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Program Breakdown Section -->
-                    @if(!empty($portofolioProgram))
-                        <div class="pt-4 border-t border-emerald-900/60">
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">
-                                    Distribusi Portofolio Berdasarkan Program Jaminan
-                                </span>
-                                <span class="text-[11px] text-slate-400 font-medium">Klik untuk filter di arsip</span>
-                            </div>
-                            <div class="flex flex-wrap gap-2.5">
-                                @foreach($portofolioProgram as $pCode => $pData)
-                                    <a href="{{ route('arsip.index', ['search' => $pCode]) }}" 
-                                       title="Lihat berkas {{ $pData['label'] }}"
-                                       class="group inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-emerald-600/30 border border-white/10 hover:border-emerald-400/40 transition">
-                                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: {{ $pData['color'] }};"></span>
-                                        <span class="text-xs font-bold text-white group-hover:text-emerald-200">{{ $pCode }}</span>
-                                        <span class="text-xs text-emerald-300 font-mono font-semibold">Rp {{ number_format($pData['total_bayar'], 0, ',', '.') }}</span>
-                                        <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-white/10 text-white group-hover:bg-emerald-500/30">
-                                            {{ $pData['count'] }}
-                                        </span>
-                                    </a>
-                                @endforeach
-                            </div>
-                        </div>
-                    @endif
-                </div>
-            </div>
             
             <!-- 1. KARTU RINGKASAN ANGKA -->
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
@@ -560,51 +461,51 @@
                             </div>
                         </div>
 
-                        <!-- 1. TAMPILAN DENAH DEPO 2D (BLUEPRINT ARCHITECTURAL FLOORPLAN) -->
+                        <!-- 1. TAMPILAN DENAH DEPO 2D (TATA RUANG ARSITEKTUR BPJS EMERALD) -->
                         <div x-show="viewMode === 'denah'" class="space-y-4">
                             <!-- Telemetry & Sensor Info Strip (Standar ANRI) -->
-                            <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-slate-900 text-slate-300 rounded-xl text-xs font-mono border border-slate-800">
+                            <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-800 text-white rounded-xl text-xs font-mono shadow-xs border border-emerald-900/30">
                                 <div class="flex items-center gap-2">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                    <span class="font-bold text-white uppercase tracking-wider">DENAH ARSITEKTUR TATA RUANG (STANDAR ANRI) &bull; {{ strtoupper($namaRuang) }}</span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></span>
+                                    <span class="font-black text-white uppercase tracking-wider">DENAH ARSITEKTUR TATA RUANG (STANDAR ANRI) &bull; {{ strtoupper($namaRuang) }}</span>
                                 </div>
-                                <div class="flex flex-wrap items-center gap-3 text-[11px]">
-                                    <span class="inline-flex items-center gap-1 text-slate-300">
-                                        <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                <div class="flex flex-wrap items-center gap-2.5 text-[11px]">
+                                    <span class="inline-flex items-center gap-1.5 bg-emerald-900/50 border border-emerald-500/40 px-2 py-0.5 rounded-md text-emerald-100">
+                                        <svg class="w-3.5 h-3.5 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                                         <span>Suhu: <strong class="text-white">20°C</strong></span>
                                     </span>
-                                    <span class="text-slate-600">&bull;</span>
-                                    <span class="inline-flex items-center gap-1 text-slate-300">
-                                        <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                                    <span class="text-emerald-300/40 hidden sm:inline">&bull;</span>
+                                    <span class="inline-flex items-center gap-1.5 bg-emerald-900/50 border border-emerald-500/40 px-2 py-0.5 rounded-md text-emerald-100">
+                                        <svg class="w-3.5 h-3.5 text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
                                         <span>Kelembaban: <strong class="text-white">50% RH</strong></span>
                                     </span>
-                                    <span class="text-slate-600">&bull;</span>
-                                    <span class="inline-flex items-center gap-1 text-slate-300">
-                                        <svg class="w-3.5 h-3.5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path></svg>
-                                        <span>APAR CO2: <strong class="text-emerald-400">Siap</strong></span>
+                                    <span class="text-emerald-300/40 hidden sm:inline">&bull;</span>
+                                    <span class="inline-flex items-center gap-1.5 bg-emerald-900/50 border border-emerald-500/40 px-2 py-0.5 rounded-md text-emerald-100">
+                                        <svg class="w-3.5 h-3.5 text-rose-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path></svg>
+                                        <span>APAR CO2: <strong class="text-emerald-300">Siap</strong></span>
                                     </span>
-                                    <span class="text-slate-600">&bull;</span>
-                                    <span class="inline-flex items-center gap-1 text-slate-300">
-                                        <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                                        <span>CCTV: <strong class="text-emerald-400">Aktif</strong></span>
+                                    <span class="text-emerald-300/40 hidden sm:inline">&bull;</span>
+                                    <span class="inline-flex items-center gap-1.5 bg-emerald-900/50 border border-emerald-500/40 px-2 py-0.5 rounded-md text-emerald-100">
+                                        <svg class="w-3.5 h-3.5 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                        <span>CCTV: <strong class="text-emerald-300">Aktif</strong></span>
                                     </span>
                                 </div>
                             </div>
 
-                            <!-- ARCHITECTURAL BLUEPRINT CANVAS -->
-                            <div class="relative bg-slate-900 rounded-2xl border-4 border-slate-800 p-5 sm:p-7 shadow-2xl overflow-hidden">
-                                <!-- Blueprint Grid Overlay -->
-                                <div class="absolute inset-0 opacity-[0.07] pointer-events-none" style="background-image: linear-gradient(to right, #38bdf8 1px, transparent 1px), linear-gradient(to bottom, #38bdf8 1px, transparent 1px); background-size: 24px 24px;"></div>
+                            <!-- ARCHITECTURAL LIGHT CANVAS (TEMA TERANG BPJS) -->
+                            <div class="relative bg-slate-50/90 rounded-2xl border-2 border-emerald-200/90 p-5 sm:p-7 shadow-xs overflow-hidden">
+                                <!-- Subtle Architectural Grid Overlay -->
+                                <div class="absolute inset-0 pointer-events-none opacity-40" style="background-image: linear-gradient(to right, rgba(16, 185, 129, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(16, 185, 129, 0.08) 1px, transparent 1px); background-size: 24px 24px;"></div>
 
                                 <!-- NORTH WALL / VENTILATION & SENSORS -->
-                                <div class="relative z-10 flex items-center justify-between pb-4 mb-4 border-b border-dashed border-slate-700 text-slate-400 text-[11px] font-mono">
+                                <div class="relative z-10 flex items-center justify-between pb-3.5 mb-5 border-b-2 border-dashed border-emerald-200 text-slate-600 text-[11px] font-mono">
                                     <div class="flex items-center gap-2">
-                                        <span class="inline-block w-3 h-3 border border-slate-500 bg-slate-800 rounded-xs"></span>
-                                        <span>DINDING UTARA &bull; DUCTING HVAC PRECISION AC (STANDAR ARSIP STATIS)</span>
+                                        <span class="inline-block w-3 h-3 border border-emerald-400 bg-emerald-100 rounded-xs"></span>
+                                        <span class="font-bold text-slate-700">DINDING UTARA &bull; DUCTING HVAC PRECISION AC (STANDAR ARSIP STATIS)</span>
                                     </div>
                                     <div class="hidden sm:flex items-center gap-4">
-                                        <span>SENSOR ASAP #01: <strong class="text-emerald-400">NORMAL</strong></span>
-                                        <span>SKALA: 1:50</span>
+                                        <span>SENSOR ASAP #01: <strong class="text-emerald-700 font-bold bg-emerald-100/80 px-1.5 py-0.5 rounded border border-emerald-200">NORMAL</strong></span>
+                                        <span class="text-slate-500 font-bold">SKALA: 1:50</span>
                                     </div>
                                 </div>
 
@@ -612,31 +513,31 @@
                                 <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
                                     
                                     <!-- WEST BAY (Sayap Barat: Rak A & Rak B) -->
-                                    <div class="lg:col-span-5 flex flex-col gap-4 bg-slate-950/60 p-4 rounded-xl border border-slate-800">
-                                        <div class="flex items-center justify-between pb-2 border-b border-slate-800 text-xs font-mono font-bold text-slate-400">
-                                            <span class="flex items-center gap-1.5">
-                                                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-                                                <span>ZONA BARAT (SAYAP KIRI)</span>
+                                    <div class="lg:col-span-5 flex flex-col gap-4 bg-white/95 p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
+                                        <div class="flex items-center justify-between pb-2.5 border-b border-slate-100 text-xs font-mono font-bold text-slate-700">
+                                            <span class="flex items-center gap-2">
+                                                <span class="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-2xs"></span>
+                                                <span class="tracking-wide">ZONA BARAT (SAYAP KIRI)</span>
                                             </span>
-                                            <span class="text-[10px] text-slate-500">2 UNIT LEMARI BAJA</span>
+                                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider bg-slate-100 px-2 py-0.5 rounded">2 UNIT LEMARI BAJA</span>
                                         </div>
 
                                         @foreach(['Rak A', 'Rak B'] as $rKey)
                                             @if(isset($rData['raks'][$rKey]))
                                                 @php
                                                     $rak = $rData['raks'][$rKey];
-                                                    $badgeColor = $rak['persen'] >= 85 ? 'bg-red-500/20 text-red-300 border-red-500/30' : ($rak['persen'] >= 50 ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30');
-                                                    $barColor = $rak['persen'] >= 85 ? 'bg-red-500' : ($rak['persen'] >= 50 ? 'bg-amber-500' : 'bg-emerald-500');
+                                                    $badgeColor = $rak['persen'] >= 85 ? 'bg-red-50 text-red-700 border-red-200' : ($rak['persen'] >= 50 ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200');
+                                                    $barColor = $rak['persen'] >= 85 ? 'bg-red-500' : ($rak['persen'] >= 50 ? 'bg-amber-500' : 'bg-emerald-600');
                                                 @endphp
-                                                <div class="bg-slate-900/90 rounded-xl border-2 border-slate-700/80 p-3.5 hover:border-emerald-500 transition-all shadow-md group">
+                                                <div class="bg-slate-50/70 hover:bg-emerald-50/30 rounded-xl border-2 border-slate-200/90 hover:border-emerald-400 p-3.5 transition-all shadow-2xs group">
                                                     <div class="flex items-center justify-between mb-2">
                                                         <div class="flex items-center gap-2">
-                                                            <div class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-black text-xs font-mono">
+                                                            <div class="w-7 h-7 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-black text-xs font-mono shadow-2xs">
                                                                 {{ substr($rKey, -1) }}
                                                             </div>
                                                             <div>
-                                                                <h4 class="font-black text-sm text-white group-hover:text-emerald-300 transition">{{ $rKey }}</h4>
-                                                                <p class="text-[10px] text-slate-400 font-mono">{{ $rak['total_box'] }} Box &bull; {{ $rak['total_arsip'] }} Berkas</p>
+                                                                <h4 class="font-black text-sm text-slate-800 group-hover:text-emerald-700 transition">{{ $rKey }}</h4>
+                                                                <p class="text-[10px] text-slate-500 font-mono">{{ $rak['total_box'] }} Box &bull; {{ $rak['total_arsip'] }} Berkas</p>
                                                             </div>
                                                         </div>
                                                         <span class="px-2 py-0.5 rounded text-[10px] font-bold font-mono border {{ $badgeColor }}">
@@ -645,7 +546,7 @@
                                                     </div>
 
                                                     <!-- Progress Bar -->
-                                                    <div class="w-full bg-slate-800 rounded-full h-1.5 mb-3 overflow-hidden">
+                                                    <div class="w-full bg-slate-200/80 rounded-full h-1.5 mb-3 overflow-hidden">
                                                         <div class="{{ $barColor }} h-1.5 rounded-full transition-all duration-500" style="width: {{ $rak['persen'] }}%"></div>
                                                     </div>
 
@@ -656,25 +557,25 @@
                                                                 $bInfo = $rak['detail_baris'][$b] ?? null;
                                                                 $hasContent = $bInfo && $bInfo['total_arsip'] > 0;
                                                             @endphp
-                                                            <div class="p-1.5 rounded border text-center font-mono {{ $hasContent ? 'bg-emerald-950/70 border-emerald-500/50 text-emerald-200' : 'bg-slate-800/40 border-slate-700/60 text-slate-500' }}"
+                                                            <div class="p-1.5 rounded border text-center font-mono {{ $hasContent ? 'bg-emerald-100/90 border-emerald-300 text-emerald-900 shadow-2xs' : 'bg-white border-dashed border-slate-200 text-slate-400' }}"
                                                                  title="Baris {{ $b }}: {{ $hasContent ? ($bInfo['total_box'].' Box, '.$bInfo['total_arsip'].' Berkas') : 'Kosong' }}">
-                                                                <span class="block text-[9px] text-slate-400">T{{ $b }}</span>
-                                                                <span class="block text-[10px] font-bold {{ $hasContent ? 'text-emerald-400' : 'text-slate-600' }}">{{ $hasContent ? $bInfo['total_box'].'B' : '-' }}</span>
+                                                                <span class="block text-[9px] {{ $hasContent ? 'text-emerald-700 font-semibold' : 'text-slate-400' }}">T{{ $b }}</span>
+                                                                <span class="block text-[10px] font-bold {{ $hasContent ? 'text-emerald-900' : 'text-slate-300' }}">{{ $hasContent ? $bInfo['total_box'].'B' : '-' }}</span>
                                                             </div>
                                                         @endfor
                                                     </div>
 
                                                     <!-- Interactive Buttons -->
-                                                    <div class="flex items-center gap-2 pt-2 border-t border-slate-800">
+                                                    <div class="flex items-center gap-2 pt-2 border-t border-slate-200/80">
                                                         <button type="button"
                                                                 @click="bukaVisualRak('{{ $namaRuang }}', '{{ $rKey }}', {{ $rak['max_baris'] }}, {{ $rak['total_arsip'] }}, {{ $rak['total_box'] }}, {{ json_encode($rak['detail_baris']) }}, {{ $rak['baris_terisi'] }})"
-                                                                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg shadow-sm transition cursor-pointer">
+                                                                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-2xs hover:shadow-xs transition cursor-pointer">
                                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                                                             <span>Visual Lemari 3D</span>
                                                         </button>
                                                         <a href="{{ route('arsip.index', ['ruangan' => $namaRuang, 'search' => $rKey]) }}" 
                                                            title="Daftar Berkas di {{ $rKey }}"
-                                                           class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-bold transition">
+                                                           class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-600 hover:text-emerald-700 border border-slate-200 text-xs font-bold transition shadow-2xs">
                                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                                                         </a>
                                                     </div>
@@ -684,57 +585,57 @@
                                     </div>
 
                                     <!-- CENTRAL AISLE (Lorong Utama 1.5M / Jalur Trolley) -->
-                                    <div class="lg:col-span-2 flex flex-col items-center justify-between py-4 px-2 bg-slate-950/40 rounded-xl border border-dashed border-slate-700 relative">
+                                    <div class="lg:col-span-2 flex flex-col items-center justify-between py-4 px-2 bg-amber-50/60 rounded-xl border-2 border-dashed border-amber-300/80 relative">
                                         <!-- Top Arrow indicator -->
-                                        <div class="text-center font-mono text-[10px] text-slate-500 font-bold flex flex-col items-center gap-1">
-                                            <svg class="w-4 h-4 text-emerald-500 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                                        <div class="text-center font-mono text-[10px] text-slate-600 font-bold flex flex-col items-center gap-1">
+                                            <svg class="w-4 h-4 text-emerald-600 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
                                             <span>KE ARAH DALAM</span>
                                         </div>
 
                                         <!-- Center Striped Floor Line -->
                                         <div class="my-4 py-4 px-1 flex flex-col items-center justify-center text-center">
-                                            <div class="w-0.5 h-16 border-r-2 border-dashed border-amber-400/60 my-1"></div>
-                                            <div class="px-2 py-2.5 bg-slate-900 border border-slate-700 rounded-lg text-slate-300 text-center shadow-inner">
-                                                <svg class="w-4 h-4 text-amber-400 mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-                                                <span class="block text-[8px] font-mono font-black text-amber-300 tracking-wider">LORONG 1.5M</span>
-                                                <span class="block text-[7px] font-mono text-slate-400">Jalur Trolley</span>
+                                            <div class="w-0.5 h-16 border-r-2 border-dashed border-amber-400 my-1"></div>
+                                            <div class="px-2 py-2.5 bg-white border border-amber-300 rounded-lg text-slate-700 text-center shadow-2xs">
+                                                <svg class="w-4 h-4 text-amber-500 mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                                                <span class="block text-[8px] font-mono font-black text-amber-800 tracking-wider">LORONG 1.5M</span>
+                                                <span class="block text-[7px] font-mono text-slate-500 font-semibold">Jalur Trolley</span>
                                             </div>
-                                            <div class="w-0.5 h-16 border-r-2 border-dashed border-amber-400/60 my-1"></div>
+                                            <div class="w-0.5 h-16 border-r-2 border-dashed border-amber-400 my-1"></div>
                                         </div>
 
                                         <!-- Bottom Door / Evakuasi indicator -->
-                                        <div class="text-center font-mono text-[10px] text-slate-500 font-bold flex flex-col items-center gap-1">
-                                            <span class="text-[9px] text-emerald-400 font-black">AKSES PINTU</span>
-                                            <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                                        <div class="text-center font-mono text-[10px] text-slate-600 font-bold flex flex-col items-center gap-1">
+                                            <span class="text-[9px] text-emerald-700 font-black">AKSES PINTU</span>
+                                            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
                                         </div>
                                     </div>
 
                                     <!-- EAST BAY (Sayap Timur: Rak C & Rak D) -->
-                                    <div class="lg:col-span-5 flex flex-col gap-4 bg-slate-950/60 p-4 rounded-xl border border-slate-800">
-                                        <div class="flex items-center justify-between pb-2 border-b border-slate-800 text-xs font-mono font-bold text-slate-400">
-                                            <span class="flex items-center gap-1.5">
-                                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                                                <span>ZONA TIMUR (SAYAP KANAN)</span>
+                                    <div class="lg:col-span-5 flex flex-col gap-4 bg-white/95 p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
+                                        <div class="flex items-center justify-between pb-2.5 border-b border-slate-100 text-xs font-mono font-bold text-slate-700">
+                                            <span class="flex items-center gap-2">
+                                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-2xs"></span>
+                                                <span class="tracking-wide">ZONA TIMUR (SAYAP KANAN)</span>
                                             </span>
-                                            <span class="text-[10px] text-slate-500">2 UNIT LEMARI BAJA</span>
+                                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider bg-slate-100 px-2 py-0.5 rounded">2 UNIT LEMARI BAJA</span>
                                         </div>
 
                                         @foreach(['Rak C', 'Rak D'] as $rKey)
                                             @if(isset($rData['raks'][$rKey]))
                                                 @php
                                                     $rak = $rData['raks'][$rKey];
-                                                    $badgeColor = $rak['persen'] >= 85 ? 'bg-red-500/20 text-red-300 border-red-500/30' : ($rak['persen'] >= 50 ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30');
-                                                    $barColor = $rak['persen'] >= 85 ? 'bg-red-500' : ($rak['persen'] >= 50 ? 'bg-amber-500' : 'bg-emerald-500');
+                                                    $badgeColor = $rak['persen'] >= 85 ? 'bg-red-50 text-red-700 border-red-200' : ($rak['persen'] >= 50 ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200');
+                                                    $barColor = $rak['persen'] >= 85 ? 'bg-red-500' : ($rak['persen'] >= 50 ? 'bg-amber-500' : 'bg-emerald-600');
                                                 @endphp
-                                                <div class="bg-slate-900/90 rounded-xl border-2 border-slate-700/80 p-3.5 hover:border-emerald-500 transition-all shadow-md group">
+                                                <div class="bg-slate-50/70 hover:bg-emerald-50/30 rounded-xl border-2 border-slate-200/90 hover:border-emerald-400 p-3.5 transition-all shadow-2xs group">
                                                     <div class="flex items-center justify-between mb-2">
                                                         <div class="flex items-center gap-2">
-                                                            <div class="w-7 h-7 rounded-lg bg-teal-500/20 border border-teal-500/40 flex items-center justify-center text-teal-400 font-black text-xs font-mono">
+                                                            <div class="w-7 h-7 rounded-lg bg-teal-600 flex items-center justify-center text-white font-black text-xs font-mono shadow-2xs">
                                                                 {{ substr($rKey, -1) }}
                                                             </div>
                                                             <div>
-                                                                <h4 class="font-black text-sm text-white group-hover:text-emerald-300 transition">{{ $rKey }}</h4>
-                                                                <p class="text-[10px] text-slate-400 font-mono">{{ $rak['total_box'] }} Box &bull; {{ $rak['total_arsip'] }} Berkas</p>
+                                                                <h4 class="font-black text-sm text-slate-800 group-hover:text-emerald-700 transition">{{ $rKey }}</h4>
+                                                                <p class="text-[10px] text-slate-500 font-mono">{{ $rak['total_box'] }} Box &bull; {{ $rak['total_arsip'] }} Berkas</p>
                                                             </div>
                                                         </div>
                                                         <span class="px-2 py-0.5 rounded text-[10px] font-bold font-mono border {{ $badgeColor }}">
@@ -743,7 +644,7 @@
                                                     </div>
 
                                                     <!-- Progress Bar -->
-                                                    <div class="w-full bg-slate-800 rounded-full h-1.5 mb-3 overflow-hidden">
+                                                    <div class="w-full bg-slate-200/80 rounded-full h-1.5 mb-3 overflow-hidden">
                                                         <div class="{{ $barColor }} h-1.5 rounded-full transition-all duration-500" style="width: {{ $rak['persen'] }}%"></div>
                                                     </div>
 
@@ -754,25 +655,25 @@
                                                                 $bInfo = $rak['detail_baris'][$b] ?? null;
                                                                 $hasContent = $bInfo && $bInfo['total_arsip'] > 0;
                                                             @endphp
-                                                            <div class="p-1.5 rounded border text-center font-mono {{ $hasContent ? 'bg-emerald-950/70 border-emerald-500/50 text-emerald-200' : 'bg-slate-800/40 border-slate-700/60 text-slate-500' }}"
+                                                            <div class="p-1.5 rounded border text-center font-mono {{ $hasContent ? 'bg-emerald-100/90 border-emerald-300 text-emerald-900 shadow-2xs' : 'bg-white border-dashed border-slate-200 text-slate-400' }}"
                                                                  title="Baris {{ $b }}: {{ $hasContent ? ($bInfo['total_box'].' Box, '.$bInfo['total_arsip'].' Berkas') : 'Kosong' }}">
-                                                                <span class="block text-[9px] text-slate-400">T{{ $b }}</span>
-                                                                <span class="block text-[10px] font-bold {{ $hasContent ? 'text-emerald-400' : 'text-slate-600' }}">{{ $hasContent ? $bInfo['total_box'].'B' : '-' }}</span>
+                                                                <span class="block text-[9px] {{ $hasContent ? 'text-emerald-700 font-semibold' : 'text-slate-400' }}">T{{ $b }}</span>
+                                                                <span class="block text-[10px] font-bold {{ $hasContent ? 'text-emerald-900' : 'text-slate-300' }}">{{ $hasContent ? $bInfo['total_box'].'B' : '-' }}</span>
                                                             </div>
                                                         @endfor
                                                     </div>
 
                                                     <!-- Interactive Buttons -->
-                                                    <div class="flex items-center gap-2 pt-2 border-t border-slate-800">
+                                                    <div class="flex items-center gap-2 pt-2 border-t border-slate-200/80">
                                                         <button type="button"
                                                                 @click="bukaVisualRak('{{ $namaRuang }}', '{{ $rKey }}', {{ $rak['max_baris'] }}, {{ $rak['total_arsip'] }}, {{ $rak['total_box'] }}, {{ json_encode($rak['detail_baris']) }}, {{ $rak['baris_terisi'] }})"
-                                                                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg shadow-sm transition cursor-pointer">
+                                                                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-2xs hover:shadow-xs transition cursor-pointer">
                                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                                                             <span>Visual Lemari 3D</span>
                                                         </button>
                                                         <a href="{{ route('arsip.index', ['ruangan' => $namaRuang, 'search' => $rKey]) }}" 
                                                            title="Daftar Berkas di {{ $rKey }}"
-                                                           class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-bold transition">
+                                                           class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-600 hover:text-emerald-700 border border-slate-200 text-xs font-bold transition shadow-2xs">
                                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                                                         </a>
                                                     </div>
@@ -784,15 +685,15 @@
                                 </div>
 
                                 <!-- SOUTH WALL / ENTRANCE & ACCESS CONTROL -->
-                                <div class="relative z-10 mt-5 pt-4 border-t border-dashed border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-400 text-[11px] font-mono">
+                                <div class="relative z-10 mt-5 pt-4 border-t-2 border-dashed border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-600 text-[11px] font-mono">
                                     <div class="flex items-center gap-3">
-                                        <span class="px-2.5 py-1 rounded bg-slate-800 text-emerald-400 border border-slate-700 font-bold flex items-center gap-1.5">
-                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                                        <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold flex items-center gap-1.5 shadow-2xs">
+                                            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
                                             <span>PINTU AKSES RFID MASUK/KELUAR</span>
                                         </span>
                                         <span class="hidden md:inline text-slate-500">Staging Area &amp; Meja Scanner QR Berkas</span>
                                     </div>
-                                    <div class="flex items-center gap-2 text-slate-400">
+                                    <div class="flex items-center gap-2 text-slate-600 font-semibold">
                                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
                                         <span>Standar Kearsipan BPJS Ketenagakerjaan</span>
                                     </div>

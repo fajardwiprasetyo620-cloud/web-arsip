@@ -144,27 +144,6 @@ class DashboardController extends Controller
             'jatuh_tempo' => $semuaArsip->where('status_retensi', 'Jatuh Tempo')->count(),
         ];
 
-        // 4. Portofolio Nilai Finansial Voucher Jaminan Terarsip
-        $totalNilaiJaminan = (float) $semuaArsip->sum('jumlah_bayar');
-        $totalPph21 = (float) $semuaArsip->sum('pph_21');
-        $totalVoucher = $semuaArsip->where('jumlah_bayar', '>', 0)->count();
-
-        $portofolioProgram = [];
-        foreach ($programMap as $pCode => $pInfo) {
-            $berkasP = $semuaArsip->filter(fn ($a) => $a->program === $pCode);
-            $totalBayarP = (float) $berkasP->sum('jumlah_bayar');
-            $countP = $berkasP->count();
-
-            if ($totalBayarP > 0 || $countP > 0) {
-                $portofolioProgram[$pCode] = [
-                    'label' => $pInfo['label'],
-                    'color' => $pInfo['color'],
-                    'total_bayar' => $totalBayarP,
-                    'count' => $countP,
-                ];
-            }
-        }
-
         return view('dashboard', [
             'totalArsip' => (int) $stat->total,
             'tersedia' => (int) $stat->tersedia,
@@ -178,10 +157,6 @@ class DashboardController extends Controller
             'trendPinjam' => json_encode($trendPinjam),
             'trendKembali' => json_encode($trendKembali),
             'retensiCounts' => $retensiCounts,
-            'totalNilaiJaminan' => $totalNilaiJaminan,
-            'totalPph21' => $totalPph21,
-            'totalVoucher' => $totalVoucher,
-            'portofolioProgram' => $portofolioProgram,
             'peminjamanTerbaru' => Peminjaman::with('arsip')->latest()->take(5)->get(),
             'jumlahTerlambat' => Peminjaman::terlambat()->count(),
             'peminjamanTerlambat' => Peminjaman::with('arsip')->terlambat()->orderBy('tenggat_waktu')->take(5)->get(),
