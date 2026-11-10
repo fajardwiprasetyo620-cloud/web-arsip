@@ -40,10 +40,19 @@ class DashboardController extends Controller
 
                 for ($b = 1; $b <= $maxBaris; $b++) {
                     $inBaris = $arsipRak->where('baris', $b);
+                    $boxes = $inBaris->pluck('box')->unique()->values()->all();
+                    $boxDetails = [];
+                    foreach ($boxes as $boxName) {
+                        $boxDetails[] = [
+                            'name' => $boxName,
+                            'count' => $inBaris->where('box', $boxName)->count(),
+                        ];
+                    }
                     $barisList[$b] = [
                         'total_arsip' => $inBaris->count(),
-                        'total_box' => $inBaris->pluck('box')->unique()->count(),
-                        'boxes' => $inBaris->pluck('box')->unique()->values()->all(),
+                        'total_box' => count($boxes),
+                        'boxes' => $boxes,
+                        'box_details' => $boxDetails,
                     ];
                 }
 
