@@ -5,6 +5,7 @@ use App\Http\Controllers\ArsipExportController;
 use App\Http\Controllers\ArsipImportController;
 use App\Http\Controllers\ArsipQrController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DepoPerawatanController;
 use App\Http\Controllers\KatalogBoxController;
 use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\LogAktivitasController;
@@ -44,6 +45,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/export/pdf-arsip-selected', [ArsipExportController::class, 'pdfSelected'])->name('arsip.pdf.selected');
     Route::match(['get', 'post'], '/export/pdf-usul-musnah', [ArsipExportController::class, 'usulMusnahPdf'])->name('arsip.pdf.usulMusnah');
     Route::get('/export/excel-arsip', [ArsipExportController::class, 'excel'])->name('arsip.excel');
+    Route::get('/export/rekap-program-pdf', [ArsipExportController::class, 'rekapProgramPdf'])->name('arsip.rekapProgramPdf');
+    Route::get('/export/rekap-program-excel', [ArsipExportController::class, 'rekapProgramExcel'])->name('arsip.rekapProgramExcel');
 
     // Rute Hapus Masal
     Route::post('/arsip/bulk-delete', [ArsipController::class, 'bulkDelete'])->name('arsip.bulkDelete');
@@ -65,8 +68,9 @@ Route::middleware('auth')->group(function () {
     // Rute Resource Arsip Utama
     Route::resource('arsip', ArsipController::class);
 
-    // Rute Cetak Laporan PDF Peminjaman & Berita Acara (BAP)
+    // Rute Cetak Laporan PDF Peminjaman & Berita Acara (BAP) & Tanda Terima Pengembalian
     Route::get('/peminjaman/berita-acara', [PeminjamanController::class, 'beritaAcara'])->name('peminjaman.bap');
+    Route::get('/peminjaman/{peminjaman}/tanda-terima', [PeminjamanController::class, 'tandaTerima'])->name('peminjaman.tandaTerima');
     Route::get('/peminjaman-export-pdf', [PeminjamanController::class, 'exportPdf'])->name('peminjaman.pdf');
     Route::post('/peminjaman-export-pdf-selected', [PeminjamanController::class, 'exportPdfSelected'])->name('peminjaman.pdf.selected');
 
@@ -76,8 +80,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/log-aktivitas', [LogAktivitasController::class, 'index'])->name('arsip.logs');
     Route::get('/log-aktivitas/excel', [LogAktivitasController::class, 'excel'])->name('arsip.logs.excel');
 
+    // Rute Pemeliharaan & Fumigasi Depo (Standar ANRI)
+    Route::get('/depo-perawatan', [DepoPerawatanController::class, 'index'])->name('depo.perawatan.index');
+    Route::post('/depo-perawatan', [DepoPerawatanController::class, 'store'])->name('depo.perawatan.store');
+    Route::delete('/depo-perawatan/{depoPerawatan}', [DepoPerawatanController::class, 'destroy'])->name('depo.perawatan.destroy');
+
     // Rute Backup Database (Admin Only)
     Route::get('/database/backup', [\App\Http\Controllers\BackupController::class, 'download'])->name('database.backup');
+
+    // Rute Buku Manual Panduan SOP Kearsipan (PDF)
+    Route::get('/panduan-sop-pdf', [\App\Http\Controllers\PanduanController::class, 'sopPdf'])->name('panduan.sopPdf');
 });
 
 require __DIR__.'/auth.php';

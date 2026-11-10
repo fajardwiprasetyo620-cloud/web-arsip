@@ -52,6 +52,7 @@
         </div>
 
         <x-command-palette />
+        <x-help-modal />
         @stack('scripts')
     </body>
 </html>

@@ -92,7 +92,10 @@
                                             </button>
                                         </form>
                                     @else
-                                        <span class="px-1 text-xs font-semibold text-gray-400">Selesai</span>
+                                        <a href="{{ route('peminjaman.tandaTerima', $pinjam->id) }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 rounded-md border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-100 shadow-2xs transition" title="Cetak Bukti Tanda Terima Pengembalian Berkas">
+                                            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                            <span>Bukti Kembali</span>
+                                        </a>
                                     @endif
                                 </div>
                             </td>

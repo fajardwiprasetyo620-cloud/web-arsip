@@ -7,6 +7,9 @@
         actions: [
             { title: 'Tambah Arsip Baru', subtitle: 'Catat berkas fisik atau softcopy baru', icon: 'plus', url: '{{ route('arsip.create') }}', badge: 'Arsip' },
             { title: 'Catat Peminjaman', subtitle: 'Form peminjaman berkas untuk unit kerja', icon: 'share', url: '{{ route('peminjaman.create') }}', badge: 'Peminjaman' },
+            { title: 'Pemeliharaan & Fumigasi Depo', subtitle: 'Jadwal berkala sanitasi & mikroklimat ANRI', icon: 'shield', url: '{{ route('depo.perawatan.index') }}', badge: 'Depo' },
+            { title: 'Rekapitulasi Berkas per Program (PDF)', subtitle: 'Laporan volume arsip JHT, JKK, JKM, JP, dll.', icon: 'document', url: '{{ route('arsip.rekapProgramPdf') }}', badge: 'Laporan' },
+            { title: 'Buku Panduan SOP Kearsipan (PDF)', subtitle: 'Pedoman standar tata kelola kearsipan BPJS', icon: 'book', url: '{{ route('panduan.sopPdf') }}', badge: 'SOP' },
             { title: 'Pemindai QR Code', subtitle: 'Scan label berkas atau stiker box', icon: 'camera', url: '{{ route('qr.scan') }}', badge: 'Scanner' },
             { title: 'Download Backup Database', subtitle: 'Ekspor cadangan basis data (.sql)', icon: 'database', url: '{{ route('database.backup') }}', badge: 'Sistem' },
             { title: 'Log Aktivitas Sistem', subtitle: 'Riwayat audit trail transaksi admin', icon: 'clock', url: '{{ route('arsip.logs') }}', badge: 'Audit' },

@@ -76,6 +76,12 @@
                             <span>Export Excel</span>
                         </a>
 
+                        <!-- Rekap Program PDF -->
+                        <a href="{{ route('arsip.rekapProgramPdf') }}" target="_blank" class="inline-flex items-center gap-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold py-2.5 px-4 text-sm rounded-lg shadow-2xs hover:shadow-xs transition duration-200" title="Cetak Rekapitulasi Berkas per Program Jaminan (PDF)">
+                            <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                            <span>Rekap Program</span>
+                        </a>
+
                         <!-- Berita Acara Usul Musnah ANRI -->
                         <a href="{{ route('arsip.pdf.usulMusnah', request()->only('ruangan')) }}" target="_blank" class="inline-flex items-center gap-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 font-semibold py-2.5 px-4 text-sm rounded-lg shadow-2xs hover:shadow-xs transition duration-200" title="Cetak Berita Acara Usul Pemusnahan Arsip Standar ANRI (Jatuh tempo > 5 tahun)">
                             <svg class="w-4 h-4 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>

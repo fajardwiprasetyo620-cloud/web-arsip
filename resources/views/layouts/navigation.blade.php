@@ -32,14 +32,23 @@
                 </div>
             </div>
 
-            <!-- Command Palette Trigger Button (Desktop) -->
-            <div class="hidden lg:flex items-center ms-auto me-3">
+            <!-- Command Palette & Help Trigger Buttons (Desktop) -->
+            <div class="hidden lg:flex items-center ms-auto me-3 gap-2">
                 <button type="button" 
                         @click="$dispatch('open-command-palette')"
                         class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-500 bg-slate-100 hover:bg-slate-200 hover:text-slate-700 rounded-xl border border-slate-200 transition shadow-2xs cursor-pointer">
                     <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                     <span>Cari Arsip / Menu...</span>
                     <kbd class="px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 bg-white border border-slate-200 rounded-md">Ctrl K</kbd>
+                </button>
+
+                <button type="button" 
+                        @click="$dispatch('open-help-modal')"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 hover:text-emerald-900 rounded-xl border border-emerald-200 transition shadow-2xs cursor-pointer"
+                        title="Bantuan & Panduan Sistem (?)">
+                    <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>Bantuan</span>
+                    <kbd class="px-1 py-0.5 text-[9px] font-mono text-emerald-700 bg-white border border-emerald-200 rounded">?</kbd>
                 </button>
             </div>
 
@@ -63,6 +72,14 @@
                             {{ __('Profile') }}
                         </x-dropdown-link>
 
+                        <x-dropdown-link :href="route('depo.perawatan.index')">
+                            {{ __('Pemeliharaan & Fumigasi Depo') }}
+                        </x-dropdown-link>
+
+                        <x-dropdown-link :href="route('arsip.logs')">
+                            {{ __('Log Aktivitas Sistem') }}
+                        </x-dropdown-link>
+
                         <x-dropdown-link :href="route('database.backup')">
                             {{ __('Backup Database (.sql)') }}
                         </x-dropdown-link>
@@ -81,8 +98,14 @@
                 </x-dropdown>
             </div>
 
-            <!-- Search & Hamburger (Mobile) -->
+            <!-- Search & Help & Hamburger (Mobile) -->
             <div class="-me-2 flex items-center gap-1 lg:hidden">
+                <button type="button" 
+                        @click="$dispatch('open-help-modal')" 
+                        class="p-2 rounded-md text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 transition" 
+                        title="Bantuan & Panduan Sistem">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </button>
                 <button type="button" 
                         @click="$dispatch('open-command-palette')" 
                         class="p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 transition" 

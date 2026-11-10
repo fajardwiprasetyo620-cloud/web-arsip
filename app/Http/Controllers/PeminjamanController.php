@@ -259,4 +259,21 @@ class PeminjamanController extends Controller
 
         return $pdf->stream("Berita_Acara_Peminjaman_{$slugName}.pdf");
     }
+
+    /**
+     * Cetak Lembar Bukti Tanda Terima Pengembalian Berkas Fisik resmi (A5 Portrait).
+     */
+    public function tandaTerima(Peminjaman $peminjaman)
+    {
+        $peminjaman->load(['arsip' => fn ($q) => $q->withTrashed()]);
+
+        $nomorBukti = 'TTP/ARSIP/'.\Carbon\Carbon::parse($peminjaman->tanggal_kembali ?? now())->format('Ymd').'/'.str_pad($peminjaman->id, 4, '0', STR_PAD_LEFT);
+
+        $pdf = Pdf::loadView('peminjaman.tanda-terima-pdf', compact('peminjaman', 'nomorBukti'));
+        $pdf->setPaper('A5', 'portrait');
+
+        $slugName = \Illuminate\Support\Str::slug(($peminjaman->nama_peminjam ?? 'peminjam').'-kembali-'.$peminjaman->id);
+
+        return $pdf->stream("Bukti_Pengembalian_{$slugName}.pdf");
+    }
 }
