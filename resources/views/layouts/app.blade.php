@@ -25,7 +25,7 @@
             <!-- Page Heading dengan aksen shadow yang lebih lembut -->
             @if (isset($header))
                 <header class="bg-emerald-600 shadow-md relative z-10">
-                    <div class="max-w-7xl 2xl:max-w-[96rem] min-h-[5.25rem] mx-auto py-3 px-4 sm:px-6 lg:px-8 flex items-center">
+                    <div class="max-w-7xl 2xl:max-w-[96rem] min-h-[5.25rem] mx-auto py-3 px-4 sm:px-6 lg:px-8 flex items-center w-full">
                         {{ $header }}
                     </div>
                 </header>
@@ -53,6 +53,7 @@
 
         <x-command-palette />
         <x-help-modal />
+        <x-scroll-to-top />
         @stack('scripts')
     </body>
 </html>

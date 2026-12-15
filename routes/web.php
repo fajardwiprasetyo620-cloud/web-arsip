@@ -54,12 +54,12 @@ Route::middleware('auth')->group(function () {
     // Rute QR Code
     Route::get('/arsip/{arsip}/qrcode', [ArsipController::class, 'printQr'])->name('arsip.qrcode');
 
-    // Cetak banyak QR Code sekaligus (GET: halaman cetak, aman dimuat ulang).
+    // Cetak banyak QR Code sekaligus (GET & POST: halaman cetak stiker massal)
     // Harus di atas Route::resource('arsip') supaya tidak dianggap arsip/{arsip}.
-    Route::get('/arsip/qrcode-massal', [ArsipQrController::class, 'bulk'])->name('arsip.qrcode.bulk');
+    Route::match(['get', 'post'], '/arsip/qrcode-massal', [ArsipQrController::class, 'bulk'])->name('arsip.qrcode.bulk');
 
     // Cetak QR per BOX (satu stiker = satu box, isinya semua berkas di box itu)
-    Route::get('/arsip/qrcode-box', [ArsipQrController::class, 'box'])->name('arsip.qrcode.box');
+    Route::match(['get', 'post'], '/arsip/qrcode-box', [ArsipQrController::class, 'box'])->name('arsip.qrcode.box');
 
     // Rute file dokumen digital (privat, hanya untuk admin yang login)
     Route::get('/arsip/{arsip}/file', [ArsipController::class, 'file'])->name('arsip.file');
@@ -84,6 +84,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/depo-perawatan', [DepoPerawatanController::class, 'index'])->name('depo.perawatan.index');
     Route::post('/depo-perawatan', [DepoPerawatanController::class, 'store'])->name('depo.perawatan.store');
     Route::delete('/depo-perawatan/{depoPerawatan}', [DepoPerawatanController::class, 'destroy'])->name('depo.perawatan.destroy');
+
+    // Rute Manajemen Akun Pengguna / Admin (Hanya untuk Admin Internal)
+    Route::resource('pengguna', \App\Http\Controllers\UserController::class)->except(['show', 'create', 'edit']);
 
     // Rute Backup Database (Admin Only)
     Route::get('/database/backup', [\App\Http\Controllers\BackupController::class, 'download'])->name('database.backup');

@@ -17,10 +17,20 @@
    Kustomisasi Tema Pop-up Modal (SweetAlert2) Resmi E-Arsip BPJS
    ========================================================================== */
 .swal2-container {
+    z-index: 9999 !important;
+}
+
+body:not(.swal2-toast-shown):not(.swal2-no-backdrop) .swal2-container.swal2-backdrop-show {
     backdrop-filter: blur(6px) !important;
     -webkit-backdrop-filter: blur(6px) !important;
     background-color: rgba(15, 23, 42, 0.48) !important;
-    z-index: 9999 !important;
+}
+
+body.swal2-toast-shown .swal2-container,
+body.swal2-no-backdrop .swal2-container {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: transparent !important;
 }
 
 .swal2-popup.bpjs-swal-popup {

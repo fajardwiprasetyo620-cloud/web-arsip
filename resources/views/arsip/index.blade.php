@@ -32,31 +32,31 @@
             <!-- Card Toolbar & Filter -->
             <div class="bg-white rounded-xl shadow-sm mb-6 border border-gray-200/80 divide-y divide-gray-100">
                 
-                <!-- Baris 1: Aksi Utama & Ekspor Data -->
-                <div class="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <!-- Baris 1: Aksi Utama (Kiri) & Cetak / Ekspor (Kanan) -->
+                <div class="p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                     
-                    <!-- Sisi Kiri: Tambah Arsip & Import Excel -->
-                    <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                    <!-- Sisi Kiri: Tambah Arsip & Import Excel (Selalu 1 baris sejajar) -->
+                    <div class="flex items-center gap-2 shrink-0">
                         <!-- Tambah Arsip -->
-                        <a href="{{ route('arsip.create') }}" class="inline-flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-5 text-sm rounded-lg shadow-sm hover:shadow transition duration-200">
+                        <a href="{{ route('arsip.create') }}" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-3.5 text-xs xl:text-[13px] rounded-lg shadow-xs hover:shadow transition duration-200 whitespace-nowrap">
                             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                             <span>Tambah Arsip</span>
                         </a>
                         
                         <!-- Import Excel -->
-                        <button type="button" @click="showImportModal = true" class="inline-flex items-center gap-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold py-2.5 px-5 text-sm rounded-lg shadow-2xs hover:shadow-xs transition duration-200">
+                        <button type="button" @click="showImportModal = true" class="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold py-2 px-3.5 text-xs xl:text-[13px] rounded-lg shadow-2xs hover:shadow-xs transition duration-200 whitespace-nowrap cursor-pointer">
                             <svg class="w-4 h-4 text-emerald-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
                             <span>Import Excel</span>
                         </button>
                     </div>
 
-                    <!-- Sisi Kanan: Cetak & Ekspor (Padding px-5 dan jarak antar tombol lebih renggang & lega) -->
-                    <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                    <!-- Sisi Kanan: Cetak & Ekspor (Tertata rapi dalam 1 baris sejajar) -->
+                    <div class="flex flex-wrap items-center lg:justify-end gap-2">
                         <!-- Cetak Terpilih -->
-                        <button type="button" id="btnCetakSelected" onclick="cetakArsipTerpilih()" class="inline-flex items-center gap-2.5 bg-white hover:bg-emerald-50 text-gray-700 hover:text-emerald-700 border border-gray-300 hover:border-emerald-300 font-semibold py-2.5 px-5 text-sm rounded-lg shadow-2xs hover:shadow-xs transition duration-200" title="Cetak arsip yang diceklis">
+                        <button type="button" id="btnCetakSelected" onclick="cetakArsipTerpilih()" class="inline-flex items-center gap-1.5 bg-white hover:bg-emerald-50 text-gray-700 hover:text-emerald-700 border border-gray-300 hover:border-emerald-300 font-semibold py-2 px-3 text-xs xl:text-[13px] rounded-lg shadow-2xs hover:shadow-xs transition duration-200 whitespace-nowrap cursor-pointer" title="Cetak arsip yang diceklis">
                             <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
                             <span>Cetak Terpilih</span>
-                            <span id="selectedPrintBadge" class="hidden ml-1.5 px-2 py-0.5 bg-emerald-600 text-white text-xs font-bold rounded-full">0</span>
+                            <span id="selectedPrintBadge" class="hidden px-1.5 py-0.5 bg-emerald-600 text-white text-[11px] font-bold leading-none rounded-full">0</span>
                         </button>
 
                         <!-- Cetak Semua -->
@@ -64,38 +64,58 @@
                            x-data="{ loading: false }"
                            @click="loading = true; setTimeout(() => loading = false, 3000)"
                            :class="loading ? 'opacity-60 pointer-events-none' : ''"
-                           class="inline-flex items-center gap-2.5 bg-white hover:bg-gray-50 text-gray-700 hover:text-gray-900 border border-gray-300 font-semibold py-2.5 px-5 text-sm rounded-lg shadow-2xs hover:shadow-xs transition duration-200" title="Cetak seluruh daftar arsip ke PDF">
+                           class="inline-flex items-center gap-1.5 bg-white hover:bg-gray-50 text-gray-700 hover:text-gray-900 border border-gray-300 font-semibold py-2 px-3 text-xs xl:text-[13px] rounded-lg shadow-2xs hover:shadow-xs transition duration-200 whitespace-nowrap" title="Cetak seluruh daftar arsip ke PDF">
                             <svg x-show="!loading" class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
                             <svg x-show="loading" x-cloak class="w-4 h-4 text-emerald-600 animate-spin shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                             <span x-text="loading ? 'Menyiapkan...' : 'Cetak Semua'"></span>
                         </a>
 
                         <!-- Export Excel -->
-                        <a href="{{ route('arsip.excel', request()->query()) }}" class="inline-flex items-center gap-2.5 bg-white hover:bg-gray-50 text-gray-700 hover:text-gray-900 border border-gray-300 font-semibold py-2.5 px-5 text-sm rounded-lg shadow-2xs hover:shadow-xs transition duration-200" title="Export data arsip ke spreadsheet Excel sesuai filter">
+                        <a href="{{ route('arsip.excel', request()->query()) }}" class="inline-flex items-center gap-1.5 bg-white hover:bg-gray-50 text-gray-700 hover:text-gray-900 border border-gray-300 font-semibold py-2 px-3 text-xs xl:text-[13px] rounded-lg shadow-2xs hover:shadow-xs transition duration-200 whitespace-nowrap" title="Export data arsip ke spreadsheet Excel sesuai filter">
                             <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                             <span>Export Excel</span>
                         </a>
 
                         <!-- Rekap Program PDF -->
-                        <a href="{{ route('arsip.rekapProgramPdf') }}" target="_blank" class="inline-flex items-center gap-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold py-2.5 px-4 text-sm rounded-lg shadow-2xs hover:shadow-xs transition duration-200" title="Cetak Rekapitulasi Berkas per Program Jaminan (PDF)">
+                        <a href="{{ route('arsip.rekapProgramPdf') }}" target="_blank" class="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold py-2 px-3 text-xs xl:text-[13px] rounded-lg shadow-2xs hover:shadow-xs transition duration-200 whitespace-nowrap" title="Cetak Rekapitulasi Berkas per Program Jaminan (PDF)">
                             <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
                             <span>Rekap Program</span>
                         </a>
 
                         <!-- Berita Acara Usul Musnah ANRI -->
-                        <a href="{{ route('arsip.pdf.usulMusnah', request()->only('ruangan')) }}" target="_blank" class="inline-flex items-center gap-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 font-semibold py-2.5 px-4 text-sm rounded-lg shadow-2xs hover:shadow-xs transition duration-200" title="Cetak Berita Acara Usul Pemusnahan Arsip Standar ANRI (Jatuh tempo > 5 tahun)">
+                        <a href="{{ route('arsip.pdf.usulMusnah', request()->only('ruangan')) }}" target="_blank" class="inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 font-semibold py-2 px-3 text-xs xl:text-[13px] rounded-lg shadow-2xs hover:shadow-xs transition duration-200 whitespace-nowrap" title="Cetak Berita Acara Usul Pemusnahan Arsip Standar ANRI (Jatuh tempo > 5 tahun)">
                             <svg class="w-4 h-4 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                             <span>Usul Musnah (ANRI)</span>
                         </a>
+                    </div>
+                </div>
 
+                <!-- Baris Kontekstual: Aksi Massal (Otomatis muncul rapi saat ada berkas diceklis) -->
+                <div id="bulkActionBar" class="hidden px-3.5 sm:px-4 py-2.5 bg-emerald-50/75 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <span id="bulkSelectedTotal" class="inline-flex items-center justify-center min-w-[1.6rem] h-6 px-2 rounded-full bg-emerald-600 text-white text-xs font-bold shadow-2xs">0</span>
+                        <span class="text-xs sm:text-[13px] font-semibold text-emerald-950">berkas terpilih</span>
+                        <span class="text-emerald-300 select-none">|</span>
+                        <button type="button" onclick="batalPilihSemua()" class="text-xs font-semibold text-slate-500 hover:text-rose-600 underline underline-offset-2 transition cursor-pointer">
+                            Batal pilih
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
                         <!-- Cetak BAP Pemusnahan Terpilih -->
-                        <button type="button" id="btnBapSelected" onclick="cetakBapTerpilih()" class="hidden inline-flex items-center gap-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-semibold py-2.5 px-4 text-sm rounded-lg shadow-2xs transition duration-200" title="Cetak Berita Acara Pemusnahan ANRI untuk arsip yang diceklis">
+                        <button type="button" id="btnBapSelected" onclick="cetakBapTerpilih()" class="hidden inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-semibold py-1.5 px-3 text-xs xl:text-[13px] rounded-lg shadow-2xs transition duration-200 whitespace-nowrap cursor-pointer" title="Cetak Berita Acara Pemusnahan ANRI untuk arsip yang diceklis">
                             <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                             <span>BAP Pemusnahan (<span id="selectedBapCount">0</span>)</span>
                         </button>
 
+                        <!-- Cetak Stiker QR Massal Terpilih -->
+                        <button type="button" id="btnQrSelected" onclick="cetakQrTerpilih()" class="hidden inline-flex items-center gap-1.5 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold py-1.5 px-3 text-xs xl:text-[13px] rounded-lg shadow-2xs transition duration-200 whitespace-nowrap cursor-pointer" title="Cetak lembar stiker barcode/QR Code untuk arsip yang diceklis">
+                            <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
+                            <span>Stiker QR (<span id="selectedQrCount">0</span>)</span>
+                        </button>
+
                         <!-- Hapus Terpilih (Bulk Delete) -->
-                        <button type="button" id="btnBulkDelete" onclick="submitBulkDelete()" class="hidden inline-flex items-center gap-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 font-semibold py-2.5 px-5 text-sm rounded-lg shadow-2xs transition duration-200">
+                        <button type="button" id="btnBulkDelete" onclick="submitBulkDelete()" class="hidden inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 font-semibold py-1.5 px-3 text-xs xl:text-[13px] rounded-lg shadow-2xs transition duration-200 whitespace-nowrap cursor-pointer">
                             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                             <span>Hapus (<span id="selectedCount">0</span>)</span>
                         </button>
@@ -196,6 +216,11 @@
             <form id="form-cetak-bap" action="{{ route('arsip.pdf.usulMusnah') }}" method="POST" target="_blank" class="hidden">
                 @csrf
                 <div id="wadah-input-bap"></div>
+            </form>
+
+            <form id="form-cetak-qr" action="{{ route('arsip.qrcode.bulk') }}" method="POST" target="_blank" class="hidden">
+                @csrf
+                <div id="wadah-input-qr"></div>
             </form>
 
             <div class="bg-white overflow-hidden shadow-md sm:rounded-xl border border-gray-200">
@@ -680,33 +705,48 @@
         document.addEventListener('DOMContentLoaded', function () {
             const selectAll = document.getElementById('selectAll');
             const checkboxes = document.querySelectorAll('.arsip-checkbox');
+            const bulkActionBar = document.getElementById('bulkActionBar');
+            const bulkSelectedTotal = document.getElementById('bulkSelectedTotal');
             const btnBulkDelete = document.getElementById('btnBulkDelete');
             const selectedCount = document.getElementById('selectedCount');
             const selectedPrintBadge = document.getElementById('selectedPrintBadge');
             const btnBapSelected = document.getElementById('btnBapSelected');
             const selectedBapCount = document.getElementById('selectedBapCount');
+            const btnQrSelected = document.getElementById('btnQrSelected');
+            const selectedQrCount = document.getElementById('selectedQrCount');
             
-            function updateBulkDeleteButton() {
+            window.updateBulkDeleteButton = function() {
                 const checkedBoxes = document.querySelectorAll('.arsip-checkbox:checked');
-                if (checkedBoxes.length > 0) {
+                const count = checkedBoxes.length;
+
+                if (count > 0) {
+                    if (bulkActionBar) bulkActionBar.classList.remove('hidden');
+                    if (bulkSelectedTotal) bulkSelectedTotal.innerText = count;
+
                     if (btnBulkDelete) {
                         btnBulkDelete.classList.remove('hidden');
-                        selectedCount.innerText = checkedBoxes.length;
+                        selectedCount.innerText = count;
                     }
                     if (btnBapSelected) {
                         btnBapSelected.classList.remove('hidden');
-                        selectedBapCount.innerText = checkedBoxes.length;
+                        selectedBapCount.innerText = count;
+                    }
+                    if (btnQrSelected) {
+                        btnQrSelected.classList.remove('hidden');
+                        selectedQrCount.innerText = count;
                     }
                     if (selectedPrintBadge) {
-                        selectedPrintBadge.innerText = checkedBoxes.length;
+                        selectedPrintBadge.innerText = count;
                         selectedPrintBadge.classList.remove('hidden');
                     }
                 } else {
+                    if (bulkActionBar) bulkActionBar.classList.add('hidden');
                     if (btnBulkDelete) btnBulkDelete.classList.add('hidden');
                     if (btnBapSelected) btnBapSelected.classList.add('hidden');
+                    if (btnQrSelected) btnQrSelected.classList.add('hidden');
                     if (selectedPrintBadge) selectedPrintBadge.classList.add('hidden');
                 }
-            }
+            };
 
             if(selectAll) {
                 selectAll.addEventListener('change', function() {
@@ -719,12 +759,21 @@
 
             checkboxes.forEach(cb => {
                 cb.addEventListener('change', function() {
-                    if(!this.checked) selectAll.checked = false;
-                    if(document.querySelectorAll('.arsip-checkbox:checked').length === checkboxes.length) selectAll.checked = true;
+                    if(!this.checked && selectAll) selectAll.checked = false;
+                    if(selectAll && checkboxes.length > 0 && document.querySelectorAll('.arsip-checkbox:checked').length === checkboxes.length) selectAll.checked = true;
                     updateBulkDeleteButton();
                 });
             });
         });
+
+        function batalPilihSemua() {
+            const selectAll = document.getElementById('selectAll');
+            if (selectAll) selectAll.checked = false;
+            document.querySelectorAll('.arsip-checkbox').forEach(cb => cb.checked = false);
+            if (typeof window.updateBulkDeleteButton === 'function') {
+                window.updateBulkDeleteButton();
+            }
+        }
 
         function submitBulkDelete() {
             const checkedBoxes = document.querySelectorAll('.arsip-checkbox:checked');
@@ -801,6 +850,29 @@
             });
             
             formBap.submit();
+        }
+
+        function cetakQrTerpilih() {
+            const checkedBoxes = document.querySelectorAll('.arsip-checkbox:checked');
+            
+            if(checkedBoxes.length === 0) {
+                tampilkanAlert('Pilih Data Arsip', 'Tolong ceklis minimal satu arsip terlebih dahulu untuk mencetak stiker QR!', 'warning');
+                return;
+            }
+            
+            const formQr = document.getElementById('form-cetak-qr');
+            const wadahInputQr = document.getElementById('wadah-input-qr');
+            wadahInputQr.innerHTML = ''; 
+            
+            checkedBoxes.forEach(cb => {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'ids[]';
+                input.value = cb.value;
+                wadahInputQr.appendChild(input);
+            });
+            
+            formQr.submit();
         }
     </script>
 </x-app-layout>

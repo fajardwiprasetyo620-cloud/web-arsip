@@ -40,4 +40,14 @@ class Peminjaman extends Model
             ->whereNotNull('tenggat_waktu')
             ->whereDate('tenggat_waktu', '<', today());
     }
+
+    /**
+     * Peminjaman yang belum dikembalikan dan jatuh tempo pengembaliannya HARI INI.
+     */
+    public function scopeJatuhTempoHariIni(Builder $query): Builder
+    {
+        return $query->where('status', 'Dipinjam')
+            ->whereNotNull('tenggat_waktu')
+            ->whereDate('tenggat_waktu', today());
+    }
 }

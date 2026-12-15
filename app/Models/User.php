@@ -42,4 +42,13 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    /**
+     * Cek apakah pengguna merupakan Admin Utama (Penanggung Jawab Sistem).
+     * Memiliki otoritas khusus untuk menghapus akun atau mengelola seluruh tim.
+     */
+    public function isAdminUtama(): bool
+    {
+        return (int) $this->id === 1 || strtolower((string) $this->email) === 'fajardwiprasetyo620@gmail.com';
+    }
 }

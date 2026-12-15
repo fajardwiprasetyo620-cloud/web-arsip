@@ -7,6 +7,8 @@
         actions: [
             { title: 'Tambah Arsip Baru', subtitle: 'Catat berkas fisik atau softcopy baru', icon: 'plus', url: '{{ route('arsip.create') }}', badge: 'Arsip' },
             { title: 'Catat Peminjaman', subtitle: 'Form peminjaman berkas untuk unit kerja', icon: 'share', url: '{{ route('peminjaman.create') }}', badge: 'Peminjaman' },
+            { title: 'Kelola Anggota Tim (Tambah Rekan Baru)', subtitle: 'Daftarkan rekan tim kearsipan & reset sandi', icon: 'users', url: '{{ route('pengguna.index') }}', badge: 'Tim' },
+            { title: 'Unduh Laporan Eksekutif Depo (PDF)', subtitle: 'Ringkasan KPI kearsipan, sirkulasi & kapasitas depo', icon: 'document', url: '{{ route('dashboard.executivePdf') }}', badge: 'Laporan' },
             { title: 'Pemeliharaan & Fumigasi Depo', subtitle: 'Jadwal berkala sanitasi & mikroklimat ANRI', icon: 'shield', url: '{{ route('depo.perawatan.index') }}', badge: 'Depo' },
             { title: 'Rekapitulasi Berkas per Program (PDF)', subtitle: 'Laporan volume arsip JHT, JKK, JKM, JP, dll.', icon: 'document', url: '{{ route('arsip.rekapProgramPdf') }}', badge: 'Laporan' },
             { title: 'Buku Panduan SOP Kearsipan (PDF)', subtitle: 'Pedoman standar tata kelola kearsipan BPJS', icon: 'book', url: '{{ route('panduan.sopPdf') }}', badge: 'SOP' },

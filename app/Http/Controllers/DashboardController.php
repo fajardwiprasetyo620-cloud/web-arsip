@@ -31,7 +31,19 @@ class DashboardController extends Controller
 
         foreach (Arsip::KAPASITAS_BARIS as $ruang => $maxBaris) {
             $arsipRuang = $semuaArsip->where('ruangan', $ruang);
-            $raks = ['Rak A', 'Rak B', 'Rak C', 'Rak D'];
+            
+            // Deteksi otomatis seluruh rak di database untuk ruangan ini (default minimal Rak A s/d Rak D)
+            $rakDb = $arsipRuang->pluck('rak')->unique()->filter()->values()->all();
+            $defaultRaks = ['Rak A', 'Rak B', 'Rak C', 'Rak D'];
+            $raks = array_values(array_unique(array_merge($defaultRaks, $rakDb)));
+            sort($raks, SORT_NATURAL | SORT_FLAG_CASE);
+
+            // Bagi rak secara seimbang antara Zona Barat (Sayap Kiri) dan Zona Timur (Sayap Kanan)
+            $totalRaks = count($raks);
+            $half = (int) ceil($totalRaks / 2);
+            $zonaBarat = array_slice($raks, 0, $half);
+            $zonaTimur = array_slice($raks, $half);
+
             $rakData = [];
 
             foreach ($raks as $rak) {
@@ -74,6 +86,8 @@ class DashboardController extends Controller
                 'total_arsip' => $arsipRuang->count(),
                 'total_box' => $arsipRuang->pluck('box')->unique()->count(),
                 'raks' => $rakData,
+                'zona_barat' => $zonaBarat,
+                'zona_timur' => $zonaTimur,
             ];
         }
 
@@ -160,6 +174,8 @@ class DashboardController extends Controller
             'peminjamanTerbaru' => Peminjaman::with('arsip')->latest()->take(5)->get(),
             'jumlahTerlambat' => Peminjaman::terlambat()->count(),
             'peminjamanTerlambat' => Peminjaman::with('arsip')->terlambat()->orderBy('tenggat_waktu')->take(5)->get(),
+            'jumlahJatuhTempoHariIni' => Peminjaman::jatuhTempoHariIni()->count(),
+            'peminjamanJatuhTempoHariIni' => Peminjaman::with('arsip')->jatuhTempoHariIni()->take(5)->get(),
             'kapasitasRuang' => $kapasitasRuang,
         ]);
     }
@@ -190,7 +206,10 @@ class DashboardController extends Controller
 
         foreach (Arsip::KAPASITAS_BARIS as $ruang => $maxBaris) {
             $arsipRuang = $semuaArsip->where('ruangan', $ruang);
-            $raks = ['Rak A', 'Rak B', 'Rak C', 'Rak D'];
+            $rakDb = $arsipRuang->pluck('rak')->unique()->filter()->values()->all();
+            $defaultRaks = ['Rak A', 'Rak B', 'Rak C', 'Rak D'];
+            $raks = array_values(array_unique(array_merge($defaultRaks, $rakDb)));
+            sort($raks, SORT_NATURAL | SORT_FLAG_CASE);
             $rakList = [];
 
             foreach ($raks as $rak) {

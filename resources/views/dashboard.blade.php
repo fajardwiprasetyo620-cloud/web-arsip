@@ -82,6 +82,29 @@
                     </a>
                 </div>
             @endif
+
+            @if($jumlahJatuhTempoHariIni > 0)
+                <!-- BANNER PENGINGAT JATUH TEMPO HARI INI -->
+                <div class="mb-8 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="p-3 bg-white/20 backdrop-blur-sm rounded-xl shrink-0">
+                            <svg class="w-8 h-8 text-white animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 mb-0.5">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-black bg-white/25 text-white uppercase tracking-wider">Pengingat Hari Ini</span>
+                                <span class="text-xs text-amber-100 font-mono">{{ now()->translatedFormat('l, d F Y') }}</span>
+                            </div>
+                            <h4 class="font-extrabold text-lg text-white">Ada {{ $jumlahJatuhTempoHariIni }} Berkas Jatuh Tempo Pengembalian Hari Ini!</h4>
+                            <p class="text-amber-100 text-xs sm:text-sm font-medium mt-0.5">Segera konfirmasi kepada peminjam sebelum jam kantor usai agar berkas fisik kembali tepat waktu.</p>
+                        </div>
+                    </div>
+                    <a href="{{ route('peminjaman.index') }}" class="shrink-0 bg-white hover:bg-amber-50 text-amber-900 font-extrabold px-5 py-2.5 rounded-xl text-sm shadow transition duration-200 inline-flex items-center gap-2">
+                        <span>Konfirmasi via WA</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+            @endif
             
             <!-- 1. KARTU RINGKASAN ANGKA -->
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
@@ -517,17 +540,17 @@
                                 <!-- MAIN FLOORPLAN: WEST BAY - CENTRAL AISLE - EAST BAY -->
                                 <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
                                     
-                                    <!-- WEST BAY (Sayap Barat: Rak A & Rak B) -->
+                                    <!-- WEST BAY (Sayap Barat) -->
                                     <div class="lg:col-span-5 flex flex-col gap-4 bg-white/95 p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
                                         <div class="flex items-center justify-between pb-2.5 border-b border-slate-100 text-xs font-mono font-bold text-slate-700">
                                             <span class="flex items-center gap-2">
                                                 <span class="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-2xs"></span>
                                                 <span class="tracking-wide">ZONA BARAT (SAYAP KIRI)</span>
                                             </span>
-                                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider bg-slate-100 px-2 py-0.5 rounded">2 UNIT LEMARI BAJA</span>
+                                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider bg-slate-100 px-2 py-0.5 rounded">{{ count($rData['zona_barat'] ?? ['Rak A', 'Rak B']) }} UNIT LEMARI BAJA</span>
                                         </div>
 
-                                        @foreach(['Rak A', 'Rak B'] as $rKey)
+                                        @foreach($rData['zona_barat'] ?? ['Rak A', 'Rak B'] as $rKey)
                                             @if(isset($rData['raks'][$rKey]))
                                                 @php
                                                     $rak = $rData['raks'][$rKey];
@@ -615,17 +638,17 @@
                                         </div>
                                     </div>
 
-                                    <!-- EAST BAY (Sayap Timur: Rak C & Rak D) -->
+                                    <!-- EAST BAY (Sayap Timur) -->
                                     <div class="lg:col-span-5 flex flex-col gap-4 bg-white/95 p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
                                         <div class="flex items-center justify-between pb-2.5 border-b border-slate-100 text-xs font-mono font-bold text-slate-700">
                                             <span class="flex items-center gap-2">
                                                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-2xs"></span>
                                                 <span class="tracking-wide">ZONA TIMUR (SAYAP KANAN)</span>
                                             </span>
-                                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider bg-slate-100 px-2 py-0.5 rounded">2 UNIT LEMARI BAJA</span>
+                                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider bg-slate-100 px-2 py-0.5 rounded">{{ count($rData['zona_timur'] ?? ['Rak C', 'Rak D']) }} UNIT LEMARI BAJA</span>
                                         </div>
 
-                                        @foreach(['Rak C', 'Rak D'] as $rKey)
+                                        @foreach($rData['zona_timur'] ?? ['Rak C', 'Rak D'] as $rKey)
                                             @if(isset($rData['raks'][$rKey]))
                                                 @php
                                                     $rak = $rData['raks'][$rKey];
@@ -706,8 +729,8 @@
                             </div>
                         </div>
 
-                        <!-- 2. TAMPILAN GRID (4 KOLOM STANDAR) -->
-                        <div x-show="viewMode === 'grid'" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+                        <!-- 2. TAMPILAN GRID (KOLOM OTOMATIS MENYESUAIKAN JUMLAH RAK) -->
+                        <div x-show="viewMode === 'grid'" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6 gap-5">
                             @foreach($rData['raks'] as $namaRak => $rakInfo)
                                 @php
                                     $badgeColor = $rakInfo['persen'] >= 85 ? 'bg-red-100 text-red-700 border-red-200' : ($rakInfo['persen'] >= 50 ? 'bg-amber-100 text-amber-700 border-amber-200' : 'bg-emerald-100 text-emerald-700 border-emerald-200');

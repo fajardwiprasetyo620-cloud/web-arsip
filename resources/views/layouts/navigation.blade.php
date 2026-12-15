@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="bg-white border-b border-gray-200">
+<nav x-data="{ open: false }" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200/90 shadow-2xs transition-all duration-200">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl 2xl:max-w-[96rem] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
@@ -72,8 +72,16 @@
                             {{ __('Profile') }}
                         </x-dropdown-link>
 
+                        <x-dropdown-link :href="route('pengguna.index')">
+                            {{ __('Kelola Anggota Tim Kearsipan') }}
+                        </x-dropdown-link>
+
                         <x-dropdown-link :href="route('depo.perawatan.index')">
                             {{ __('Pemeliharaan & Fumigasi Depo') }}
+                        </x-dropdown-link>
+
+                        <x-dropdown-link :href="route('dashboard.executivePdf')" target="_blank">
+                            {{ __('Laporan Eksekutif Depo (PDF)') }}
                         </x-dropdown-link>
 
                         <x-dropdown-link :href="route('arsip.logs')">
@@ -123,7 +131,7 @@
     </div>
 
     <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden lg:hidden">
+    <div :class="{'block': open, 'hidden': ! open}" class="hidden lg:hidden max-h-[calc(100vh-4rem)] overflow-y-auto bg-white border-b border-gray-200 shadow-lg">
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
@@ -154,6 +162,18 @@
             <div class="mt-3 space-y-1">
                 <x-responsive-nav-link :href="route('profile.edit')">
                     {{ __('Profile') }}
+                </x-responsive-nav-link>
+
+                <x-responsive-nav-link :href="route('pengguna.index')">
+                    {{ __('Kelola Anggota Tim Kearsipan') }}
+                </x-responsive-nav-link>
+
+                <x-responsive-nav-link :href="route('depo.perawatan.index')">
+                    {{ __('Pemeliharaan & Fumigasi Depo') }}
+                </x-responsive-nav-link>
+
+                <x-responsive-nav-link :href="route('dashboard.executivePdf')" target="_blank">
+                    {{ __('Laporan Eksekutif Depo (PDF)') }}
                 </x-responsive-nav-link>
 
                 <x-responsive-nav-link :href="route('database.backup')">
